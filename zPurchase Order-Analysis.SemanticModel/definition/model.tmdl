@@ -1,0 +1,45 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.120.963.0 (23.08)
+
+annotation PBI_QueryOrder = ["Calendar","Items","Sites","Warehouses","Departments","Purchases","BusinessPartners","Budget Rates","Supplier Segmentation Details","Item Segmentation Details","Item Segmentation","Supplier Segmentation","Purchase Invoices","Payment Terms","Targets","Currencies","Calendar Comp","KWE_tcibd001_Items_General","KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse","KWE_tdipu100_Item_Actual_Purchase_Prices"]
+
+annotation __TEdtr = 1
+
+ref table Calendar
+ref table Items
+ref table Sites
+ref table Warehouses
+ref table Departments
+ref table Purchases
+ref table BusinessPartners
+ref table TimeMeasures
+ref table 'Item Segmentation'
+ref table 'Supplier Segmentation'
+ref table 'Purchase Invoices'
+ref table 'Payment Terms'
+ref table Targets
+ref table 'Measures 1'
+ref table 'Measures 2'
+ref table Currencies
+ref table 'Selected Dates'
+ref table Quantities
+ref table 'Calendar Comp'
+ref table KWE_tcibd001_Items_General
+ref table Calendar_Std
+ref table KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse
+ref table Period
+ref table Purchases_Inventory_Trx
+ref table KWE_tdipu100_Item_Actual_Purchase_Prices
+
+ref cultureInfo en-US
+

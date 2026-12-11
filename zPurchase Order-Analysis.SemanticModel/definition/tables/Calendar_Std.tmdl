@@ -1,0 +1,44 @@
+table Calendar_Std
+	lineageTag: 4094d7b7-365b-4116-8cf3-5bd3dcfa339b
+
+	column Date
+		formatString: General Date
+		lineageTag: ea0522e4-2788-4056-a5ec-7d826815b13b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(Calendar_Std[Date])
+		formatString: 0
+		lineageTag: dc77b559-9377-454a-b408-7b217df3df0e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Period' = YEAR(Calendar_Std[Date]) & "-" & FORMAT(MONTH(Calendar_Std[Date]),"00")
+		lineageTag: 1f361660-fd24-4571-b7cb-e1735f3245fd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year' = LOOKUPVALUE('Calendar'[Year],'Calendar'[DateKey],Calendar_Std[Date])
+		formatString: 0
+		lineageTag: b1fe4b84-45a3-441a-9056-3116756e7907
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Period' = LOOKUPVALUE('Calendar'[Year-Period],'Calendar'[DateKey],Calendar_Std[Date])
+		lineageTag: 524cc9b9-2560-4c1a-be7a-b0bea265771b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar_Std = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = 5e9160c2a0274c529af2b124e77d1ea0
+

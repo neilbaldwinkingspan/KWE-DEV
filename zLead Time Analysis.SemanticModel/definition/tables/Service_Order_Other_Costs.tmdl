@@ -1,0 +1,1350 @@
+table Service_Order_Other_Costs
+	lineageTag: 2a4f7cae-530a-4855-a0fc-74c17dad03f8
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 744bbd13-7423-429c-b124-7d8a4525542f
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order'
+		dataType: string
+		lineageTag: 2db98e19-0944-45d8-a2f0-4147f567e5e5
+		summarizeBy: none
+		sourceColumn: Service Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c00aa6a-e413-443e-91e1-63e6dbad1892
+		summarizeBy: sum
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7d7b3a4-9383-40f2-a90a-3f19af3d977c
+		summarizeBy: sum
+		sourceColumn: Activity Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Type'
+		dataType: string
+		lineageTag: edb44ed6-248a-4856-97e1-1491984b7e4a
+		summarizeBy: none
+		sourceColumn: Cost Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Handled by'
+		dataType: string
+		lineageTag: 52ad654a-df36-4c30-9681-2975b9bf5ec3
+		summarizeBy: none
+		sourceColumn: Handled by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creation Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2148a0dc-1b59-4933-b089-2848d96398a0
+		summarizeBy: none
+		sourceColumn: Creation Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: adc7cca5-05d3-48cd-a1eb-5a0a8e02a8f5
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tool Serial Number'
+		dataType: string
+		lineageTag: 09f0fdbf-4a45-4880-bc9d-d2ffeeff6548
+		summarizeBy: none
+		sourceColumn: Tool Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Component'
+		dataType: string
+		lineageTag: b788808a-3804-4d3d-9947-fe5480924871
+		summarizeBy: none
+		sourceColumn: Cost Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Code'
+		dataType: string
+		lineageTag: 71aa062d-f458-4c0a-b2e3-5cb16d7fde18
+		summarizeBy: none
+		sourceColumn: Tax Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traveling Specification Type'
+		dataType: string
+		lineageTag: 8a673427-993e-4d73-a791-8094794a5a25
+		summarizeBy: none
+		sourceColumn: Traveling Specification Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Frequency'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9789574e-a3f5-4b16-9d3a-7c1df9bec7c0
+		summarizeBy: sum
+		sourceColumn: Estimated Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Quantity'
+		dataType: double
+		lineageTag: 9a203bd0-0cfa-4331-93f0-532ba10a50ac
+		summarizeBy: sum
+		sourceColumn: Estimated Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit
+		dataType: string
+		lineageTag: d832e864-c1af-48ba-a33e-7f6632d8e1c4
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Origin'
+		dataType: string
+		lineageTag: 018c899d-5ce9-4e03-8451-2131d56d4199
+		summarizeBy: none
+		sourceColumn: Price Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Cost Price 1'
+		dataType: double
+		lineageTag: 126e233f-e66b-429e-8a61-88edbf52e554
+		summarizeBy: sum
+		sourceColumn: Estimated Cost Price 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Estimated Cost Price 2'
+		dataType: double
+		lineageTag: ae6fd513-b39d-4a85-a4a4-4a4005c27777
+		summarizeBy: sum
+		sourceColumn: Estimated Cost Price 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Estimated Cost Price 3'
+		dataType: double
+		lineageTag: 389ea896-0670-4f9d-b842-fa76e66e8be8
+		summarizeBy: sum
+		sourceColumn: Estimated Cost Price 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Frequency'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fd8aee6-83f7-4077-bf33-e51641a2ec72
+		summarizeBy: sum
+		sourceColumn: Actual Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Quantity'
+		dataType: double
+		lineageTag: 76d03e23-c1c1-41db-af3b-2262be34e86a
+		summarizeBy: sum
+		sourceColumn: Actual Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Cost Price 1'
+		dataType: double
+		lineageTag: a6678a24-2490-4bf0-85f3-7c7fa5ae04d4
+		summarizeBy: sum
+		sourceColumn: Actual Cost Price 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Cost Price 2'
+		dataType: double
+		lineageTag: 09218234-8089-4457-aab9-4856a0e41569
+		summarizeBy: sum
+		sourceColumn: Actual Cost Price 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Cost Price 3'
+		dataType: double
+		lineageTag: bd7f8152-14e0-4a45-9814-b13328d536ad
+		summarizeBy: sum
+		sourceColumn: Actual Cost Price 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Last Transaction Date Actual Cost Line'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f64f2226-7bbb-406e-a029-5e2f4eb8f8d5
+		summarizeBy: none
+		sourceColumn: Last Transaction Date Actual Cost Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Amount Service Contract 1'
+		dataType: double
+		lineageTag: bb0ef14f-d59b-4158-8141-ca93fe55c60c
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Contract 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Contract 2'
+		dataType: double
+		lineageTag: f13f08ac-2d10-4da5-8d06-b29aded97ba2
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Contract 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Contract 3'
+		dataType: double
+		lineageTag: 5b1a77c3-097a-49b2-9503-a5f7cb2b0c22
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Contract 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Warranty 1'
+		dataType: double
+		lineageTag: 7cad11a6-529b-4c57-a5b5-84daead46ac2
+		summarizeBy: sum
+		sourceColumn: Cost Amount Warranty 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Warranty 2'
+		dataType: double
+		lineageTag: d2575917-3a87-4f06-be12-6e32ef9b54c7
+		summarizeBy: sum
+		sourceColumn: Cost Amount Warranty 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Warranty 3'
+		dataType: double
+		lineageTag: 24fba1da-7243-403b-be7f-39290c2b1569
+		summarizeBy: sum
+		sourceColumn: Cost Amount Warranty 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Repair Warranty 1'
+		dataType: double
+		lineageTag: 54267023-eba3-4489-b15d-d5ebd89b8fd9
+		summarizeBy: sum
+		sourceColumn: Cost Amount Repair Warranty 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Repair Warranty 2'
+		dataType: double
+		lineageTag: bf65a86b-46cc-45fc-9f3c-109976b4c209
+		summarizeBy: sum
+		sourceColumn: Cost Amount Repair Warranty 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Repair Warranty 3'
+		dataType: double
+		lineageTag: c162ddaf-880c-4042-9fbc-2b8edc5a6003
+		summarizeBy: sum
+		sourceColumn: Cost Amount Repair Warranty 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Quotation 1'
+		dataType: double
+		lineageTag: 42d7b55e-7d4d-4e5a-a722-435344e6b079
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Quotation 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Quotation 2'
+		dataType: double
+		lineageTag: f7c703d3-36bb-469e-b91a-e88fc520a3ce
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Quotation 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Quotation 3'
+		dataType: double
+		lineageTag: f077ab70-68a0-4ae0-b140-84515c078a17
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Quotation 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Field Change Orders 1'
+		dataType: double
+		lineageTag: 84416931-0d29-4175-8a2e-21e788690e69
+		summarizeBy: sum
+		sourceColumn: Cost Amount Field Change Orders 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Field Change Orders 2'
+		dataType: double
+		lineageTag: 61c3e119-6091-4001-b709-80dcbe872db3
+		summarizeBy: sum
+		sourceColumn: Cost Amount Field Change Orders 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Field Change Orders 3'
+		dataType: double
+		lineageTag: 405a5c52-3a5f-41e5-a8a5-d75799a88214
+		summarizeBy: sum
+		sourceColumn: Cost Amount Field Change Orders 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Other Costs 1'
+		dataType: double
+		lineageTag: de04483e-733e-4fe9-a144-eb83a57970c6
+		summarizeBy: sum
+		sourceColumn: Cost Amount Other Costs 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Other Costs 2'
+		dataType: double
+		lineageTag: 772edc5c-e881-4fd9-a675-4689d0238368
+		summarizeBy: sum
+		sourceColumn: Cost Amount Other Costs 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Other Costs 3'
+		dataType: double
+		lineageTag: f27d43e4-356e-45e2-8252-105ffb08bb52
+		summarizeBy: sum
+		sourceColumn: Cost Amount Other Costs 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Invoicing 1'
+		dataType: double
+		lineageTag: 46345ce6-64d5-4653-b18a-c6043969f207
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Invoicing 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Invoicing 2'
+		dataType: double
+		lineageTag: dd0b6c09-a540-464a-a36a-04e63133af4e
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Invoicing 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Amount Service Order Invoicing 3'
+		dataType: double
+		lineageTag: 0f076862-b366-4e1f-9735-9ede3575545b
+		summarizeBy: sum
+		sourceColumn: Cost Amount Service Order Invoicing 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Price'
+		dataType: double
+		lineageTag: d661b4b4-6eee-482a-accf-f6c953a46572
+		summarizeBy: sum
+		sourceColumn: Sales Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Sales Amount'
+		dataType: double
+		lineageTag: 79751242-9d9f-4e3c-9d26-b1e058e26e0c
+		summarizeBy: sum
+		sourceColumn: Total Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Service Contract'
+		dataType: double
+		lineageTag: bf2221bb-7715-4bf4-859c-2884d6c94838
+		summarizeBy: sum
+		sourceColumn: Sales Amount Service Contract
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Warranty'
+		dataType: double
+		lineageTag: 55884912-33c0-4bb4-8c7e-239b96de3f51
+		summarizeBy: sum
+		sourceColumn: Sales Amount Warranty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Repair Warranty'
+		dataType: double
+		lineageTag: a59e0bb5-d9b9-4ca8-aff2-b76d37c7387b
+		summarizeBy: sum
+		sourceColumn: Sales Amount Repair Warranty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Service Order Quotations'
+		dataType: double
+		lineageTag: 90bf471b-8619-42d2-9dd5-cdd5517421d4
+		summarizeBy: sum
+		sourceColumn: Sales Amount Service Order Quotations
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Field Change Orders'
+		dataType: double
+		lineageTag: 7845f13d-be0a-4a64-acf0-af75ddf06403
+		summarizeBy: sum
+		sourceColumn: Sales Amount Field Change Orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Other Costs'
+		dataType: double
+		lineageTag: 21371e49-6889-4d5a-9bb7-ab59c0f3c8bd
+		summarizeBy: sum
+		sourceColumn: Sales Amount Other Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Service Order Invoicing'
+		dataType: double
+		lineageTag: 2ba5c286-852c-41ef-918a-f4a1151e833b
+		summarizeBy: sum
+		sourceColumn: Sales Amount Service Order Invoicing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: double
+		lineageTag: ed77a6c2-fb86-45af-b94f-017412177887
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 1'
+		dataType: double
+		lineageTag: a9f15114-63d8-4174-a5c2-d0ae87a11bc1
+		summarizeBy: sum
+		sourceColumn: Discount Amount 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 2'
+		dataType: double
+		lineageTag: e144809a-82f6-4cd9-b8f5-2b1940ec6f20
+		summarizeBy: sum
+		sourceColumn: Discount Amount 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 3'
+		dataType: double
+		lineageTag: a9e42e00-3900-4f42-b638-2056cf0a3968
+		summarizeBy: sum
+		sourceColumn: Discount Amount 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 4'
+		dataType: double
+		lineageTag: 8966725d-1eea-4c7c-9ef4-0da8398c6af0
+		summarizeBy: sum
+		sourceColumn: Discount Amount 4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 5'
+		dataType: double
+		lineageTag: bb7b61c5-188f-4c30-8052-d1be86c215c6
+		summarizeBy: sum
+		sourceColumn: Discount Amount 5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 6'
+		dataType: double
+		lineageTag: 5b433b31-5165-43e2-8469-a47efba9dbd7
+		summarizeBy: sum
+		sourceColumn: Discount Amount 6
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 7'
+		dataType: double
+		lineageTag: 9cc31015-b15a-4007-adf4-32da335b42a3
+		summarizeBy: sum
+		sourceColumn: Discount Amount 7
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 8'
+		dataType: double
+		lineageTag: 45736864-79b9-428b-a85a-2dae9d696f70
+		summarizeBy: sum
+		sourceColumn: Discount Amount 8
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 9'
+		dataType: double
+		lineageTag: b58cddae-591c-451a-86ae-48b55c1168d4
+		summarizeBy: sum
+		sourceColumn: Discount Amount 9
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 10'
+		dataType: double
+		lineageTag: cb547516-165a-443a-a673-3e52ffce460e
+		summarizeBy: sum
+		sourceColumn: Discount Amount 10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Amount 11'
+		dataType: double
+		lineageTag: 38769819-e9e9-41d8-a570-7a457c7556e6
+		summarizeBy: sum
+		sourceColumn: Discount Amount 11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Origin 1'
+		dataType: string
+		lineageTag: fb39f71e-8a9c-4cb2-8745-4394e2b58367
+		summarizeBy: none
+		sourceColumn: Discount Origin 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 2'
+		dataType: string
+		lineageTag: 6354a06e-ab66-4ec3-91f2-920450ebdce0
+		summarizeBy: none
+		sourceColumn: Discount Origin 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 3'
+		dataType: string
+		lineageTag: 2fc44122-2b37-42c6-8bd4-a07af8acce55
+		summarizeBy: none
+		sourceColumn: Discount Origin 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 4'
+		dataType: string
+		lineageTag: d8d8a880-cfaf-4927-92a8-04e18c821688
+		summarizeBy: none
+		sourceColumn: Discount Origin 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 5'
+		dataType: string
+		lineageTag: c5ee0dd6-f717-4e90-b179-397ed8ad513b
+		summarizeBy: none
+		sourceColumn: Discount Origin 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 6'
+		dataType: string
+		lineageTag: 511f6a50-47de-4f10-ad00-b29cdb4e4b11
+		summarizeBy: none
+		sourceColumn: Discount Origin 6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 7'
+		dataType: string
+		lineageTag: 23d45b0f-41d2-4c35-b69d-fcf5f259f1fb
+		summarizeBy: none
+		sourceColumn: Discount Origin 7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 8'
+		dataType: string
+		lineageTag: 6db9ff39-8a2b-4f1e-a143-35492ca88f27
+		summarizeBy: none
+		sourceColumn: Discount Origin 8
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 9'
+		dataType: string
+		lineageTag: 95c00c41-b4f5-4353-9da6-7b88583df623
+		summarizeBy: none
+		sourceColumn: Discount Origin 9
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 10'
+		dataType: string
+		lineageTag: 34785935-cad1-43a0-a8da-7490c17cd2cf
+		summarizeBy: none
+		sourceColumn: Discount Origin 10
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Origin 11'
+		dataType: string
+		lineageTag: c771a578-2e99-43e1-b9c1-9ee5af2063e2
+		summarizeBy: none
+		sourceColumn: Discount Origin 11
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Discount Amount'
+		dataType: double
+		lineageTag: 1f124287-814e-42d6-a526-65c0d79869b4
+		summarizeBy: sum
+		sourceColumn: Total Discount Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Invoice Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e6b0b13-173c-4a2c-a4eb-dce7d2d31c45
+		summarizeBy: sum
+		sourceColumn: Sales Invoice Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Transaction Type'
+		dataType: string
+		lineageTag: 9b870f91-2821-4c50-823f-520a05f2dfb6
+		summarizeBy: none
+		sourceColumn: Sales Invoice Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Document Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f1de8692-3a24-454c-a72b-5b123fedf2a5
+		summarizeBy: sum
+		sourceColumn: Sales Invoice Document Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Date'
+		dataType: string
+		lineageTag: 6d6720e0-b74c-4a69-b3e3-baa5ed0f7be0
+		summarizeBy: none
+		sourceColumn: Sales Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Posting Date'
+		dataType: string
+		lineageTag: e50c3481-b85a-412b-bd90-51a3a9f0e7a8
+		summarizeBy: none
+		sourceColumn: Sales Invoice Posting Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Amount'
+		dataType: double
+		lineageTag: 8abb717e-e61a-4e02-a439-3dc7ad177a40
+		summarizeBy: sum
+		sourceColumn: Sales Invoice Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount Invoicing Tax'
+		dataType: double
+		lineageTag: 6d3237b1-743f-46d5-8b2f-893c4134d9e7
+		summarizeBy: sum
+		sourceColumn: Sales Amount Invoicing Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Line Status'
+		dataType: string
+		lineageTag: 87a1d8f8-cfed-452a-a591-0c9c593bbbd3
+		summarizeBy: none
+		sourceColumn: Cost Line Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: e33436bb-b7b3-4d49-a179-0649e5f8c8fa
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quotation
+		dataType: string
+		lineageTag: 69523dfd-91e6-412e-b4e1-134b08a34829
+		summarizeBy: none
+		sourceColumn: Quotation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Repair Warranty'
+		dataType: string
+		lineageTag: 5c50462a-7a34-4c67-8c28-d92b816ccf74
+		summarizeBy: none
+		sourceColumn: Repair Warranty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warranty
+		dataType: string
+		lineageTag: 2a20fdd9-a465-40d7-bf3c-897fd6a5e180
+		summarizeBy: none
+		sourceColumn: Warranty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quote
+		dataType: string
+		lineageTag: f0ad7b7d-30b6-4fe2-9056-fbbd2d922d1e
+		summarizeBy: none
+		sourceColumn: Quote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Revision'
+		dataType: int64
+		formatString: 0
+		lineageTag: 076f03ff-ce4d-4243-89aa-e7ddbc0907ee
+		summarizeBy: sum
+		sourceColumn: Quote Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quotation Cost Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06317731-1d4c-4473-ad54-bca9607a39ce
+		summarizeBy: sum
+		sourceColumn: Quotation Cost Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Cost Line Alternative'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72f4fde9-b4b6-4464-941b-bdb2e23d78c1
+		summarizeBy: sum
+		sourceColumn: Quote Cost Line Alternative
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Sales Price'
+		dataType: double
+		lineageTag: 227d2fed-6581-499e-a21d-557770760f5f
+		summarizeBy: sum
+		sourceColumn: Estimated Sales Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Cost Amount 1'
+		dataType: double
+		lineageTag: 1ade963a-8960-497e-805b-d370f2b4a352
+		summarizeBy: sum
+		sourceColumn: Total Cost Amount 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Cost Amount 2'
+		dataType: double
+		lineageTag: 4ac089e9-da94-45bb-9932-c535f2b29e70
+		summarizeBy: sum
+		sourceColumn: Total Cost Amount 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Cost Amount 3'
+		dataType: double
+		lineageTag: b1525e1f-41b1-43ab-a643-64579346bd8f
+		summarizeBy: sum
+		sourceColumn: Total Cost Amount 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: b9ada7d4-e8b8-4664-a095-03cd2526ab51
+		summarizeBy: sum
+		sourceColumn: Financial Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: ba19dc72-47b6-4405-938c-3ddeeac2a9af
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Document
+		dataType: int64
+		formatString: 0
+		lineageTag: a894f9a6-d8eb-4f3f-a7f3-5559850183ea
+		summarizeBy: sum
+		sourceColumn: Document
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: int64
+		formatString: 0
+		lineageTag: bd411edd-a58d-45e4-b719-21043e0bad6e
+		summarizeBy: sum
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 31e55feb-9413-4868-928a-be6a83de41f8
+		summarizeBy: sum
+		sourceColumn: Sequence Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Print on Invoice'
+		dataType: string
+		lineageTag: cef3f03e-e7db-43b3-b00c-0328bed05dd1
+		summarizeBy: none
+		sourceColumn: Print on Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 825987b4-2d34-4a91-a66e-ba843ec6f181
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT Based On'
+		dataType: string
+		lineageTag: a395c834-646b-4930-a789-e7c87cae06a2
+		summarizeBy: none
+		sourceColumn: VAT Based On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Classification'
+		dataType: string
+		lineageTag: 540cfb7d-c10a-4f13-945b-0811e8cecf61
+		summarizeBy: none
+		sourceColumn: Tax Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Tax Country'
+		dataType: string
+		lineageTag: dea65758-a1e0-43e3-b199-c1c5b6085ae4
+		summarizeBy: none
+		sourceColumn: Business Partner Tax Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exempt
+		dataType: string
+		lineageTag: bd148c7d-32f5-4765-b539-fc3d3fed47ca
+		summarizeBy: none
+		sourceColumn: Exempt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Exemption Certificate'
+		dataType: string
+		lineageTag: 485c859c-8460-46c3-9935-4bcabeefab76
+		summarizeBy: none
+		sourceColumn: Tax Exemption Certificate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Exemption Reason'
+		dataType: string
+		lineageTag: aa440f4b-ed26-4703-a93d-9cc974885921
+		summarizeBy: none
+		sourceColumn: Tax Exemption Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Material Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: eb123ab8-2b1a-42e1-a70f-05bca1032960
+		summarizeBy: sum
+		sourceColumn: Related Material Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Updated'
+		dataType: string
+		lineageTag: 0d79102f-a3bd-4c3b-826e-216de694f660
+		summarizeBy: none
+		sourceColumn: Cost Updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Cost Line ID'
+		dataType: string
+		lineageTag: d4af2501-792c-457b-861e-d791cfa3b60f
+		summarizeBy: none
+		sourceColumn: Estimated Cost Line ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Cost Line'
+		dataType: string
+		lineageTag: f93825f3-393b-49cf-873e-cd2c57bd1262
+		summarizeBy: none
+		sourceColumn: Estimated Cost Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Line'
+		dataType: string
+		lineageTag: 57102390-9c63-4028-b3c4-8587866dcd7b
+		summarizeBy: none
+		sourceColumn: Actual Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcontractor
+		dataType: string
+		lineageTag: e6fd9272-791f-4a52-a24c-79860d631b7a
+		summarizeBy: none
+		sourceColumn: Subcontractor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 9db1c7e4-5d08-4e0a-bef2-eab841465574
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		dataType: string
+		lineageTag: a6aca124-3a3b-4945-9d5d-34c1f19e43f7
+		summarizeBy: none
+		sourceColumn: Element
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activity
+		dataType: string
+		lineageTag: 114b909d-e826-432a-ad1e-9b7dde53e5f5
+		summarizeBy: none
+		sourceColumn: Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Peg Origin'
+		dataType: string
+		lineageTag: 8930ca46-0223-410f-ba86-130efe1463d3
+		summarizeBy: none
+		sourceColumn: Project Peg Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Travel Rate Book'
+		dataType: string
+		lineageTag: 5af825be-66ba-4b75-abe9-3f28b1445da5
+		summarizeBy: none
+		sourceColumn: Travel Rate Book
+
+		annotation SummarizationSetBy = Automatic
+
+	column Text
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c2a3f61-cf61-4b09-bbea-641f9e7c123e
+		summarizeBy: sum
+		sourceColumn: Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column orno_acln_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: f5ae972a-b079-403b-b520-b6d9b3e396b1
+		summarizeBy: sum
+		sourceColumn: orno_acln_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column orno_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bfd9abed-83b8-4814-adcd-a147f3c25ce4
+		summarizeBy: sum
+		sourceColumn: orno_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column emno_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bf8f1c79-8eaa-4a7b-851a-673be9520662
+		summarizeBy: sum
+		sourceColumn: emno_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column tltp_tnum_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c152b268-bc47-4f51-af69-a77a5e2ba64c
+		summarizeBy: sum
+		sourceColumn: tltp_tnum_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column tltp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 75579da0-5166-4223-ac2c-8391c2f61262
+		summarizeBy: sum
+		sourceColumn: tltp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccmp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 05d232e8-feb9-4d1e-b3e7-4c82d49025fe
+		summarizeBy: sum
+		sourceColumn: ccmp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cvat_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: fbc3f5bf-b4c4-4ae3-89ee-0c7c27fc1595
+		summarizeBy: sum
+		sourceColumn: cvat_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuni_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 731b15ed-4390-4cc3-bc9d-f8cbcead05b6
+		summarizeBy: sum
+		sourceColumn: cuni_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtno_revn_qtcl_cltn_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 38a5c4a1-bd19-437a-836a-f4f11accaa9f
+		summarizeBy: sum
+		sourceColumn: qtno_revn_qtcl_cltn_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccty_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 46fbe03f-a05c-462c-be1b-9f635d5be520
+		summarizeBy: sum
+		sourceColumn: ccty_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column bpcl_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e896ef4-0225-456f-bbe0-043f9a9396af
+		summarizeBy: sum
+		sourceColumn: bpcl_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column bptc_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: f36affa4-b7aa-436b-a3f5-33fec5e5fed2
+		summarizeBy: sum
+		sourceColumn: bptc_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column exrs_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a2b676e-a680-492b-8b9b-e9e97498de95
+		summarizeBy: sum
+		sourceColumn: exrs_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column bfbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 75fe30fd-aa1d-4ea8-af83-6d444014dcfb
+		summarizeBy: sum
+		sourceColumn: bfbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cprj_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d9dc946d-283b-4995-97d6-7e02101e1853
+		summarizeBy: sum
+		sourceColumn: cprj_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column trbk_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d185d132-efcf-40a5-b0b4-339870a7a2a2
+		summarizeBy: sum
+		sourceColumn: trbk_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column txta_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e92eefef-2fb2-46d0-86ca-a4a594c5d466
+		summarizeBy: sum
+		sourceColumn: txta_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: d7fae487-b672-48f0-8443-38189ac5d6bd
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c80292bc-c021-4bdf-81fe-bf809d7c932e
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 95cd3de0-a0d5-4943-b707-e6e131c4fb23
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a3ec8771-b7f7-44bd-8451-45cc51344b00
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column CC_Service_Ord_Item = Service_Order_Other_Costs[Service Order] & "-" & Service_Order_Other_Costs[Activity Line Number]
+		lineageTag: 78e7f6c0-f8ad-4371-9529-0424d206d057
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rep Curr' = LOOKUPVALUE(Companies[Local Currency],Companies[Company Code],Service_Order_other_Costs[Sales Invoice Company])
+		lineageTag: 8c098fb7-d54b-4e9b-82b6-6363b3ced6af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FOC Other Price' =
+			
+			IF([FOC Activities (Costed or Closed)] > 0, LOOKUPVALUE('MD_Service_Items (tsmdm200)'[Service Price],'MD_Service_Items (tsmdm200)'[Item], Service_Order_Other_Costs[Item],'MD_Service_Items (tsmdm200)'[Currency], Service_Order_other_Costs[Rep Curr]),0)
+		lineageTag: 94042454-10d2-4bf5-92be-6d42ac02e081
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Service_Order_Other_Costs-99f8b250-29b7-490a-b5e6-af83eb3ee62e = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"56fd01ef-2f95-444b-8778-7829fa5c5247" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="56fd01ef-2f95-444b-8778-7829fa5c5247"]}[Data],
+				    KWE_tssoc240_Service_Order_Other_Costs_ = #"56fd01ef-2f95-444b-8778-7829fa5c5247"{[entity="KWE_tssoc240_Service_Order_Other_Costs",version=""]}[Data]
+				in
+				    KWE_tssoc240_Service_Order_Other_Costs_
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1705 @@
+table Purchases
+	lineageTag: e8152f7d-e3bf-4c5e-b904-d42d98e26a3c
+
+	measure 'OTIF% Total' = ```
+			
+			DIVIDE(
+			    IF( ISBLANK( [Total OTIF Receipted Order Count] ), 0, [Total OTIF Receipted Order Count]  ), [Total Receipted Order Count]
+			    )
+			    
+			/* 
+			DIVIDE(
+			    IF(ISBLANK(
+			        CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[On Time and In Full Status] = 1
+			            )
+			        ),
+			        0,
+			        CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[On Time and In Full Status] = 1
+			            )
+			        ),
+			    CALCULATE(
+			        COUNTA('Purchases'[Purchase Order]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey])
+			    )
+			) */
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f7f71cd8-25dd-4dd4-99a9-218ee8062006
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Order Amount Report Currency' = SUM('Purchases'[Order Amount Report Currency])
+		formatString: #,0
+		lineageTag: 2f9c618c-5949-4f74-848b-0439eae355ac
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Due Amount Report Currency' = SUM('Purchases'[Due Amount Report Currency])
+		formatString: #,0
+		lineageTag: d8ef149f-9d2b-48c0-8d19-ec6a5acb0770
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Overdue Amount Report Currency' = SUM('Purchases'[Overdue Amount Report Currency])
+		formatString: #,0
+		lineageTag: 7d8d5b54-fefc-46a2-9736-ae43757a65a8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Count of Orders' = ```
+			DISTINCTCOUNT(Purchases[Purchase Order]) 
+			 
+			```
+		formatString: #,0
+		lineageTag: 4bd6b7bb-5e86-477f-b0ba-8e5836b2022c
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Total Ordered Quantity Abs' =
+			//SUM(Purchases[Ordered Quantity])
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR yrs = VALUES('Calendar_Std'[Year])
+			
+			RETURN
+			SWITCH(prd_t, 1, CALCULATE(SUM(Purchases[Ordered Quantity]),'Calendar'[Year Cal] IN yrs),
+			              CALCULATE(SUM(Purchases[Ordered Quantity]),'Calendar'[Year] IN yrs))
+		formatString: #,0
+		lineageTag: 0927edb8-2c6b-41ed-abd1-19744ee1fd8d
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTD% Total' = ```
+			
+			DIVIDE( CALCULATE(
+			    COUNTA('Purchases'[Purchase Order]),
+			     USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			    'Purchases'[On-time Status] = 1 ),
+			  CALCULATE(COUNTA('Purchases'[Purchase Order]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )  ) 
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 58ff0d8e-30f3-4873-b4fb-9147862d9cf8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Confirmed Order %' =
+			DIVIDE (
+			        SUM ( 'Purchases'[Confirmed Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 30c04ba9-432e-4f82-86c1-8ad8ece60fff
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Amount Report Currency >= 60 Days Terms' = SUM(Purchases[Report Currency >=60 Days Terms])
+		formatString: #,0
+		lineageTag: 8e0187cc-919d-449c-b769-c7452b32d09f
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Amount Report Currency <60 Days Terms' = SUM(Purchases[Report Currency <60 Days Terms])
+		formatString: #,0
+		lineageTag: 4df27937-1a7e-48c7-978f-c87daedc72e8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average PO Value' = DIVIDE([Total Order Amount Report Currency], DISTINCTCOUNT(Purchases[Purchase Order]))
+		formatString: #,0
+		lineageTag: cfc06a40-e8eb-49b1-abb9-03111fb260db
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Planned v Manual %' =
+			DIVIDE (
+			        CALCULATE(DISTINCTCOUNT('Purchases'[Purchase Order]), FILTER(Purchases, Purchases[Origin] IN{"EP", "Sales", "Service"})),
+			        DISTINCTCOUNT('Purchases'[Purchase Order])
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 884350fa-fc5e-4e4c-a076-00f87d54a1d1
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTIF% v Target' =
+			
+			VAR Target = LOOKUPVALUE(Targets[Target], Targets[Measure], "OTIF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+			RETURN
+			[OTIF% Total] - Target
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1e3e83f7-088f-4a6a-b192-2736e8edb450
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTIF% Target' = LOOKUPVALUE(Targets[Target], Targets[Measure], "OTIF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cd0e3235-3c69-4cb3-854e-83889f4cc33e
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Confirmed% Target' = LOOKUPVALUE(Targets[Target], Targets[Measure], "CONF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 848a36f2-453d-459b-a615-7cd71399b403
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Confirmed% v Target' =
+			
+			VAR Target = LOOKUPVALUE(Targets[Target], Targets[Measure], "CONF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+			RETURN
+			[Confirmed Order %] - Target
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f84ff235-91c2-4d2d-9895-1770695eedb8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTD% Target' = LOOKUPVALUE(Targets[Target], Targets[Measure], "OTIF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 9ac89875-e70e-4d09-8747-9f5b866fa57b
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTD% v Target' =
+			
+			VAR Target = LOOKUPVALUE(Targets[Target], Targets[Measure], "OTIF", Targets[Period], MAX(Purchases[Year-Period Ordered]))/100
+			RETURN
+			[OTD% Total] - Target
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 5bf132c3-a826-409e-aa58-1cea5496a2da
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure '60 and Over Credit Days % of Total' = DIVIDE([Amount Report Currency >= 60 Days Terms], [Total Order Amount Report Currency])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 293459ea-8785-4c8f-98b3-37f45a560bbf
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'OTD% Colour' = if([OTD% Total] >= 0.95,"#BFEFB5","#EFB5B9")
+		lineageTag: c411fdf6-cc57-4808-a149-d5c474c350ca
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTIF% Colour' = if([OTIF% Total] >= 0.95,"#BFEFB5","#EFB5B9")
+		lineageTag: 68d44f1d-e0a0-499e-ab77-e18439f29453
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Confirmed% Colour' = if([Confirmed Order %] <> 1,"#EFB5B9","#BFEFB5")
+		lineageTag: cff45a9d-fa91-4894-87d3-fb000b5b878a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Planned% Colour' = if([Planned v Manual %] >= 0.9,"#BFEFB5","#EFB5B9")
+		lineageTag: 77f3603c-cfad-4cab-85ef-4ac9106fb401
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '60 Days% Colour' = if([60 and Over Credit Days % of Total] >= 0.75,"#BFEFB5","#EFB5B9")
+		lineageTag: 8918b164-613e-4490-aefe-c932e3cb752a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Price' =
+			//DIVIDE(SUM(Purchases[Order Amount Report Currency]),SUM(Purchases[Ordered Quantity]))
+			DIVIDE([Total Order Amount Report Currency],[Total Ordered Quantity])
+		formatString: 0.0
+		lineageTag: aedc5849-7594-4894-88b0-32d8add6c075
+
+		changedProperty = IsHidden
+
+	measure 'Total Receipted Order Count' = ```
+			CALCULATE(COUNTA('Purchases'[Purchase Order]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) ) 
+			```
+		lineageTag: e04a2beb-dd40-4f07-8e74-6641d478bca8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTIF Order Good Count' = ```
+			CALCULATE(
+			    COUNTA('Purchases'[Purchase Order]),
+			     USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			    'Purchases'[On Time and In Full Status] = 1
+			)
+			```
+		lineageTag: e082f682-68ac-4070-b085-bd1e8ce3293c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Receipt Amount Report Currency' =
+			
+			CALCULATE(SUM(Purchases[Receipt Amount Report Currency]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )
+		formatString: #,0
+		lineageTag: 947ad41f-5afd-4590-a91b-8da7a801a01b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'OTIF Days Count' = COUNT(Purchases[OTIF Working Days])
+		lineageTag: 80915518-9fc3-4c76-9183-d3cf25038e3b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTNIF Order Count' = ```
+			CALCULATE(
+			    COUNTA('Purchases'[Purchase Order]),
+			     USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			    'Purchases'[In Full Status] = 0, 'Purchases'[On-time Status] = 1 
+			)
+			```
+		lineageTag: 52802c59-1519-4e03-9f90-47733bf54c7d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Receipt Quantity' = ```
+			
+			CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]))
+			
+			//VAR Periods = VALUES('Calendar'[Year-Period])
+			
+			//RETURN
+			
+			// CALCULATE(SUM(Purchases[Delivered Quantity]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )
+			
+			//VAR Period = SELECTEDVALUE('Calendar'[Year-Period])
+			
+			```
+		formatString: #,0
+		lineageTag: f2f995d5-7b81-4ad4-983a-b27aadd895a2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Confirmed Order Count' =
+			
+			SUM ( 'Purchases'[Confirmed Status] )
+		lineageTag: def87ac3-5873-4125-ad98-1e4b9707b624
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Not Confirmed Order Count' = ```
+			
+			COUNT ( 'Purchases'[Purchase Order] ) - SUM ( 'Purchases'[Confirmed Status] )
+			        
+			```
+		lineageTag: dcbc078b-bd84-4311-9395-a4dd485f34d5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Confirmed / Total' = IF([Confirmed Order Count] & "/" & [Line Count] = "/", BLANK(), [Confirmed Order Count] & "/" & [Line Count])
+		lineageTag: 9dcaec7f-b19c-497a-b3d8-a7712f7cd2a7
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Line Count' = COUNT(Purchases[PO No/Pos/Seq])
+		lineageTag: 746ec5c2-0345-4baf-b303-4512ace37cdb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Receipt_Quantity =
+			
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR periods = VALUES('Calendar'[Year-Period])
+			RETURN
+			
+			SWITCH(prd_t, 1, CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Month] IN periods), CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Period] IN periods) )
+			/*
+			SWITCH(prd_t, 1, CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Month] IN periods), CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Period] IN periods) )
+			
+			 CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )
+			 */
+		formatString: #,0
+		lineageTag: 34d4ee04-cfeb-47d1-8016-89718dfb9008
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Receipt_Amount_Rep_Curr =
+			
+			CALCULATE( sum(Purchases[Receipt Amount Report Currency]), USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar'[DateKey] ))
+		formatString: #,0
+		lineageTag: 5c0ea16c-b8ce-48c9-82d9-b637cae89873
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Open PO Qty' = ```
+			sum(Purchases[Ordered Quantity]) - CALCULATE(sum(Purchases[Delivered Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar'[DateKey]))
+			// [Order Qty] - [Receipt_Quantity] 
+			```
+		formatString: #,0
+		lineageTag: 6642a49a-50ba-4b2b-b6f9-571968462a1c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Last Purchase Price' =
+			SUM(KWE_tdipu100_Item_Actual_Purchase_Prices[Latest Purchase Price])
+			// (DIVIDE([Invoice Amount Report Currency], sum(Purchases[Invoiced Quantity])))
+			// divide([Receipt_Amount_Rep_Curr],[Receipt_Quantity]))
+		formatString: 0.00
+		lineageTag: e5a69cfa-c033-4888-aa88-01f53f50d327
+
+		changedProperty = IsHidden
+
+	measure 'Open PO Value' = sum(Purchases[Order Amount Report Currency]) - [Receipt_Amount_Rep_Curr]
+		formatString: #,0
+		lineageTag: a80e6b30-4148-4449-9c5e-0d2a7c70a401
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Std Price' = DIVIDE(sum(Purchases[Order Amount Report Currency]),SUM(Purchases[Ordered Quantity]))
+		formatString: 0.00
+		lineageTag: 500d6cf4-b626-4e68-806b-75f214d8abf1
+
+		changedProperty = IsHidden
+
+	measure 'Receipted Qty (Comp)' =
+			
+			CALCULATE(SUM(Purchases[Delivered Quantity]), REMOVEFILTERS('Calendar'), USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar Comp'[DateKey]) )
+			/* CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]), REMOVEFILTERS('Calendar'), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar Comp'[DateKey] ) */
+			
+			//ALL('Calendar'),USERELATIONSHIP('Calendar'[DateKey], 'Calendar Comp'[DateKey]),
+		formatString: #,0
+		lineageTag: 81d881a1-70bb-447c-9438-a99709eba849
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Receipt_Amount_Rep_Curr_Comp = CALCULATE( sum(Purchases[Receipt Amount Report Currency]), REMOVEFILTERS('Calendar'), USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar Comp'[DateKey] ))
+		formatString: #,0
+		lineageTag: 378766c3-ffe1-49b7-84a2-b639cd5d1864
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Open PO Qty (Comp)' = [Order Qty (Comp)] - [Receipted Qty (Comp)]
+		formatString: 0
+		lineageTag: dffcc21c-e8fb-494e-a38f-f90af0816093
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Order Qty (Comp)' = CALCULATE(sum(Purchases[Ordered Quantity]), KEEPFILTERS('Calendar Comp'))
+		lineageTag: e2114506-0042-426f-a329-e3fb0d06b74f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Qty' = CALCULATE(sum(Purchases[Ordered Quantity]))
+		lineageTag: 608374b8-76fb-49e1-9708-0e7365abc034
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ord Val (Comp)' = CALCULATE(sum(Purchases[Order Amount Report Currency]), KEEPFILTERS('Calendar Comp'))
+		lineageTag: 0aafa098-31dc-4c68-98b7-1cf4effb9c95
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open PO Val (Comp)' = ```
+			[Ord Val (Comp)] - [Receipt_Amount_Rep_Curr_Comp]
+			
+			```
+		lineageTag: e57fc57e-22fb-4341-a44c-e4f701360758
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Purchase Price (Comp)' =
+			CALCULATE( DIVIDE( [Invoice Amount Report Currency], sum(Purchases[Invoiced Quantity]) ), KEEPFILTERS('Calendar Comp'))
+			//DIVIDE( CALCULATE([Invoice Amount Report Currency],KEEPFILTERS('Calendar Comp')), CALCULATE(sum(Purchases[Invoiced Quantity]), KEEPFILTERS('Calendar Comp')) )
+		lineageTag: c325d382-5b4c-4243-b863-0e8170853823
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Confirmed Receipted Order %' = ```
+			
+			 DIVIDE (
+			        SUM ( 'Purchases'[Confirmed Status] ),
+			        CALCULATE(COUNT('Purchases'[Purchase Order]),USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar'[DateKey]))) 
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 63e98708-d127-4940-85ee-b63c0e2431e0
+
+	measure 'Count of Receipted Orders' = CALCULATE(DISTINCTCOUNT(Purchases[Purchase Order]),USERELATIONSHIP(Purchases[Actual Receipt Date],'Calendar'[DateKey]))
+		formatString: #,0
+		lineageTag: 3d3ae4a6-3ace-4c65-b28a-347632130f9a
+
+	measure 'Overdue Value' = sum(Purchases[Overdue Amount Report Currency])
+		formatString: #,0
+		lineageTag: 8878f4bc-3a55-46ed-8600-7fa82ae637d8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Overdue Qty' = sum(Purchases[Overdue Quantity])
+		formatString: #,0
+		lineageTag: 0854a720-af14-4ad1-a1da-989e2a226318
+
+	measure 'OTIF% Total (Late 2 Days)' = ```
+			
+			DIVIDE([Upto 2days Late OTIF Receipted Order Count], [Total Receipted Order Count])
+			
+			/* DIVIDE(
+			    IF(ISBLANK(
+			        CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[Upto 2 Days Late Status] = 1 
+			            )
+			        ),
+			        0,
+			        CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[Upto 2 Days Late Status] = 1
+			            )
+			        ),
+			    CALCULATE(
+			        COUNTA('Purchases'[Purchase Order]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey])
+			    )
+			)  */
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b31c2c9e-f8a4-4484-950a-925bb6d85cc1
+
+	measure 'OTIF% 2d late Colour' = if([OTIF% Total (Late 2 Days)] >= 0.95,"#BFEFB5","#EFB5B9")
+		lineageTag: 9bd759dc-9380-4818-aae3-c0b958d1c2b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure OTIF = ```
+			CALCULATE(DISTINCTCOUNT('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[On Time and In Full Status] = 1 )
+			
+			/* CALCULATE(
+			            DISTINCTCOUNT('Purchases'[Purchase Order]), //COUNTA
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[On Time and In Full Status] = 1
+			            ) */
+			
+			/* OTIF Fisc/Cal Dax??= 
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR periods = VALUES('Calendar_Std'[Year Period])
+			RETURN
+			
+			SWITCH(prd_t, 
+			 1, CALCULATE(DISTINCTCOUNT('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]),'Purchases'[On Time and In Full Status] = 1,'Calendar'[Year-Month] IN periods), CALCULATE(DISTINCTCOUNT('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]), 'Purchases'[On Time and In Full Status] = 1,'Calendar'[Year-Period] IN periods) ) */
+			```
+		lineageTag: d332db7e-d294-46b6-9260-cbade03d6ce7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On Time NOT In Full' = ```
+			CALCULATE(DISTINCTCOUNT('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[On-time Status] = 1, Purchases[In Full Status] = 0 )         
+			```
+		lineageTag: 4d08747b-d6fd-4289-a582-b136e1696f0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Early In Full' =
+			
+			DIVIDE(
+			    IF(ISBLANK([Early IN Full Receipts]), 0,[Early IN Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d2086345-c311-4515-ba3b-5c934a8c211c
+
+	measure '% Early NOT In Full' =
+			
+			DIVIDE(
+			    IF(ISBLANK([Early NOT in Full Receipts]), 0,[Early NOT in Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d51bda21-6327-4315-9864-3b1ff5afb61c
+
+	measure '% Late In Full' =
+			
+			
+			DIVIDE(
+			    IF(ISBLANK([Late in Full Receipts]), 0,[Late in Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bb868c45-006c-44d9-828a-d37567b908da
+
+	measure '% Late NOT In Full' =
+			
+			DIVIDE(
+			    IF(ISBLANK([Late NOT In Full Receipts]), 0,[Late NOT In Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b2430d9b-829a-43c4-8400-6fe82f23ca0d
+
+	measure '% On Time NOT In Full' =
+			
+			DIVIDE(
+			    IF(ISBLANK([On-time NOT In Full Receipts]), 0,[On-time NOT In Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6c9ff639-e9b9-47a4-9f56-634ce1aac85a
+
+	measure '% On Time In Full' =
+			
+			DIVIDE(
+			    IF(ISBLANK([On-time IN Full Receipts]), 0,[On-time IN Full Receipts] ),
+			    [Total OTIF Receipted Order Count]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 37302a20-ff8c-49ff-bed0-9ce9cae1f9a0
+
+	measure 'OTD% Total (Late by 2 days)' = ```
+			
+			DIVIDE( CALCULATE(
+			    COUNTA('Purchases'[Purchase Order]),
+			     USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			    'Purchases'[Upto 2 Days Late Status] = 1 ),
+			CALCULATE(COUNTA('Purchases'[Purchase Order]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey])) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8b1c4200-2318-4f39-8074-d628e4b3ae41
+
+	measure 'OTD% 2 da late Colour' = if([OTD% Total (Late by 2 days)] >= 0.95,"#BFEFB5","#EFB5B9")
+		lineageTag: e9a7bb65-8394-4265-8cc5-74073d9b8f83
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Receipt Quantity trx' = ```
+			
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR periods = VALUES('Calendar'[Year-Period])
+			RETURN
+			SWITCH(prd_t, 0, CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Period] IN periods),
+			              1, CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]),'Calendar'[Year-Month] IN periods) )
+			              
+			//CALCULATE(SUM(WH_Invntry_trx[Quantity (Inventory Unit)]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]))
+			// KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Transaction Type] = "Receipt"
+			/* CALCULATE(SUM(Purchases[Delivered Quantity]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 'Calendar'[Year-Period] in Periods) */
+			```
+		lineageTag: 56682d42-751e-463f-915d-b544fc1fe719
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-time NOT In Full Receipts' = CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] > -3, 'Purchases'[Days early/late] < 3, Purchases[In Full Status] = 0 )
+		lineageTag: 607eacad-fab9-4c24-8090-41b8ec22c087
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total OTIF Receipted Order Count' = ```
+			
+			CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[On Time and In Full Status] = 1
+			            )
+			```
+		formatString: #,0
+		lineageTag: c26c8032-d77c-40f0-95d7-afdb29ff7e94
+
+	measure 'Late NOT In Full Receipts' = ```
+			CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] < -2, Purchases[In Full Status] = 0 )         
+			```
+		lineageTag: 9e540137-3d24-4b2e-92b5-e715449566bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Early NOT in Full Receipts' = CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] > 2, Purchases[In Full Status] = 0 )
+		lineageTag: 11c07ae7-0bfc-4307-9a22-4feb58c6c68c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Early IN Full Receipts' = CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] > 2, Purchases[In Full Status] = 1 )
+		lineageTag: 9e6b0e8b-da82-46c7-a48e-6b9725b02ef1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late IN Full Receipts' = ```
+			CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] < -2, Purchases[In Full Status] = 1 )    
+			```
+		lineageTag: a4f8d335-5052-4d81-a3c5-d017558b3ac5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-time IN Full Receipts' = ```
+			CALCULATE(COUNTA('Purchases'[Purchase Order]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Purchases'[Days early/late] > -3, 'Purchases'[Days early/late] < 3, Purchases[In Full Status] = 1 )     
+			```
+		lineageTag: cc729cae-7fa2-4473-9d3e-cb6386dc72f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Working Days Between Planned & Actual Receipt' =
+			
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR periods = VALUES('Calendar'[Year-Period])
+			RETURN
+			
+			SWITCH(prd_t, 0, CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Period] IN periods),
+			              1, CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Month] IN periods) )
+			
+			/* CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases') ) */
+		lineageTag: 06423eb1-0357-4216-88ab-437e8e4c9ffd
+
+	measure 'Total Order Amount Report Currency Abs' = ```
+			SUM('Purchases'[Order Amount Report Currency])
+			
+			```
+		formatString: #,0
+		lineageTag: ac11f2f3-a042-408e-85da-8853b1629e71
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Receipt Quantity Abs' = CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]))
+		formatString: #,0
+		lineageTag: 91efcca3-06cb-484c-9851-9325d545990c
+
+	measure 'Total Ordered Quantity' = SUM(Purchases[Ordered Quantity])
+		lineageTag: 118b84f8-38ed-43f6-a975-3d8aae5687d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Upto 2days Late OTIF Receipted Order Count' = ```
+			
+			   CALCULATE(
+			            COUNTA('Purchases'[Purchase Order]),
+			            USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 
+			            'Purchases'[Upto 2 Days Late Status] = 1 
+			            )
+			```
+		lineageTag: 54d02bb1-f0c4-43ec-af44-33de7dac0228
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Ordered Quantity Basic' = SUM(Purchases[Ordered Quantity])
+		formatString: #,0
+		lineageTag: 98759d7e-3b29-4d2b-8581-fb847931cfe4
+
+	measure 'Count of Orders Basic' = ```
+			DISTINCTCOUNT(Purchases[Purchase Order])
+			 
+			```
+		formatString: #,0
+		lineageTag: 941f0a64-eb0e-4f5f-b635-94b7514448d8
+
+	measure 'Total Due Quantity' =
+			
+			// currently not being used!!, might need to use in "By Supplier" page for flip measures.
+			//VAR Period = SELECTEDVALUE('Calendar'[Year-Period])
+			//RETURN
+			//CALCULATE(SUM(Purchases[Receipt Amount Report Currency]), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]), 'Calendar'[Year-Period] = Period)
+			//VAR Period = SELECTEDVALUE('Calendar'[Year-Period])
+			VAR Periods = VALUES('Calendar'[Year-Period])
+			RETURN
+			CALCULATE(SUM(Purchases[Due Quantity]),Purchases[Due Quantity]<>0 , USERELATIONSHIP(Purchases[OTIF Planned Receipt Date], 'Calendar'[DateKey]), 'Calendar'[Year-Period] in Periods)
+		lineageTag: c711476a-431a-4b27-be91-75ee7e38a594
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 33821ee6-5cc9-4c29-a828-235d8f1c04e1
+		summarizeBy: none
+		sourceColumn: Company
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Purchase Order'
+		dataType: string
+		lineageTag: fb23668f-c595-429a-baae-145cd350d249
+		summarizeBy: none
+		sourceColumn: Purchase Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: int64
+		formatString: 0
+		lineageTag: d2410702-2c95-427a-83fb-b40d77136106
+		summarizeBy: none
+		sourceColumn: Position
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: e5900a1d-b1ff-4fff-b647-ce4e0c2fd255
+		summarizeBy: none
+		sourceColumn: Sequence
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: f48e74bd-3cc9-46e2-9a50-1803705568d7
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buyer
+		dataType: string
+		lineageTag: cc74f193-0e2a-4387-bcdd-95a36afc1fe6
+		summarizeBy: none
+		sourceColumn: Buyer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buy-from Business Partner'
+		dataType: string
+		lineageTag: 94c519e6-260b-4717-8ab8-58f43ed2f775
+		summarizeBy: none
+		sourceColumn: Buy-from Business Partner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Office'
+		dataType: string
+		lineageTag: 0efa3e49-8c2d-40f4-9f39-ede0a7d0263f
+		summarizeBy: none
+		sourceColumn: Purchase Office
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Department'
+		dataType: string
+		lineageTag: 870ad38a-7c12-48ab-a2d7-a22722130df3
+		summarizeBy: none
+		sourceColumn: Financial Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Currency'
+		dataType: string
+		lineageTag: c45cd36d-5c1b-4b24-a5f7-604580894065
+		summarizeBy: none
+		sourceColumn: Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 86a60654-823b-4744-91d9-33697c424a87
+		summarizeBy: none
+		sourceColumn: Financial Company
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Company Currency'
+		dataType: string
+		lineageTag: b462dc9b-da0a-4410-ba2b-9257ee613be6
+		summarizeBy: none
+		sourceColumn: Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'rate date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a570807b-d30f-4355-820c-0075d175b5eb
+		summarizeBy: none
+		sourceColumn: rate date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type'
+		dataType: string
+		lineageTag: d2b18b95-db88-4c65-913f-9a165af1ad19
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5ba0296b-6e9d-4d7c-ae14-942b7f583189
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Planned Receipt Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b149ff82-e862-48e9-b6d8-357e15ef8b00
+		summarizeBy: none
+		sourceColumn: Planned Receipt Date
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Actual Receipt Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8736d077-e727-4003-96dd-16cb29e7fe12
+		summarizeBy: none
+		sourceColumn: Actual Receipt Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Confirmed Receipt Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 46684aec-d869-4059-9d46-695a6662e92c
+		summarizeBy: none
+		sourceColumn: Confirmed Receipt Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dd30dd72-d80e-4b99-93c5-0e186c4f29d4
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OTIF Planned Receipt Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2c1bc611-f638-4c5e-8d06-9d59ea4a3247
+		summarizeBy: none
+		sourceColumn: OTIF Planned Receipt Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Confirmed Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: e326a245-a6ce-4fba-bd0f-f173e7b85ec2
+		summarizeBy: none
+		sourceColumn: Confirmed Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'In Full Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: a3953033-3583-444e-abcd-2964ba2a9822
+		summarizeBy: none
+		sourceColumn: In Full Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'On-time Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e883f95-9419-4881-a35c-0130bf6b1f1c
+		summarizeBy: none
+		sourceColumn: On-time Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Origin
+		dataType: string
+		lineageTag: 81b3fc41-9e08-45a1-9e96-2f85c6d600c8
+		summarizeBy: none
+		sourceColumn: Origin
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 058553cb-f4e5-4b39-98d9-4b7dfd73e897
+		summarizeBy: none
+		sourceColumn: Item
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Unit'
+		dataType: string
+		lineageTag: 7e36c2ed-2b33-44d0-8a89-aba03f308084
+		summarizeBy: none
+		sourceColumn: Purchase Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Final Receipt'
+		dataType: string
+		lineageTag: 999a9497-9365-42bb-beb2-1d397ee7a633
+		summarizeBy: none
+		sourceColumn: Final Receipt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Deliveries Done'
+		dataType: int64
+		formatString: 0
+		lineageTag: caa31ca1-962b-413a-ae32-e3afe6ea30ea
+		summarizeBy: sum
+		sourceColumn: Number of Deliveries Done
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoicing Status'
+		dataType: string
+		lineageTag: 63e8d4d3-c5e4-4e05-a251-044d9487a317
+		summarizeBy: none
+		sourceColumn: Invoicing Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: bc8b8f51-49d0-4e40-8631-8940f6fc59ca
+		summarizeBy: none
+		sourceColumn: Site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: 3fcd50ef-9e87-4cff-9e61-40e6d0bf3dd0
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Terms of Delivery'
+		dataType: string
+		lineageTag: d6468475-236b-43ab-ae4c-4a97a0cda089
+		summarizeBy: none
+		sourceColumn: Terms of Delivery
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Terms of Payment'
+		dataType: string
+		lineageTag: b82698d0-1e68-4414-9a73-5ce94c9c3a7d
+		summarizeBy: none
+		sourceColumn: Terms of Payment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordered Quantity'
+		dataType: double
+		lineageTag: b9152a93-dc33-4a40-afcf-cb0782cbd4db
+		summarizeBy: sum
+		sourceColumn: Ordered Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Delivered Quantity'
+		dataType: double
+		lineageTag: bc9405f6-1d69-44e4-92df-85d87c460fbf
+		summarizeBy: sum
+		sourceColumn: Delivered Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoiced Quantity'
+		dataType: double
+		lineageTag: 8463b1bc-700d-4653-b201-ad19572b2ca4
+		summarizeBy: sum
+		sourceColumn: Invoiced Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Back Order Quantity'
+		dataType: double
+		lineageTag: 6fec6eec-e288-4336-a906-a19434c4a126
+		summarizeBy: sum
+		sourceColumn: Back Order Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rejected Quantity'
+		dataType: double
+		lineageTag: 5524ea9c-a290-43e4-8fe5-5a3b2284626d
+		summarizeBy: sum
+		sourceColumn: Rejected Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Amount Order Currency'
+		dataType: double
+		lineageTag: 40de2d8b-6aa0-4895-af5c-fa42c226ad73
+		summarizeBy: sum
+		sourceColumn: Order Amount Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Receipt Amount Order Currency'
+		dataType: double
+		lineageTag: 646e38a5-7287-407c-beed-7c55d52da7e9
+		summarizeBy: sum
+		sourceColumn: Receipt Amount Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoice Amount Order Currency'
+		dataType: double
+		lineageTag: ae05e155-5bfe-4951-af3f-9e1c009347b3
+		summarizeBy: sum
+		sourceColumn: Invoice Amount Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Amount Company Currency'
+		dataType: double
+		lineageTag: 9b316af5-af6b-48a6-9bc5-f0d83bd8d6a0
+		summarizeBy: sum
+		sourceColumn: Order Amount Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Receipt Amount Company Currency'
+		dataType: double
+		lineageTag: 2ed08ae6-c53e-4fed-9192-7db3b70d0464
+		summarizeBy: sum
+		sourceColumn: Receipt Amount Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoice Amount Company Currency'
+		dataType: double
+		lineageTag: edc7932f-cb3a-4229-a543-8d71730c5987
+		summarizeBy: sum
+		sourceColumn: Invoice Amount Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Report Currency'
+		dataType: string
+		lineageTag: 049c6ea7-f1a7-448e-b222-72fe3eaa8056
+		summarizeBy: none
+		sourceColumn: Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Amount Report Currency'
+		dataType: double
+		formatString: #,0
+		lineageTag: 149eb0df-2caa-4963-ab69-63755110e479
+		summarizeBy: sum
+		sourceColumn: Order Amount Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Receipt Amount Report Currency'
+		dataType: double
+		formatString: #,0
+		lineageTag: 040c0924-801c-4b50-9cc6-2eb74e68b78e
+		summarizeBy: sum
+		sourceColumn: Receipt Amount Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Invoice Amount Report Currency'
+		dataType: double
+		lineageTag: 58e98ab9-5af2-473f-9d2f-79580d045e3e
+		summarizeBy: sum
+		sourceColumn: Invoice Amount Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'On Time and In Full Status' = 'Purchases'[On-time Status]*'Purchases'[In Full Status]
+		formatString: 0
+		lineageTag: 03aac51f-27bb-46a7-992f-6310c3287025
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Quantity'
+		dataType: double
+		lineageTag: 717419e7-3408-4c0f-9bd7-d32ed8804d82
+		summarizeBy: sum
+		sourceColumn: Due Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Amount Order Currency'
+		dataType: double
+		lineageTag: 40e430e8-76b7-4063-9ec6-12d3405f57fa
+		summarizeBy: sum
+		sourceColumn: Due Amount Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Amount Company Currency'
+		dataType: double
+		lineageTag: b267f984-a02f-4b42-8372-c9582ac1e1cd
+		summarizeBy: sum
+		sourceColumn: Due Amount Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overdue Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: de7ddfe2-8310-4ae7-bddc-0452b10b7dc5
+		summarizeBy: sum
+		sourceColumn: Overdue Quantity
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column 'Overdue Amount Order Currency'
+		dataType: double
+		lineageTag: 81300845-195e-4ed1-af50-a84e2c7fd5d6
+		summarizeBy: sum
+		sourceColumn: Overdue Amount Order Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overdue Amount Company Currency'
+		dataType: double
+		lineageTag: fab0f1c2-c1e1-4f79-abed-84f6d1f57c8d
+		summarizeBy: sum
+		sourceColumn: Overdue Amount Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Amount Report Currency'
+		dataType: double
+		lineageTag: 277d784b-afa3-40ae-983d-090f39b84124
+		summarizeBy: sum
+		sourceColumn: Due Amount Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overdue Amount Report Currency'
+		dataType: double
+		formatString: 0
+		lineageTag: ee4b2103-2cd1-4c84-bb20-946b991507b6
+		summarizeBy: sum
+		sourceColumn: Overdue Amount Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Report Currency >=60 Days Terms' =
+			
+			VAR Terms = IF(RELATED('Payment Terms'[Payment Period])>=60,1)
+			RETURN
+			'Purchases'[Order Amount Report Currency] * Terms
+		lineageTag: 6f626ded-5ba6-4df9-a3b3-06c3eb37ca32
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Report Currency <60 Days Terms' =
+			
+			VAR Terms = IF(RELATED('Payment Terms'[Payment Period])<60,1)
+			RETURN
+			'Purchases'[Order Amount Report Currency] * Terms
+		lineageTag: 8daf8fa2-9ce1-4629-a091-a779c007e337
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Year-Period Ordered' = RELATED('Calendar'[Year-Period])
+		lineageTag: 19bbf5fa-2186-4925-99a7-f6c7994a0db3
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO No/Pos/Seq' = Purchases[Purchase Order]&"/"&'Purchases'[Position]&"/"&Purchases[Sequence]
+		lineageTag: 0307dbf8-2168-4e7f-a9e9-b909e47a1cd7
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On-time Real'
+		dataType: int64
+		formatString: 0
+		lineageTag: 63433c9f-43b1-46a3-94b2-5af86767bf31
+		summarizeBy: sum
+		sourceColumn: On-time Real
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OTIF Working Days Status' = ```
+			
+			VAR Days = 
+			IF(Purchases[OTIF Planned Receipt Date] = Purchases[Actual Receipt Date], 
+			    0, 
+			    IF(Purchases[OTIF Planned Receipt Date] < Purchases[Actual Receipt Date], 
+			        CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1,
+			        (CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1) * -1
+			    )
+			)
+			RETURN 
+			IF(Days = 0, "On-time", IF(Days<0, "Early (" & FORMAT(ABS(Days), "0") &")", "Late ("&FORMAT(Days, "0")&")")) & IF(Purchases[In Full Status]=1, " and In-full", " but not In-Full")
+			```
+		lineageTag: 737ef352-c6d4-49b3-9d26-f81549e1792e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OTIF Working Days' = ```
+			
+			VAR Days = 
+			IF(Purchases[OTIF Planned Receipt Date] = Purchases[Actual Receipt Date], 
+			    0, 
+			    IF(Purchases[OTIF Planned Receipt Date] < Purchases[Actual Receipt Date], 
+			        CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1,
+			        (CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1) * -1
+			    )
+			)
+			RETURN 
+			Days
+			```
+		formatString: 0
+		lineageTag: 2ed2fa37-14d1-437c-8e88-c430a52bac7f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OTD Working Days Status Summary' = ```
+			
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR periods = VALUES('Calendar_Std'[Year Period])
+			
+			VAR Working_days_pln_act = SWITCH(prd_t, 1, CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Month] IN periods), CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Period] IN periods) )
+			
+			VAR Working_days_act_pln = SWITCH(prd_t, 1, CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Month] IN periods), CALCULATE(COUNTROWS('Calendar'), DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]), FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6), ALLSELECTED('Purchases'), 'Calendar'[Year-Period] IN periods) )
+			
+			VAR Days = 
+			IF(Purchases[OTIF Planned Receipt Date] = Purchases[Actual Receipt Date], 
+			    0, 
+			    IF(Purchases[OTIF Planned Receipt Date] < Purchases[Actual Receipt Date], 
+			        Working_days_pln_act -1,
+			        (Working_days_act_pln -1) * -1
+			    )
+			)
+			RETURN 
+			IF(Days = 0, "On-time", 
+			    IF(Days< 0, 
+			        "Early (" & 
+			            IF(ABS(Days) > 5, ">5", FORMAT(ABS(Days), "0")) & 
+			        ")", 
+			        "Late (" & 
+			            IF(ABS(Days) > 5, ">5", FORMAT(ABS(Days), "0")) & 
+			        ")"
+			    )
+			) 
+			
+			/* VAR Days = 
+			IF(Purchases[OTIF Planned Receipt Date] = Purchases[Actual Receipt Date], 
+			    0, 
+			    IF(Purchases[OTIF Planned Receipt Date] < Purchases[Actual Receipt Date], 
+			        CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1,
+			        (CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1) * -1
+			    )
+			) */
+			```
+		lineageTag: 701d7ff3-3db8-4d16-b057-21dc8b9113b2
+		summarizeBy: none
+		sortByColumn: 'OTD Working Days Status Summary Sort'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OTD Working Days Status Summary Sort' = ```
+			
+			VAR Days = 
+			IF(Purchases[OTIF Planned Receipt Date] = Purchases[Actual Receipt Date], 
+			    0, 
+			    IF(Purchases[OTIF Planned Receipt Date] < Purchases[Actual Receipt Date], 
+			        CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[OTIF Planned Receipt Date], Purchases[Actual Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1,
+			        (CALCULATE(
+			            COUNTROWS('Calendar'),
+			            DATESBETWEEN('Calendar'[DateKey], Purchases[Actual Receipt Date], Purchases[OTIF Planned Receipt Date]),
+			            FILTER('Calendar', WEEKDAY('Calendar'[DateKey],2) < 6),
+			            ALLSELECTED('Purchases')
+			        )-1) * -1
+			    )
+			)
+			RETURN 
+			IF(Days = 0, 0, 
+			    IF(Days< 0,    
+			        IF(ABS(Days) > 5, -6, Days), 
+			        IF(ABS(Days) > 5, 6, Days)
+			    )
+			) 
+			
+			```
+		formatString: 0
+		lineageTag: 2a047c25-db76-481e-8eb6-bfcefeb7d1b2
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Upto 2 Days Late Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20e562c0-1bee-4f9d-9696-f1d4531094ef
+		summarizeBy: sum
+		sourceColumn: Upto 2 Days Late Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days early/late'
+		dataType: int64
+		formatString: 0
+		lineageTag: 25ab6bf4-ab7b-4bf0-acda-c88b76335d46
+		summarizeBy: sum
+		sourceColumn: Days early/late
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO_Item = Purchases[Purchase Order] & "-" & TRIM(Purchases[Item])
+		lineageTag: cec6cd05-7944-406f-b86e-31d2b972c74a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Purchases-cd7ff540-1be4-46e0-8942-9cb37f8c5068 = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"]}[Data],
+				    #"Purchase Order Lines" = #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"{[entity="Purchase Order Lines"]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(#"Purchase Order Lines", {"Company Currency"}, #"Budget Rates", {"From Currency"}, "Budget Rates", JoinKind.Inner),
+				    #"Expanded Budget Rates" = Table.ExpandTableColumn(#"Merged Queries", "Budget Rates", {"To Currency", "Effective Rate"}, {"To Currency", "Effective Rate"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded Budget Rates",{{"To Currency", "Report Currency"}}),
+				    #"Added Order Amount" = Table.AddColumn(#"Renamed Columns", "Order Amount Report Currency", each [Order Amount Company Currency]*[Effective Rate]),
+				    #"Added Receipt Amount" = Table.AddColumn(#"Added Order Amount", "Receipt Amount Report Currency", each [Receipt Amount Company Currency]*[Effective Rate]),
+				    #"Added Invoice Amount" = Table.AddColumn(#"Added Receipt Amount", "Invoice Amount Report Currency", each [Invoice Amount Company Currency]*[Effective Rate]),
+				    #"Added Due Amount" = Table.AddColumn(#"Added Invoice Amount", "Due Amount Report Currency", each [Due Amount Company Currency]*[Effective Rate]),
+				    #"Added Overdue Amount" = Table.AddColumn(#"Added Due Amount", "Overdue Amount Report Currency", each [Overdue Amount Company Currency]*[Effective Rate]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Overdue Amount",{{"Order Amount Report Currency", type number}, {"Receipt Amount Report Currency", type number}, {"Invoice Amount Report Currency", type number},{"Due Amount Report Currency", type number}, {"Overdue Amount Report Currency", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Effective Rate"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

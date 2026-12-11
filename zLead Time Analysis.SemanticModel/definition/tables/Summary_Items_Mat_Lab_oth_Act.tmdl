@@ -1,0 +1,258 @@
+table Summary_Items_Mat_Lab_oth_Act
+	lineageTag: 226a2dbb-9c4a-4543-8cea-c99b5f4f10fc
+
+	measure 'FOC Mat Prc pb3' = ```
+			1/*
+			var fil_pb_data =
+			FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item])
+			
+			 var eff_dt =
+			    MAXX(
+			        FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc] && 
+			            ('PriceBook03 Lines'[Effective Date] >= [sel_cal01] && 'PriceBook03 Lines'[Effective Date], <= [sel_cal02]))
+			        ), 'PriceBook03 Lines'[Effective Date])  */
+			```
+		formatString: 0
+		lineageTag: 34840026-46d5-450b-b281-ee90a9d353e1
+
+	column CC_SO_Ord_Act
+		lineageTag: f55926da-034c-43db-a978-b71113790542
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[CC_SO_Ord_Act]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		formatString: 0
+		lineageTag: c6809f78-259a-46fb-9ec6-77368b6f6110
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[Line Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		lineageTag: e418d31a-1d88-4a45-bcbc-233bf6e86e38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[Item]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Sales Amount'
+		lineageTag: 7d0cd937-1a97-4f00-abed-6bd9b520bead
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[Total Sales Amount]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CC_Serice_Ord_Item
+		lineageTag: 6609a9f4-c4ac-4699-90e1-630c50253e8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Activities[CC_Serice_Ord_Item]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Status'
+		lineageTag: 312432cc-8d6c-426b-9b64-ce666aa786ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Activities[Activity Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Invoice Company'
+		formatString: 0
+		lineageTag: 02e36907-b72d-4bfd-9a31-72010f006d45
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[Sales Invoice Company]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FOC Reason'
+		lineageTag: 33a6e66e-9808-4ebf-95e2-a5cf854d2e9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Activities[FOC Reason]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Representative (Inside)'
+		lineageTag: 9f9adf3e-068c-4254-993b-5dba61eb3b56
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Orders[Sales Representative (Inside)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Currency 1'
+		lineageTag: 018f8852-ed0f-4f94-a0a9-367f8177b7bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Companies[Reporting Currency 1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		lineageTag: 87319f47-4f0e-4c24-86dd-071c0ce873c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reason codes[Description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FOC Mat Price ref pricebook03' = ```
+			
+			LOOKUPVALUE('PriceBook03 Lines'[Price],'PriceBook03 Lines'[Item], Summary_Items_Mat_Lab_oth_Act[Item],'PriceBook03 Lines'[Currency], Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc], 'PriceBook03 Lines'[Recent_EffDate], 1)
+			
+			/*
+			VAR closest_eff_date =
+			    MINX(
+			        FILTER(
+			            RELATEDTABLE('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc]
+			        ),
+			        ABS(
+			            DATEDIFF(
+			                ('PriceBook03 Lines'[Effective Date]),
+			          LASTDATE(Summary_Items_Mat_Lab_oth_Act[Activity date eed]),
+			                DAY
+			            )
+			        )
+			    )
+			return  
+			SUMX(Summary_Items_Mat_Lab_oth_Act,
+			LOOKUPVALUE('PriceBook03 Lines'[Price],'PriceBook03 Lines'[Item], Summary_Items_Mat_Lab_oth_Act[Item],'PriceBook03 Lines'[Currency], Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc], 'PriceBook03 Lines'[Effective Date], DATEADD(Summary_Items_Mat_Lab_oth_Act[Activity date eed],Summary_Items_Mat_Lab_oth_Act[eff_date],DAY)))  */
+			
+			```
+		lineageTag: 361535c4-a8de-470b-85f5-cf64bcd70985
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rep_curr_inv_cc = LOOKUPVALUE(Companies[Reporting Currency 1],Companies[Company Code],Summary_Items_Mat_Lab_oth_Act[Sales Invoice Company])
+		lineageTag: 79d639fe-5d76-4b9a-81d9-43ae6a019c2e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column eff_date = ```
+			1
+			/* var fil_pb_data =
+			FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) return fil_pb_data
+			
+			 var eff_dt =
+			    MAXX(
+			        FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc]  
+			          // && ('PriceBook03 Lines'[Effective Date] >= [sel_cal01] && 'PriceBook03 Lines'[Effective Date], <= [sel_cal02]))
+			        ), 'PriceBook03 Lines'[Effective Date] )
+			
+			  // ('PriceBook03 Lines'[Effective Date] >= [sel_cal01] && 'PriceBook03 Lines'[Effective Date] <= [sel_cal02]) )
+			
+			
+			LOOKUPVALUE('PriceBook03 Lines'[Effective Date],'PriceBook03 Lines'[Item],Summary_Items_Mat_Lab_oth_Act[Item], 'PriceBook03 Lines'[Currency], Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc],'PriceBook03 Lines'[Effective Date], ">="&[sel_cal01], 'PriceBook03 Lines'[Effective Date], "<="&[sel_cal02])
+			
+			var eff_dt1 =
+			    MAXX(
+			        FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc]
+			        ), FIRSTDATE('PriceBook03 Lines'[Effective Date]) )
+			
+			var eff_dt2 =
+			    MAXX(
+			        FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc]
+			        ), LASTDATE('PriceBook03 Lines'[Effective Date]) )
+			
+			var pb_curr = LOOKUPVALUE('PriceBook03 Lines'[Currency],'PriceBook03 Lines'[Item],Summary_Items_Mat_Lab_oth_Act[Item])
+			
+			RETURN
+			CALCULATE( MAXX( FILTER( Summary_Items_Mat_Lab_oth_Act,
+			            Summary_Items_Mat_Lab_oth_Act[Activity date eed] >= eff_dt1 && 
+			            Summary_Items_Mat_Lab_oth_Act[Activity date eed] <= eff_dt2 && 
+			            Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc] = pb_curr
+			        ), Summary_Items_Mat_Lab_oth_Act[Activity date eed] ), Summary_Items_Mat_Lab_oth_Act[Activity date eed] <= 'PriceBook03 Lines'[closest_eff_date_m])
+			
+			
+			VAR closest_eff_date =
+			    MINX(
+			        FILTER(
+			            ('PriceBook03 Lines'),
+			            'PriceBook03 Lines'[Item] IN VALUES(Summary_Items_Mat_Lab_oth_Act[Item]) && 
+			            'PriceBook03 Lines'[Currency] = Summary_Items_Mat_Lab_oth_Act[rep_curr_inv_cc]
+			        ),
+			        (
+			            DATEDIFF(
+			                ('PriceBook03 Lines'[Effective Date]),
+			                FIRSTDATE(Summary_Items_Mat_Lab_oth_Act[Activity date eed]),
+			                DAY
+			            )
+			        )
+			    )
+			return closest_eff_date */
+			```
+		formatString: 0
+		lineageTag: 30719319-ebca-45d5-994d-590576b02b51
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity date eed'
+		formatString: General Date
+		lineageTag: 0df8305b-df58-42e0-a3cc-9359c5157990
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Activities[Activity date eed]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Quantity'
+		lineageTag: 4180a849-b042-465a-b7a2-b2190d744eff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: SO_Mat_Lab_Oth_Costs[Estimated Quantity]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Summary_Items_Mat_Lab_oth_Act-2fc2db86-64be-46bf-936a-21c08d6a62cc = calculated
+		mode: import
+		source = ```
+				FILTER(SUMMARIZE(SO_Mat_Lab_Oth_Costs,SO_Mat_Lab_Oth_Costs[CC_SO_Ord_Act], SO_Mat_Lab_Oth_Costs[Line Number], SO_Mat_Lab_Oth_Costs[Item], SO_Mat_Lab_Oth_Costs[Sales Invoice Company], Service_Order_Activities[FOC Reason], 'Reason codes'[Description], Service_Orders[Sales Representative (Inside)], Companies[Reporting Currency 1], SO_Mat_Lab_Oth_Costs[Estimated Quantity], [Total Sales Amount], Service_Order_Activities[CC_Serice_Ord_Item], Service_Order_Activities[Activity Status], Service_Order_Activities[Activity date eed]), Service_Order_Activities[FOC Activities (Costed or Closed)] > 0) 
+				
+				// ?? "Reason code Desc", LOOKUPVALUE('Reason codes'[Description], 'Reason codes'[Reason Codes]), 
+				/*  Service_Order_Activities[FOC Activities (Costed or Closed)] > 0)    //117673 distinct SO_Ord_Act out of 167039.
+				    sum(SO_Mat_Lab_Oth_Costs[Total Sales Amount]) = 0  //         
+				
+				Summary_Items_Mat_Lab_oth_Act = FILTER(SUMMARIZE(SO_Mat_Lab_Oth_Costs,SO_Mat_Lab_Oth_Costs[CC_SO_Ord_Act], SO_Mat_Lab_Oth_Costs[Line Number], SO_Mat_Lab_Oth_Costs[Item], SO_Mat_Lab_Oth_Costs[Sales Invoice Company], Service_Order_Activities[FOC Reason], 'Reason codes'[Description], Service_Orders[Sales Representative (Inside)], Companies[Reporting Currency 1], [Total Sales Amount], Service_Order_Activities[CC_Serice_Ord_Item], Service_Order_Activities[Activity Status]), Service_Order_Activities[FOC Activities (Costed or Closed)] > 0) 
+				
+				Summary_Items_Mat_Lab_oth_Act = SUMMARIZE(SO_Mat_Lab_Oth_Costs,SO_Mat_Lab_Oth_Costs[CC_SO_Ord_Act], SO_Mat_Lab_Oth_Costs[Line Number], SO_Mat_Lab_Oth_Costs[Item], SO_Mat_Lab_Oth_Costs[Sales Invoice Company], Service_Order_Activities[FOC Reason], 'Reason codes'[Description], Service_Orders[Sales Representative (Inside)], Companies[Reporting Currency 1], [Total Sales Amount], Service_Order_Activities[CC_Serice_Ord_Item], Service_Order_Activities[Activity Status])
+				     */
+				```
+
+	annotation PBI_Id = cb86883c0d7f4cb2ae41b60d14c379f9
+

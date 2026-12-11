@@ -1,0 +1,375 @@
+table Price_Book_Lines
+	lineageTag: 0113879e-80a8-42d3-89ee-7b5082904a49
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ed4cc4b-61b7-4423-96fc-0a3c8baca3b1
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Book'
+		dataType: string
+		lineageTag: 6bc8deb0-a6ec-42a9-b341-5ed14be93c76
+		summarizeBy: none
+		sourceColumn: Price Book
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 062bfb8a-65f4-45e3-94f5-78e703251633
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buy-from Business Partner'
+		dataType: string
+		lineageTag: c292f9e8-b630-4479-99d3-5e20e0b16a25
+		summarizeBy: none
+		sourceColumn: Buy-from Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship-from Business Partner'
+		dataType: string
+		lineageTag: 1eff77b3-457f-424b-aa19-d613e1d7f709
+		summarizeBy: none
+		sourceColumn: Ship-from Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 4678e3a8-5cb4-48a1-af53-017993d39ad1
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Unit'
+		dataType: string
+		lineageTag: 33bb81e2-05af-48c0-a9c4-60e0730b4707
+		summarizeBy: none
+		sourceColumn: Quantity Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break Quantity/Value'
+		dataType: double
+		lineageTag: 66eedc00-598b-4ee6-8ed1-042ac2b7f9a2
+		summarizeBy: sum
+		sourceColumn: Break Quantity/Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price Type'
+		dataType: string
+		lineageTag: dc2dbade-70bd-4dab-930a-cec76ecbf8fa
+		summarizeBy: none
+		sourceColumn: Price Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d0d842d-db25-4114-850c-d8511290961e
+		summarizeBy: none
+		sourceColumn: Effective Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Book Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: ebc12f80-cb02-45a5-9fb4-3383f92dcb9c
+		summarizeBy: sum
+		sourceColumn: Price Book Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturer Part Number'
+		dataType: string
+		lineageTag: a0282067-3fce-4304-baf0-6feadc1d1414
+		summarizeBy: none
+		sourceColumn: Manufacturer Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 63663497-aad0-413a-8c0b-0167589c176b
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Break Type'
+		dataType: string
+		lineageTag: f06e08ed-7658-4e96-8709-61e011539d43
+		summarizeBy: none
+		sourceColumn: Break Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4651bcdf-01ec-41c8-96e5-f61c3278fc2c
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entry Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0052ba65-eb00-45fd-b323-53fe397d930a
+		summarizeBy: none
+		sourceColumn: Entry Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price/Percentage
+		dataType: string
+		lineageTag: aeb57d8b-7442-48ff-8576-f83f1a1e56d6
+		summarizeBy: none
+		sourceColumn: Price/Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: double
+		lineageTag: d660e960-0fd5-43fe-abed-0f50fc3c73b8
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price Unit'
+		dataType: string
+		lineageTag: 8baf248e-eefb-4b74-ae9d-d9628327daa5
+		summarizeBy: none
+		sourceColumn: Price Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Stage'
+		dataType: string
+		lineageTag: db112f0d-0cdd-4e83-b8a6-75700f90ed25
+		summarizeBy: none
+		sourceColumn: Price Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentage
+		dataType: double
+		lineageTag: d34efce2-fc77-40e5-b938-07a760ce5ee8
+		summarizeBy: sum
+		sourceColumn: Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Schedule'
+		dataType: string
+		lineageTag: f1a68175-a03e-4767-b571-e430fd1ff875
+		summarizeBy: none
+		sourceColumn: Discount Schedule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Used for Quotations'
+		dataType: string
+		lineageTag: 51212140-e5ad-4707-b5be-38a13d35930f
+		summarizeBy: none
+		sourceColumn: Used for Quotations
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'High Priority'
+		dataType: string
+		lineageTag: f5a152d4-7846-468c-98fe-e9347451dd15
+		summarizeBy: none
+		sourceColumn: High Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Price'
+		dataType: string
+		lineageTag: 1145557e-fab8-4431-96cf-30dd404a2550
+		summarizeBy: none
+		sourceColumn: Base Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Update Order Lines with Price Unit from Price Book'
+		dataType: string
+		lineageTag: 5f4859a1-477c-4432-b07a-52d0dee93d89
+		summarizeBy: none
+		sourceColumn: Update Order Lines with Price Unit from Price Book
+
+		annotation SummarizationSetBy = Automatic
+
+	column prbk_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e78a7e-e0c0-4ac9-becb-d4bd3494dd24
+		summarizeBy: sum
+		sourceColumn: prbk_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 755b8a4f-7e5d-4889-90de-610977e29815
+		summarizeBy: sum
+		sourceColumn: item_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column otbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: f19fb2b3-12dd-4bab-b2d1-6ac8f9b581bf
+		summarizeBy: sum
+		sourceColumn: otbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sfbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e1ce1bd-3ef6-467d-b2fd-c3e9f5af413a
+		summarizeBy: sum
+		sourceColumn: sfbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column curn_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 290bebe8-c002-4270-a14e-85ca67cc1ada
+		summarizeBy: sum
+		sourceColumn: curn_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtun_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 43529bbe-6930-4b22-9cb6-e04a3ebfcb2f
+		summarizeBy: sum
+		sourceColumn: qtun_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column mpnr_cmnf_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5549eb4d-1434-44a2-b0e9-d8d5d6c0f95f
+		summarizeBy: sum
+		sourceColumn: mpnr_cmnf_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmnf_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3993a853-169c-488d-ba44-a621547b3d03
+		summarizeBy: sum
+		sourceColumn: cmnf_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column prun_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d767abad-43f8-4c9f-b550-5c7fa0c8d291
+		summarizeBy: sum
+		sourceColumn: prun_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column prsg_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bf51b63d-81ba-4c14-9621-a59610006207
+		summarizeBy: sum
+		sourceColumn: prsg_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column dssc_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 89115bfd-968a-4d77-b49f-b574c6892234
+		summarizeBy: sum
+		sourceColumn: dssc_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 185a24e5-c4b8-4ba3-be74-c1e97df492f9
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d335b99-42a2-4316-b53d-50c40544ff1a
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		lineageTag: b4b6a5db-3664-4d59-b808-396c8774fc88
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 0de3972f-3041-4202-8674-612b6710c514
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 06191fe4-0a21-4cbf-b4bd-70dd1963bd47
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Price_Book_Lines-6c40e4ae-bf59-439c-9681-8590b737339e = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"3a2a0460-63e6-4364-8aaa-c7174ab6d099" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="3a2a0460-63e6-4364-8aaa-c7174ab6d099"]}[Data],
+				    KWE_tdpcg031_Price_Book_Lines_ = #"3a2a0460-63e6-4364-8aaa-c7174ab6d099"{[entity="KWE_tdpcg031_Price_Book_Lines",version=""]}[Data]
+				in
+				    KWE_tdpcg031_Price_Book_Lines_
+

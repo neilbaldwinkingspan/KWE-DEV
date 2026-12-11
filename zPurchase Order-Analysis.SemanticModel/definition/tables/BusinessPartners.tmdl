@@ -1,0 +1,170 @@
+table BusinessPartners
+	lineageTag: 26916ec1-b99e-4a71-a4f2-3632e2c97d4e
+
+	measure 'Supplier Count' = DISTINCTCOUNT(BusinessPartners[Business Partner])
+		lineageTag: 8be22ae1-d8b6-4509-ba2a-0aa6b32397f0
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SupplierSegmentBackgroundColour =
+			
+			SWITCH(MAX(BusinessPartners[Supplier Segmentation])
+			,"Strategic", "#CFB53B"
+			,"Operational", "#E6E8FA"
+			,"Transactional", "#8C7853"
+			,"Inactive", "#EFB5B9"
+			, "#FFFFFF")
+		lineageTag: 4b287383-d260-403b-aa55-24d4df0a6dd4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SupplierSegmentSortOrder =
+			
+			SWITCH(MAX(BusinessPartners[Supplier Segmentation])
+			,"Strategic", 1
+			,"Operational", 2
+			,"Transactional", 3
+			,"Inactive", 4
+			, 5)
+		lineageTag: ae82988a-237b-428c-b3e9-579265219ae4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Business Partner'
+		dataType: string
+		lineageTag: 96fcb1ca-5b15-4a9d-91ea-2ff5d11e8bfd
+		summarizeBy: none
+		sourceColumn: Business Partner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Name'
+		dataType: string
+		lineageTag: 4cfc5308-5bad-401a-a2f7-cfe9d00cb52d
+		summarizeBy: none
+		sourceColumn: Business Partner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Status'
+		dataType: string
+		lineageTag: dd2bdf58-6543-4c72-957e-508ad41ae9cd
+		summarizeBy: none
+		sourceColumn: Business Partner Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Role'
+		dataType: string
+		lineageTag: b55913a3-d039-4cd9-b95a-326d613468a9
+		summarizeBy: none
+		sourceColumn: Business Partner Role
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Description' = 'BusinessPartners'[Business Partner Name] & " [" & 'BusinessPartners'[Business Partner] & "]"
+		dataType: string
+		lineageTag: b3ccd9e2-e949-4bd4-b906-d9b57fd5e0e9
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Test = SUM(Purchases[Order Amount Report Currency])
+		lineageTag: c5072b9d-0bd2-402a-8e78-a368a2ddc84f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Supplier Segmentation'
+		dataType: string
+		lineageTag: 1eea4fa8-9670-42e7-9457-0c1c1c36825c
+		summarizeBy: none
+		sourceColumn: Supplier Segmentation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP/IC = IF(LEFT(BusinessPartners[Business Partner], 1) = "G", "IC", "TP")
+		lineageTag: 2db04934-6f38-4b3b-8af0-84c99c3e2cf1
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 2fce816a-ac06-4040-8e1f-2d2602d57ee7
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Type Code'
+		dataType: string
+		lineageTag: 00a41a2b-d133-428d-b15b-9c4d691996ff
+		summarizeBy: none
+		sourceColumn: Business Partner Type Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Type Description'
+		dataType: string
+		lineageTag: d03225aa-d042-45d7-b60d-6b20b95fcdd5
+		summarizeBy: none
+		sourceColumn: Business Partner Type Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BP Type' = BusinessPartners[Business Partner Type Description]&" ["&BusinessPartners[Business Partner Type Code]&"]"
+		lineageTag: 0c7fefaa-9f75-4621-abe5-fa7a587d47dc
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BusinessPartners-3bcfd0de-7cd8-497b-a82c-825f2094f8af = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Suppliers = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Suppliers"]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(Suppliers, {"Business Partner"}, #"Supplier Segmentation Details", {"Buy-from Business Partner"}, "Supplier Segmentation", JoinKind.LeftOuter),
+				    #"Expanded Supplier Segmentation" = Table.ExpandTableColumn(#"Merged Queries", "Supplier Segmentation", {"Segment"}, {"Supplier Segmentation"})
+				in
+				    #"Expanded Supplier Segmentation"
+
+	annotation PBI_ResultType = Table
+

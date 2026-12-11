@@ -1,0 +1,72 @@
+table KWE_tsacm010_Activity_Groups
+	lineageTag: 553480e5-abe2-4f96-888f-b158b5f25793
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: c46f7dc2-0b48-4d4d-9393-416e815b60c2
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column actg
+		dataType: string
+		lineageTag: 450aeb00-50ed-4953-9ea1-7291601c86bb
+		summarizeBy: none
+		sourceColumn: actg
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: f5068d6b-79e8-4c4b-a88a-901542c08cf9
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c470587-191c-4802-99c8-7462359d9c7d
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityGroupDescription
+		dataType: string
+		lineageTag: ed1ff983-a65c-493e-96d0-2a445a940ce4
+		summarizeBy: none
+		sourceColumn: ActivityGroupDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6d2e7667-e384-4f1b-8d7f-d74b72070239
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Grp & Desc' = KWE_tsacm010_Activity_Groups[actg] & "-" & KWE_tsacm010_Activity_Groups[ActivityGroupDescription]
+		lineageTag: 875c3164-aaea-4e11-9dce-15bcc171f944
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tsacm010_Activity_Groups = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"cedc9c9e-4b12-4d9b-844d-eadd4d556b37" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="cedc9c9e-4b12-4d9b-844d-eadd4d556b37"]}[Data],
+				    KWE_tsacm010_Activity_Groups_ = #"cedc9c9e-4b12-4d9b-844d-eadd4d556b37"{[entity="KWE_tsacm010_Activity_Groups",version=""]}[Data]
+				in
+				    KWE_tsacm010_Activity_Groups_
+

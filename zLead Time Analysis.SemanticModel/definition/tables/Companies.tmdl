@@ -1,0 +1,385 @@
+table Companies
+	lineageTag: 2222f2ab-1c66-447f-b58a-7dac4d0f366c
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f0d272f-f023-4d27-b2da-906c8d83b8e5
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: df6578f2-0e23-4f1d-9fb9-d8957c2d9d39
+		summarizeBy: none
+		sourceColumn: Company Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Type'
+		dataType: string
+		lineageTag: ecfcd29a-5585-4f4a-9a49-c615e297bb1c
+		summarizeBy: none
+		sourceColumn: Company Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency System'
+		dataType: string
+		lineageTag: 44075915-7cb2-411e-b3dd-af2334e9165a
+		summarizeBy: none
+		sourceColumn: Currency System
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Currency'
+		dataType: string
+		lineageTag: 219ebd97-7d54-48b3-989a-867d67d895ee
+		summarizeBy: none
+		sourceColumn: Local Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Type'
+		dataType: string
+		lineageTag: f17d5ce9-f72b-4930-bf7f-fd73701d30b8
+		summarizeBy: none
+		sourceColumn: Currency Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logistic Currency'
+		dataType: string
+		lineageTag: 27db5e7e-66b4-4dc7-b896-653d1972d931
+		summarizeBy: none
+		sourceColumn: Logistic Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Currency 1'
+		dataType: string
+		lineageTag: e1b20f15-c53e-425e-a180-5ad0f75707cf
+		summarizeBy: none
+		sourceColumn: Reporting Currency 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Currency Type 1'
+		dataType: string
+		lineageTag: fa227a2e-742c-4431-bdde-9419394c24cb
+		summarizeBy: none
+		sourceColumn: Reporting Currency Type 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Currency 2'
+		dataType: string
+		lineageTag: 2a5606fb-12fd-4ffc-8367-6a3fb38aba3b
+		summarizeBy: none
+		sourceColumn: Reporting Currency 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Currency Type 2'
+		dataType: string
+		lineageTag: 94e0a5c7-fe3d-4c41-96f6-39b955f62468
+		summarizeBy: none
+		sourceColumn: Reporting Currency Type 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Use Multiple Functional Currencies'
+		dataType: string
+		lineageTag: be38eb4a-99f1-4b30-ab64-cccb3e5ffcaa
+		summarizeBy: none
+		sourceColumn: Use Multiple Functional Currencies
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Limit Currency'
+		dataType: string
+		lineageTag: 4712b69c-49d3-4394-8dee-18d7c78a9a3c
+		summarizeBy: none
+		sourceColumn: Credit Limit Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type Purchase'
+		dataType: string
+		lineageTag: 5d54b9ba-8c2f-4ae1-bbcb-e7bfdb0144f0
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type Purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type Sales'
+		dataType: string
+		lineageTag: 57fce6a2-fb6b-4ffd-aa0a-79fd681ea528
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type EU Transactions'
+		dataType: string
+		lineageTag: bdb6de21-f6b6-45eb-9c94-7299c39f6b65
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type EU Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type External'
+		dataType: string
+		lineageTag: 5d108301-b932-4e5e-a9ef-c71feddd6ad3
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type External
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Code'
+		dataType: string
+		lineageTag: afa9b90e-1074-43d1-9d79-3f70b27f3d28
+		summarizeBy: none
+		sourceColumn: Calendar Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone Code'
+		dataType: string
+		lineageTag: 11ca59b8-5937-4084-bcea-a37b1e39e0e4
+		summarizeBy: none
+		sourceColumn: Time Zone Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transition Currency'
+		dataType: string
+		lineageTag: 92ad7109-73af-474b-b6fd-4c53ab278b97
+		summarizeBy: none
+		sourceColumn: Transition Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translation Method 1'
+		dataType: string
+		lineageTag: 56200d91-ec7a-4cb4-a1fd-89a578cdc4a5
+		summarizeBy: none
+		sourceColumn: Translation Method 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Determination Method 1'
+		dataType: string
+		lineageTag: df240c1b-e0c4-4999-b036-ce737426933c
+		summarizeBy: none
+		sourceColumn: Rate Determination Method 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type 1'
+		dataType: string
+		lineageTag: 09734fef-610e-4ada-95dc-bd9cbe2b175f
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translation Method 2'
+		dataType: string
+		lineageTag: 9b0b20fe-c450-4d84-8ebe-6ea818c2df3d
+		summarizeBy: none
+		sourceColumn: Translation Method 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Determination Method 2'
+		dataType: string
+		lineageTag: 06315da0-2e7b-4ad0-ab8d-08da09e630a3
+		summarizeBy: none
+		sourceColumn: Rate Determination Method 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type 2'
+		dataType: string
+		lineageTag: 6e942cd7-f7b6-4cbf-833d-f8d54fb19835
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Availability Type'
+		dataType: string
+		lineageTag: 051ea627-c027-4153-9529-a4cdf3b3d59e
+		summarizeBy: none
+		sourceColumn: Availability Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column fcua_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: a434bfe7-f09c-4bc7-811e-30e613d25bb8
+		summarizeBy: none
+		sourceColumn: fcua_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column lcur_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: f8902d99-e041-4726-88da-2d5a2d6a8728
+		summarizeBy: none
+		sourceColumn: lcur_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column fcub_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bbd9bcff-9d26-4923-99ba-803f90413810
+		summarizeBy: none
+		sourceColumn: fcub_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column fcuc_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: f4089d63-3269-4e70-8f6f-33732d9116d0
+		summarizeBy: none
+		sourceColumn: fcuc_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column clcu_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: ffeba154-2f42-49c2-ae52-379395f7bfb1
+		summarizeBy: none
+		sourceColumn: clcu_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccal_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e63d8145-5ab1-4c6c-bfdd-0579b19c92e2
+		summarizeBy: none
+		sourceColumn: ccal_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column tzid_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c9ed211e-18d2-43e5-bca4-5d862a5435b8
+		summarizeBy: none
+		sourceColumn: tzid_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column euro_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dbebbb2-1e97-4217-8179-7cd2c3e1cc9b
+		summarizeBy: none
+		sourceColumn: euro_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column erub_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: da122382-3425-4ea2-9a37-e365962a88c8
+		summarizeBy: none
+		sourceColumn: erub_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column eruc_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 187db321-39eb-4de9-ba1f-41f0fed179b2
+		summarizeBy: none
+		sourceColumn: eruc_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ract_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 801e463f-5685-4ef9-ad12-22b933a8e1eb
+		summarizeBy: none
+		sourceColumn: ract_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column dcur_comp
+		dataType: string
+		lineageTag: b29ac300-6e29-493c-a3a2-e3ff400aa048
+		summarizeBy: none
+		sourceColumn: dcur_comp
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxo_rcmp
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d222823-a914-445a-92ed-d07e05fd5b45
+		summarizeBy: none
+		sourceColumn: taxo_rcmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 80d65692-cdef-44c3-9862-2db902cc9051
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5f7c78f0-2bc8-4651-82ad-c1eeee36d6b7
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 818e8a79-640f-4fc1-8cdf-8cad1bceacfe
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 61601f01-787f-497c-bc6b-2ae648d8a358
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Companies-0822868d-2b4a-476d-a23a-8259e7ec0e10 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3e7e67e8-6cf7-4d98-af34-7e3c69931c5d" = Workspaces{[workspaceId="3e7e67e8-6cf7-4d98-af34-7e3c69931c5d"]}[Data],
+				    #"b12ac8df-0404-4c1c-bbde-e2bc33f4f8a8" = #"3e7e67e8-6cf7-4d98-af34-7e3c69931c5d"{[dataflowId="b12ac8df-0404-4c1c-bbde-e2bc33f4f8a8"]}[Data],
+				    KWE_tcemm170_Companies_ = #"b12ac8df-0404-4c1c-bbde-e2bc33f4f8a8"{[entity="KWE_tcemm170_Companies",version=""]}[Data]
+				in
+				    KWE_tcemm170_Companies_
+
+	annotation PBI_ResultType = Table
+

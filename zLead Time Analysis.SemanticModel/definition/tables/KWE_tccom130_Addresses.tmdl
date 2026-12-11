@@ -1,0 +1,564 @@
+table KWE_tccom130_Addresses
+	lineageTag: 3b37c7df-0702-4a88-b3d7-5914a6b26c03
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c6aaa2d-2895-4ad9-8570-217c1b16fbe5
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Format for Address Lines'
+		dataType: string
+		lineageTag: a59dc88a-9dc8-4389-9392-4981e6b1e95a
+		summarizeBy: none
+		sourceColumn: Address Format for Address Lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column afal_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1af9d579-857e-4f73-bd5f-d2bb7550c1f1
+		summarizeBy: none
+		sourceColumn: afal_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Code'
+		dataType: string
+		lineageTag: 8a41065d-dda8-4d07-9a0b-3aba4ce16a74
+		summarizeBy: none
+		sourceColumn: Address Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Code'
+		dataType: string
+		lineageTag: c23a1de2-eaba-44d1-a507-8678df85c6c5
+		summarizeBy: none
+		sourceColumn: Calendar Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccal_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c6e663d6-d3df-43cc-844e-a1415e6dcbf1
+		summarizeBy: none
+		sourceColumn: ccal_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Code'
+		dataType: string
+		lineageTag: 6233ad5f-2688-4865-9b19-22460153bdbc
+		summarizeBy: none
+		sourceColumn: City Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccty
+		dataType: string
+		lineageTag: c2c7381d-b4b1-4334-bffd-77df06a362ea
+		summarizeBy: none
+		sourceColumn: ccty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 214d4298-3102-4474-86e9-6a989c975b95
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccty_cste_ccit_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f822d14-dcdd-431d-a4d7-42598b98af9b
+		summarizeBy: none
+		sourceColumn: ccty_cste_ccit_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccty_cste_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: a780a5d4-47e7-4ddf-813c-795b04290c0d
+		summarizeBy: none
+		sourceColumn: ccty_cste_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccty_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7493f978-4831-499f-b5ec-7f6346911abf
+		summarizeBy: none
+		sourceColumn: ccty_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column EORI#
+		dataType: string
+		lineageTag: db87a32e-59a6-4241-932d-56751d9489cf
+		summarizeBy: none
+		sourceColumn: EORI#
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Format'
+		dataType: string
+		lineageTag: e0618292-0ff6-42cd-af04-3ca5f8a3e13f
+		summarizeBy: none
+		sourceColumn: Address Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column coaf_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 2529b73d-eb51-4562-8f43-b7fed4cf55db
+		summarizeBy: none
+		sourceColumn: coaf_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Building
+		dataType: string
+		lineageTag: 9aa526b7-b121-44ef-af28-0f76f9a446bd
+		summarizeBy: none
+		sourceColumn: Building
+
+		annotation SummarizationSetBy = Automatic
+
+	column Floor
+		dataType: string
+		lineageTag: da688213-060c-4ecb-a93d-85c03b1fc4e1
+		summarizeBy: none
+		sourceColumn: Floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: a8359036-b764-4047-89a2-d98dbde40a5f
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: b5743426-9964-4311-a407-067a67f5f585
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Description'
+		dataType: string
+		lineageTag: fb026000-dd14-4692-9cbe-04f8c7c5b213
+		summarizeBy: none
+		sourceColumn: City Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'House Number'
+		dataType: string
+		lineageTag: 9bf4a581-1e8c-44f2-b905-b72df19b055b
+		summarizeBy: none
+		sourceColumn: House Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Internet
+		dataType: string
+		lineageTag: 045ad390-4f01-455b-9624-e352dd773af8
+		summarizeBy: none
+		sourceColumn: Internet
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-mail
+		dataType: string
+		lineageTag: 6064f32c-e372-4abe-8325-68c9c93942ef
+		summarizeBy: none
+		sourceColumn: E-mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'E-Mail 1'
+		dataType: string
+		lineageTag: 587d6b3a-7310-4d31-983c-2617b8cf64b6
+		summarizeBy: none
+		sourceColumn: E-Mail 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 1'
+		dataType: string
+		lineageTag: f563388e-3032-4e81-b04c-beb661518a01
+		summarizeBy: none
+		sourceColumn: Address Line 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 2'
+		dataType: string
+		lineageTag: 9da1a7e4-03f9-4fc6-9436-ac573b601c31
+		summarizeBy: none
+		sourceColumn: Address Line 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 3'
+		dataType: string
+		lineageTag: 96507b7a-df4b-43ea-ba5b-681f5aa79f01
+		summarizeBy: none
+		sourceColumn: Address Line 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 4'
+		dataType: string
+		lineageTag: 57df1bcf-6218-4f10-912e-e04f08e4a3c5
+		summarizeBy: none
+		sourceColumn: Address Line 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 5'
+		dataType: string
+		lineageTag: f61564e1-ac3f-4541-b602-fc632ccaaae8
+		summarizeBy: none
+		sourceColumn: Address Line 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 6'
+		dataType: string
+		lineageTag: c6f1306f-2e8c-4383-84f8-4ac132e64e72
+		summarizeBy: none
+		sourceColumn: Address Line 6
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: b0760282-7d4b-42e8-8538-a4e004a7f30a
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Name 2'
+		dataType: string
+		lineageTag: bed23506-05af-4c39-a870-a9f613975519
+		summarizeBy: none
+		sourceColumn: Name 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Street
+		dataType: string
+		lineageTag: 5d61676c-ec80-41c0-8e12-2c2b5e92f876
+		summarizeBy: none
+		sourceColumn: Street
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address 2'
+		dataType: string
+		lineageTag: ef986aa0-03c7-4caf-b988-02e2c6eb960f
+		summarizeBy: none
+		sourceColumn: Address 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City 2'
+		dataType: string
+		lineageTag: 5211a547-deba-4d30-9269-d0b29a940fdb
+		summarizeBy: none
+		sourceColumn: City 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P.O. Box Number'
+		dataType: string
+		lineageTag: e1c5caa7-9eed-4546-ab7f-c2b2c38a47d8
+		summarizeBy: none
+		sourceColumn: P.O. Box Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ZIP Code/Postal Code'
+		dataType: string
+		lineageTag: 7fcbf49a-527e-446a-89b1-0d8e2dd838d8
+		summarizeBy: none
+		sourceColumn: ZIP Code/Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search Key'
+		dataType: string
+		lineageTag: 77165e0b-07c6-4ae5-92a9-87f7a8c9a2a3
+		summarizeBy: none
+		sourceColumn: Search Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SMS Number'
+		dataType: string
+		lineageTag: 3e56de27-5d4a-4a49-8518-873611ab5012
+		summarizeBy: none
+		sourceColumn: SMS Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creation Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a3ea029-6924-418a-8d0d-b8c759e15af4
+		summarizeBy: none
+		sourceColumn: Creation Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creator''s Unique System ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4527d1f5-d408-4ea2-8be8-0f3b00df15eb
+		summarizeBy: none
+		sourceColumn: Creator's Unique System ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Route
+		dataType: string
+		lineageTag: 3c3dd228-9453-446d-8c94-143166febca0
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column crte_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d5238a9c-f111-428a-b9b4-e2d7300a03df
+		summarizeBy: none
+		sourceColumn: crte_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column State/Province
+		dataType: string
+		lineageTag: 3a29a22b-015e-4ab5-a2ac-20e453dee762
+		summarizeBy: none
+		sourceColumn: State/Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System Address'
+		dataType: string
+		lineageTag: 25714102-0c25-4b7e-a162-273853f21417
+		summarizeBy: none
+		sourceColumn: System Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Default Messaging'
+		dataType: string
+		lineageTag: 08bda53b-ae39-45b7-ba2c-e6283fdd3048
+		summarizeBy: none
+		sourceColumn: Default Messaging
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'E-Mail Address Type'
+		dataType: string
+		lineageTag: f1f7d2e3-8e28-42a3-93bb-326c15ec41e8
+		summarizeBy: none
+		sourceColumn: E-Mail Address Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Validation Required'
+		dataType: string
+		lineageTag: 51916b44-bc2c-4673-b042-a421d6cba0ca
+		summarizeBy: none
+		sourceColumn: Validation Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Last Modification'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 902a1eab-be47-4c37-8190-602e6743cf10
+		summarizeBy: none
+		sourceColumn: Date Last Modification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Front Office ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: f44ea4e1-2ca6-423e-a73a-be05b5379f8e
+		summarizeBy: none
+		sourceColumn: Front Office ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GEO Code'
+		dataType: string
+		lineageTag: e4a87342-6e84-4007-99a2-ccd0c17b2b6b
+		summarizeBy: none
+		sourceColumn: GEO Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS Latitude (WGS84)'
+		dataType: double
+		lineageTag: b8cf9b9d-9d9e-4b7f-874f-1d23c996b5c5
+		summarizeBy: none
+		sourceColumn: GPS Latitude (WGS84)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GPS Longitude (WGS84)'
+		dataType: double
+		lineageTag: 066bcbe0-80ca-4cc4-a9ba-93a733c15ce2
+		summarizeBy: none
+		sourceColumn: GPS Longitude (WGS84)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 268cc14b-819e-4840-b5b3-03ba25e5c681
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified by'
+		dataType: string
+		lineageTag: de7d5763-cfef-46af-ae6b-4909ef2b84c7
+		summarizeBy: none
+		sourceColumn: Last Modified by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SITA Address'
+		dataType: string
+		lineageTag: 5c8d3f62-5b91-4519-b618-580d69a29cde
+		summarizeBy: none
+		sourceColumn: SITA Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fax
+		dataType: string
+		lineageTag: 429aaf00-9727-48bd-8318-af40c7ba12de
+		summarizeBy: none
+		sourceColumn: Fax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telephone
+		dataType: string
+		lineageTag: 795fedaa-93d6-47fc-8291-dbfb7091f580
+		summarizeBy: none
+		sourceColumn: Telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telex
+		dataType: string
+		lineageTag: 943c23d9-9096-4434-a662-ffb8351dc805
+		summarizeBy: none
+		sourceColumn: Telex
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 42af038c-9af7-4c76-8ffa-93c883c48c2d
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Text
+		dataType: int64
+		formatString: 0
+		lineageTag: 65209632-46f4-463a-9801-5cf7b667d6ab
+		summarizeBy: none
+		sourceColumn: Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column txta_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9554bfe6-2ac2-4281-bc0a-a707f312a7dc
+		summarizeBy: none
+		sourceColumn: txta_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone'
+		dataType: string
+		lineageTag: d8ca5029-a774-472d-aa9e-6a6c8063b0a0
+		summarizeBy: none
+		sourceColumn: Time Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column tzid_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e2242f-667b-4577-b4c5-e5a452d56639
+		summarizeBy: none
+		sourceColumn: tzid_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: 6ef20705-7723-4ca0-acb4-6681ed699bcb
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Tax Number'
+		dataType: string
+		lineageTag: da075e99-fee0-4f7f-870d-b91ea892ff30
+		summarizeBy: none
+		sourceColumn: Local Tax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tccom130_Addresses-da9b3dd2-f5f5-4dd0-8c4d-4dd0b4d9bf6f = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"539a0439-8888-428b-8eae-ea05957d85da" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="539a0439-8888-428b-8eae-ea05957d85da"]}[Data],
+				    KWE_tccom130_Addresses_ = #"539a0439-8888-428b-8eae-ea05957d85da"{[entity="KWE_tccom130_Addresses",version=""]}[Data]
+				in
+				    KWE_tccom130_Addresses_
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Zeus Sales Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0c69bdbe-90a1-48da-9527-b20ed08058c0"
+  }
+}

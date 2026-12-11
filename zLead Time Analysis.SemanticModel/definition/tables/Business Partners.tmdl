@@ -1,0 +1,47 @@
+table 'Business Partners'
+	lineageTag: 3a6ab593-0781-4435-8f2f-14567372ac63
+
+	column 'Business Partner'
+		dataType: string
+		lineageTag: 3e7f62ac-54a2-4062-910e-687a0d5a4a4d
+		summarizeBy: none
+		sourceColumn: Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Name'
+		dataType: string
+		lineageTag: aa260ee4-d860-40c9-a8d3-a948d8e631b4
+		summarizeBy: none
+		sourceColumn: Business Partner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Status'
+		dataType: string
+		lineageTag: 824bd10c-f69f-4496-807b-dedf877af580
+		summarizeBy: none
+		sourceColumn: Business Partner Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Role'
+		dataType: string
+		lineageTag: 3d7ef6b7-0a23-45c9-9632-1005234a3bf4
+		summarizeBy: none
+		sourceColumn: Business Partner Role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Business Partners' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    #"Business Partners_" = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Business Partners",version=""]}[Data]
+				in
+				    #"Business Partners_"
+

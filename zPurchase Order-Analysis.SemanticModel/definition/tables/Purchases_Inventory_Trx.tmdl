@@ -1,0 +1,93 @@
+table Purchases_Inventory_Trx
+	lineageTag: e1382bcc-f99e-4446-97e0-e9e2e2d6e7b3
+
+	measure 'Receipt Quantity InvTrx Abs' =
+			
+			CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]))
+			
+			//SUM(Purchases_Inventory_Trx[Quantity])
+			/* CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )
+			 */
+		formatString: #,0
+		lineageTag: 695799f2-b1ae-4011-bfda-393df411e3fe
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Receipted Qty (Comp) InvTrx' = CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]), REMOVEFILTERS('Calendar'), USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar Comp'[DateKey]))
+		formatString: #,0
+		lineageTag: ef33d1a6-bf52-48f9-b507-4560dca8ea47
+
+	measure 'Receipt Quantity InvTrx' =
+			
+			VAR prd_t = SELECTEDVALUE(Period[Parameter Order])
+			VAR yrs = VALUES('Calendar_Std'[Year])
+			VAR periods = VALUES('Calendar_Std'[Year Period])
+			RETURN
+			
+			SWITCH(prd_t, 1, CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]),'Calendar_Std'[Year] IN yrs, 'Calendar'[Year-Month] IN periods), CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]), REMOVEFILTERS('Calendar_Std'), USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar'[DateKey]), 'Calendar'[Year Cal] IN yrs, 'Calendar'[Year-Period] IN periods) )
+		formatString: #,0
+		lineageTag: 990b7b6a-cdf1-4c94-bc7b-e1cda167d161
+
+	measure 'Receipt Quantity InvTrx Abs CalTbl' =
+			
+			CALCULATE(SUM(Purchases_Inventory_Trx[Quantity]),USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]))
+			
+			//SUM(Purchases_Inventory_Trx[Quantity])
+			/* CALCULATE(SUM(Purchases[Delivered Quantity]),USERELATIONSHIP(Purchases[Actual Receipt Date], 'Calendar'[DateKey]) )
+			 */
+		formatString: #,0
+		lineageTag: 3c89c942-1e9c-4141-9ea1-b31f69b71e46
+
+	column PO_Item
+		lineageTag: be5ee6cf-64cd-4918-80ad-a2e753949873
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[PO_Item]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date'
+		formatString: dd/mm/yyyy
+		lineageTag: 9acd3b9a-55d2-4831-943d-0e7563deae99
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Transaction Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Business Partner'
+		lineageTag: 1b95db81-8b9b-454d-9259-b0644f8bb094
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Business Partner]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		lineageTag: b9c6442c-99c5-4c14-a5f4-6a8dd406467c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantity]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Item
+		lineageTag: aadcfa13-6515-427f-aeb7-e14eba9a7ac1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Item]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Purchases_Inventory_Trx = calculated
+		mode: import
+		source = SUMMARIZE(KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse,KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[PO_Item], KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Transaction Date],KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Business Partner], KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Item], "Quantity", SUM(KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Quantity (Inventory Unit)]))
+
+	annotation PBI_Id = 0e7fbada1e104e4cb45cd4ee937351f9
+

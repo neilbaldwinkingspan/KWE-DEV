@@ -1,0 +1,132 @@
+table 'Reason codes'
+	lineageTag: 7ce2015b-0b3d-40bd-bd29-183da5e60ca6
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 17d1ff84-17a8-4b38-89a6-1d851f7d4da1
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Success/ Failure'
+		dataType: string
+		lineageTag: f23e398e-e25c-4e84-be35-4d0765aa891a
+		summarizeBy: none
+		sourceColumn: Success/ Failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Type'
+		dataType: string
+		lineageTag: ed02c732-d918-4daf-bf32-6cf38d9cf87d
+		summarizeBy: none
+		sourceColumn: Reason Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Direct Pay Indicator'
+		dataType: string
+		lineageTag: 650fcaa1-dac8-4f04-b33a-0cf5bd390df2
+		summarizeBy: none
+		sourceColumn: Direct Pay Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approval
+		dataType: string
+		lineageTag: d17c5499-f1e7-47aa-bebd-9acbdee7c305
+		summarizeBy: none
+		sourceColumn: Approval
+
+		annotation SummarizationSetBy = Automatic
+
+	column Billable
+		dataType: string
+		lineageTag: ea83cfad-28b0-447d-ae1e-e7baa26291fc
+		summarizeBy: none
+		sourceColumn: Billable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4625a48b-1317-4dd3-9344-5524304a005e
+		summarizeBy: none
+		sourceColumn: Effective Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d11ee211-adbd-4cde-b969-06ed5f003c4e
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Excess Transportation Reason'
+		dataType: string
+		lineageTag: 703bd3b1-b876-4bc3-b913-f10a88289f66
+		summarizeBy: none
+		sourceColumn: Excess Transportation Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 42cdc618-300a-45e8-a635-c626e9cde7a9
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d03e9e63-4954-45e8-9b05-31d8868aae70
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: bec812c4-5847-4c40-8888-825794a96e69
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ce10d962-fec5-456f-862c-456d79d608a0
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Codes' = 'Reason codes'[Success/ Failure] & " " & 'Reason codes'[Description]
+		lineageTag: 836f758d-094f-4ecd-9ab9-7ed6d8234413
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Reason codes-4350115e-b561-4ed2-a86a-bbe7a3ef5168' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows([]),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"8d2c7e8a-c595-4e44-a331-d30d814f23ce" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="8d2c7e8a-c595-4e44-a331-d30d814f23ce"]}[Data],
+				    KWE_tcmcs005_Reasons_ = #"8d2c7e8a-c595-4e44-a331-d30d814f23ce"{[entity="KWE_tcmcs005_Reasons",version=""]}[Data]
+				in
+				    KWE_tcmcs005_Reasons_
+
+	annotation PBI_ResultType = Table
+

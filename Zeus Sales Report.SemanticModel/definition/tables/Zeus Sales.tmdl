@@ -1,0 +1,892 @@
+table 'Zeus Sales'
+	lineageTag: 59191313-b9a8-40cd-8fe8-3a1639c5cf5d
+
+	measure 'Reported Value' = Sum('Zeus Sales'[ReportedValue])
+		formatString: #,0
+		lineageTag: dafa6d1d-8906-4253-a3b8-29cecb1bae30
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reported Margin %' = DIVIDE([Reported Value]-[Reported Cost], [Reported Value])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 16ec9c5d-20ac-45e3-ac87-27a53ab90167
+
+	measure 'Reported Value PY' = ```
+			
+			
+			VAR CurrentYear =
+			    MAX ( 'Zeus Sales'[Year] )
+			RETURN
+			CALCULATE (
+			    [Reported Value],
+			    FILTER (
+			        ALL ( 'Zeus Sales'[Year] ),
+			        VALUE('Zeus Sales'[Year]) = CurrentYear - 1
+			    )
+			)
+			
+			
+			```
+		formatString: #,0
+		lineageTag: 300b9f57-7303-45cd-9295-17b572eb2c44
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reported Value PY Var' = [Reported Value]-[Reported Value PY]
+		formatString: #,0
+		lineageTag: 70589fcb-6e40-4e9b-9ba3-692d78b90a95
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reported Value PY Variance Trend' = ```
+			
+			VAR Change = [Reported Value PY Var]
+			VAR Tolerance = 100   -- 1% band: treat small changes as sideways
+			RETURN
+			    IF (
+			        ISBLANK(Change),
+			        BLANK(),
+			        IF ( Change > Tolerance,2,
+			            IF ( Change < -Tolerance, 0, 1 )
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: f829dc3a-2781-4215-aeea-15c00507a51c
+
+	measure 'Reported Margin PY %' = DIVIDE([Reported Value PY]-[Reported Cost], [Reported Value PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0d3167ee-7db3-4577-b8b7-c434fb262fd3
+
+	measure 'Reported Cost' = SUM('Zeus Sales'[ReportedCost])
+		lineageTag: 77e52d34-f1b9-41aa-b8e5-3b6cbb9f5a4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reported Cost PY' = ```
+			
+			
+			VAR CurrentYear =
+			    MAX ( 'Zeus Sales'[Year] )
+			RETURN
+			CALCULATE (
+			    [Reported Cost],
+			    FILTER (
+			        ALL ( 'Zeus Sales'[Year] ),
+			        VALUE('Zeus Sales'[Year]) = CurrentYear - 1
+			    )
+			)
+			
+			
+			```
+		lineageTag: a9d4c798-b165-4b83-834d-aa667c5f4c86
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Database
+		dataType: string
+		lineageTag: 608d764f-cb03-419f-996c-13d70ba49fdc
+		summarizeBy: none
+		sourceColumn: Database
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: b1a61630-73a7-4d80-b0a3-81f448223da4
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column perID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b46cc95-1b7a-4522-9bc8-6bafe9e58b0d
+		summarizeBy: count
+		sourceColumn: perID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: ceea5a9e-9b53-4842-bf01-980edb874fc1
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 3f028441-7d02-4ac2-a648-8632bc1cf261
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetUnit
+		dataType: double
+		isHidden
+		lineageTag: 0d1e7521-8427-46ee-8757-1c0b45adf8ac
+		summarizeBy: sum
+		sourceColumn: BudgetUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetNett
+		dataType: double
+		isHidden
+		lineageTag: 6a3226ca-59ef-4d72-a875-55ee83765786
+		summarizeBy: sum
+		sourceColumn: BudgetNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetGross
+		dataType: double
+		isHidden
+		lineageTag: 0a5b0104-67b9-40b1-9dbc-87f397b41fae
+		summarizeBy: sum
+		sourceColumn: BudgetGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetValue
+		dataType: double
+		isHidden
+		lineageTag: e2ce35db-8935-4556-819a-dddd490f1843
+		summarizeBy: sum
+		sourceColumn: BudgetValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetCost
+		dataType: double
+		isHidden
+		lineageTag: e731e72c-b0eb-4c00-8c27-8b02b65b1a59
+		summarizeBy: sum
+		sourceColumn: BudgetCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastUnit
+		dataType: double
+		isHidden
+		lineageTag: c476de46-af4b-4a14-a90c-1816c3a9b0ad
+		summarizeBy: sum
+		sourceColumn: ForecastUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastValue
+		dataType: double
+		isHidden
+		lineageTag: bb2ceac8-dfe6-4b49-a1a9-a7124b65539b
+		summarizeBy: sum
+		sourceColumn: ForecastValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastGross
+		dataType: double
+		isHidden
+		lineageTag: fef37cd4-0ad0-4b3c-8de6-3ac0171da573
+		summarizeBy: sum
+		sourceColumn: ForecastGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastNett
+		dataType: double
+		isHidden
+		lineageTag: bbf2a1c0-8d84-40c9-9231-3df763939216
+		summarizeBy: sum
+		sourceColumn: ForecastNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastCost
+		dataType: double
+		isHidden
+		lineageTag: 4401a11e-c221-4f1a-a93b-0a2d38390980
+		summarizeBy: sum
+		sourceColumn: ForecastCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetUnit
+		dataType: double
+		isHidden
+		lineageTag: aa889835-d955-4a97-86d2-7456629fc0b7
+		summarizeBy: sum
+		sourceColumn: TargetUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetValue
+		dataType: double
+		isHidden
+		lineageTag: 112b047f-bda3-4408-9f32-648c87cee7dc
+		summarizeBy: sum
+		sourceColumn: TargetValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetGross
+		dataType: double
+		isHidden
+		lineageTag: a612b2f0-d5bf-426e-8da9-a72d7e39ba12
+		summarizeBy: sum
+		sourceColumn: TargetGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetNett
+		dataType: double
+		isHidden
+		lineageTag: f4720287-4ffc-4c12-80a6-6d9c984ba25b
+		summarizeBy: sum
+		sourceColumn: TargetNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetCost
+		dataType: double
+		isHidden
+		lineageTag: c059630d-5e26-4f93-a264-7daa517ea053
+		summarizeBy: sum
+		sourceColumn: TargetCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderUnit
+		dataType: double
+		isHidden
+		lineageTag: 6ecdc84c-228f-43a6-a9b4-98d46f023e9a
+		summarizeBy: sum
+		sourceColumn: OrderUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderValue
+		dataType: double
+		isHidden
+		lineageTag: b1fdfb55-bd8a-4dfb-a1d8-9ee5c7750f6e
+		summarizeBy: sum
+		sourceColumn: OrderValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderGross
+		dataType: double
+		isHidden
+		lineageTag: 321cb3b5-0847-455a-8db5-6593fc1630d6
+		summarizeBy: sum
+		sourceColumn: OrderGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderNett
+		dataType: double
+		isHidden
+		lineageTag: 22083c7d-aa60-4c00-848b-304fedf4cbe0
+		summarizeBy: sum
+		sourceColumn: OrderNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderCost
+		dataType: double
+		isHidden
+		lineageTag: e90b81b4-1aa2-4c38-b598-ebd502447144
+		summarizeBy: sum
+		sourceColumn: OrderCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceUnit
+		dataType: double
+		isHidden
+		lineageTag: 4e2036a6-eb00-40f1-a3b3-bda814a7770e
+		summarizeBy: sum
+		sourceColumn: InvoiceUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceValue
+		dataType: double
+		isHidden
+		lineageTag: 6ca9e0a2-aee1-439d-90dd-23b1da5dce6b
+		summarizeBy: sum
+		sourceColumn: InvoiceValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceGross
+		dataType: double
+		isHidden
+		lineageTag: f1a9f076-b6c5-41db-b75f-2ab73761b5fe
+		summarizeBy: sum
+		sourceColumn: InvoiceGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceNett
+		dataType: double
+		isHidden
+		lineageTag: 80537f9e-679c-409a-b8d5-37b39d6ee269
+		summarizeBy: sum
+		sourceColumn: InvoiceNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceCost
+		dataType: double
+		isHidden
+		lineageTag: 2b816a89-62f3-47ed-8dcb-68fec0d46599
+		summarizeBy: sum
+		sourceColumn: InvoiceCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueUnit
+		dataType: double
+		isHidden
+		lineageTag: 1d550b8a-5d4b-4120-b287-c5697f0769d7
+		summarizeBy: sum
+		sourceColumn: DueUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueValue
+		dataType: double
+		isHidden
+		lineageTag: 48d28131-7c55-45c2-94fb-39bf557df707
+		summarizeBy: sum
+		sourceColumn: DueValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueGross
+		dataType: double
+		isHidden
+		lineageTag: 0ef3935c-d2f5-461d-b9a9-11b3eab87933
+		summarizeBy: sum
+		sourceColumn: DueGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueNett
+		dataType: double
+		isHidden
+		lineageTag: 4c26b3c1-0851-47c8-b115-b9485c5a4c91
+		summarizeBy: sum
+		sourceColumn: DueNett
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueCost
+		dataType: double
+		isHidden
+		lineageTag: 43481bc9-c208-47dd-a153-38d8b28147bc
+		summarizeBy: sum
+		sourceColumn: DueCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentUnit
+		dataType: double
+		isHidden
+		lineageTag: 1beca669-eb1a-498f-8882-ed361b0821a5
+		summarizeBy: sum
+		sourceColumn: AdjustmentUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentValue
+		dataType: double
+		isHidden
+		lineageTag: 5416320c-eace-430c-9477-c0f7d19cada2
+		summarizeBy: sum
+		sourceColumn: AdjustmentValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentCost
+		dataType: double
+		isHidden
+		lineageTag: 075b3765-062b-49cf-b75f-3ef6e8814618
+		summarizeBy: sum
+		sourceColumn: AdjustmentCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedUnit
+		dataType: double
+		isHidden
+		lineageTag: aeefca2a-6fca-4e81-b2ad-f110ab889b05
+		summarizeBy: sum
+		sourceColumn: ReportedUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedValue
+		dataType: double
+		isHidden
+		lineageTag: 0d5abf56-90f2-4070-8939-e22a5cb4c395
+		summarizeBy: sum
+		sourceColumn: ReportedValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedCost
+		dataType: double
+		isHidden
+		lineageTag: e39682fa-fb92-428a-8b83-89a27da62b25
+		summarizeBy: sum
+		sourceColumn: ReportedCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RebateValue
+		dataType: double
+		isHidden
+		lineageTag: ac832c18-51f3-41fb-84b4-8c63c923ca08
+		summarizeBy: sum
+		sourceColumn: RebateValue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysOrderGross
+		dataType: double
+		isHidden
+		lineageTag: 5f186a35-44f1-44b9-bcc4-169383fe9eb2
+		summarizeBy: sum
+		sourceColumn: DaysOrderGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysInvoiceGross
+		dataType: double
+		isHidden
+		lineageTag: 356704a9-3cac-4672-8e09-b4eae7c01b56
+		summarizeBy: sum
+		sourceColumn: DaysInvoiceGross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: f1e5ca94-3e17-42af-a28e-2846a6f25f2b
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 0af608e3-5eee-44c1-8614-8f0e072f83c0
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubMarket
+		dataType: string
+		lineageTag: 8d396616-e432-4a4c-a0b7-09a5764d49ec
+		summarizeBy: none
+		sourceColumn: SubMarket
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 4f634131-41ce-4102-ab63-c095e29a9bd7
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Real Product Category'
+		dataType: string
+		lineageTag: 861427ef-9a31-4df0-9b99-c8ef7efa323e
+		summarizeBy: none
+		sourceColumn: Real Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Real Product SubCategory'
+		dataType: string
+		lineageTag: ad844670-0b4d-42f5-be21-7b244b7d3faf
+		summarizeBy: none
+		sourceColumn: Real Product SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: a3e9d5cd-f33f-4f31-a356-21a0224d5f02
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product SubCategory'
+		dataType: string
+		lineageTag: 7494e22b-65f3-4080-84f4-a8f4fb2f6005
+		summarizeBy: none
+		sourceColumn: Product SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductGroupB
+		dataType: string
+		lineageTag: 009f80b1-3c1f-4858-9f90-03d500d6d5e2
+		summarizeBy: none
+		sourceColumn: ProductGroupB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 98c2ed3e-4823-45e2-b816-ac5ad399c5af
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Centre'
+		dataType: string
+		lineageTag: 053ad06c-dda5-49f8-a43b-fa8599dd2a79
+		summarizeBy: none
+		sourceColumn: Cost Centre
+		sortByColumn: cenID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComshareName
+		dataType: string
+		lineageTag: b9c930df-4e13-4815-899c-3cc5fe231884
+		summarizeBy: none
+		sourceColumn: ComshareName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 4dd1a535-35f8-4a50-8abe-2108ad7db222
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrConv
+		dataType: string
+		lineageTag: c0ec6347-b642-4299-8656-a107e9e09ea9
+		summarizeBy: none
+		sourceColumn: CurrConv
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExchRate
+		dataType: double
+		isHidden
+		lineageTag: 82b4170c-632d-4f64-899f-728c7386d961
+		summarizeBy: sum
+		sourceColumn: ExchRate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column couCode
+		dataType: string
+		isHidden
+		lineageTag: 2aea0cff-bba1-472f-bf18-0abf59ee84db
+		summarizeBy: none
+		sourceColumn: couCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column famCode
+		dataType: string
+		lineageTag: 9c68a7c9-7f95-4de9-83ed-98f841005238
+		summarizeBy: none
+		sourceColumn: famCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenCode
+		dataType: string
+		lineageTag: 33858b1c-2c60-452b-a456-1d0e0baab62b
+		summarizeBy: none
+		sourceColumn: cenCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column braCode
+		dataType: string
+		lineageTag: 959472ad-b918-4618-8035-aad3abdf45a1
+		summarizeBy: none
+		sourceColumn: braCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column braID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87f342ea-86cb-451d-8dc8-f2dfb196a14b
+		summarizeBy: count
+		sourceColumn: braID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0da23fa-468d-4d42-8ffe-cd98f5f61896
+		summarizeBy: count
+		sourceColumn: cenID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column comID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a880e733-090c-4548-854a-26444e66ada7
+		summarizeBy: count
+		sourceColumn: comID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column famID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f17a87e2-38a7-4132-8eba-f6ff5a5cd036
+		summarizeBy: count
+		sourceColumn: famID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sysID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 233927da-9b16-450d-82b6-90d605e0f2ee
+		summarizeBy: count
+		sourceColumn: sysID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: ad26d79a-887d-4fdb-acc2-82ee9a4eab79
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyDsc
+		dataType: string
+		lineageTag: 3f9a5958-1c1f-4f24-bc83-40ab334ba4ed
+		summarizeBy: none
+		sourceColumn: CompanyDsc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Zeus Sales' = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Database("kelbisql1", "Zeus", [Query="select * from dbo.VFinanceAllCurrencies 
+				    WHERE [Year] >= YEAR(getdate()-60)-1
+				    AND Currency in('Divisional GBP', 'Divisional EUR')
+				    "])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "zLead Time Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "adff77bf-53b7-b759-4262-86cdb198afdb"
+  }
+}

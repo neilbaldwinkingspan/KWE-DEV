@@ -1,0 +1,99 @@
+table Warehouses
+	lineageTag: 9949c285-4dcd-48c0-b638-a2aef3d8c313
+
+	column 'Warehouse Code'
+		dataType: string
+		lineageTag: a64a2864-e1fc-4d7f-aeaa-bfcba72acae6
+		summarizeBy: none
+		sourceColumn: Warehouse Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warehouse Type'
+		dataType: string
+		lineageTag: 6f3383e0-b72a-4b1b-ab44-e7b7c06057a4
+		summarizeBy: none
+		sourceColumn: Warehouse Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81e03da0-2b30-4aba-a5f1-3f9984cb0381
+		summarizeBy: none
+		sourceColumn: Financial Company
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Site'
+		dataType: string
+		lineageTag: c0f60264-e53f-48c4-aa28-7ed72f917295
+		summarizeBy: none
+		sourceColumn: External Site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warehouse Description'
+		dataType: string
+		lineageTag: 570c9b2a-c9a0-4097-a328-5f193f23612a
+		summarizeBy: none
+		sourceColumn: Warehouse Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: 12980e9f-500e-474c-ba4a-b1f6a57210e5
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valuation Group'
+		dataType: string
+		lineageTag: 07a63da5-190f-4b8f-8531-fe58c815d1cb
+		summarizeBy: none
+		sourceColumn: Valuation Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: c29bd2ac-dfa6-4163-b217-9d1c8c2c48c9
+		summarizeBy: none
+		sourceColumn: Site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Warehouses-d6a71f51-5e06-4631-a279-65002b11b53b = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Warehouses1 = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Warehouses"]}[Data]
+				in
+				    Warehouses1
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

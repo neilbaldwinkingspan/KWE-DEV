@@ -1,0 +1,46 @@
+table Quantities
+	lineageTag: f757725b-6461-4ec3-99ce-04197437274e
+
+	column Quantities
+		lineageTag: a617fc2b-5966-418c-bd34-81c91f527da7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Quantities Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Quantities Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantities Fields'
+		lineageTag: 1ce2f4c9-5194-4768-a2c1-0664bf6430dc
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Quantities Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantities Order'
+		formatString: 0
+		lineageTag: d6569293-317f-4392-a693-9dc2b5b5aa3f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Quantities-40e60ad6-54f0-41c9-a596-55d2399bdf77 = calculated
+		mode: import
+		source =
+				{
+				    ("Total Receipt Quantity", NAMEOF('Purchases'[Total Receipt Quantity]), 0),
+				    ("Total Ordered Quantity", NAMEOF('Purchases'[Total Ordered Quantity Basic]), 1)
+				}
+
+	annotation PBI_Id = 04af18c498a1400384c11014e8ad08bd
+

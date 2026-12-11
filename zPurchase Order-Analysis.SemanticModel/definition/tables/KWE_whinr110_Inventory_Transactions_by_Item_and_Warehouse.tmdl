@@ -1,0 +1,591 @@
+table KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse
+	lineageTag: 22c629b5-c627-4e05-a3f5-c9f847f4fa60
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 6099d01d-309f-46ec-8489-ee6bb208ec3c
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buy-from Business Partner'
+		dataType: string
+		lineageTag: 3b8e0a90-5364-4ab1-9997-fb26e51f9b74
+		summarizeBy: none
+		sourceColumn: Buy-from Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BOM Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8f7270-9d82-4f74-a320-79a637b61b43
+		summarizeBy: sum
+		sourceColumn: BOM Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner'
+		dataType: string
+		lineageTag: 213f039a-c5a5-4ca5-bd4b-de9a85b8048a
+		summarizeBy: none
+		sourceColumn: Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column bpid_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e656e217-e744-49dc-b32a-333e9c23f200
+		summarizeBy: sum
+		sourceColumn: bpid_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activity
+		dataType: string
+		lineageTag: 6ad461dd-1512-4463-bd64-20b3b6ff0982
+		summarizeBy: none
+		sourceColumn: Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Component'
+		dataType: string
+		lineageTag: 24c8aeae-1871-4e91-a51e-9b60f512ee29
+		summarizeBy: none
+		sourceColumn: Cost Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 3c8b6a6f-22fe-4b91-8e62-9569de62d545
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column chan_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c25d5b2a-795a-4361-b411-30719e105da0
+		summarizeBy: sum
+		sourceColumn: chan_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4af2480-59f4-4660-a8e3-1ae0dd43a1a2
+		summarizeBy: sum
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot
+		dataType: string
+		lineageTag: 354c31dd-031b-490b-bb08-dd8ee91e6454
+		summarizeBy: none
+		sourceColumn: Lot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: f3958cee-c620-4c63-9743-cfc71807f951
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column cprj_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d62174e2-9672-4cf3-a1f1-e2d0c282d69c
+		summarizeBy: sum
+		sourceColumn: cprj_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		dataType: string
+		lineageTag: 648f35bf-d022-4016-a3de-ecd60d23ffe4
+		summarizeBy: none
+		sourceColumn: Element
+
+		annotation SummarizationSetBy = Automatic
+
+	column Extension
+		dataType: string
+		lineageTag: bec63df2-1caa-482c-a387-e51c36644118
+		summarizeBy: none
+		sourceColumn: Extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: ca1c7c93-4b53-4394-80b3-005f36c7e428
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column cwar_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: b9afb9e2-f700-4195-beba-6336b56aa205
+		summarizeBy: sum
+		sourceColumn: cwar_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consignment Shipment Variance'
+		dataType: string
+		lineageTag: 8b680a85-b90e-4adf-bfd2-c79c35e1c99d
+		summarizeBy: none
+		sourceColumn: Consignment Shipment Variance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: c16c8d6a-bc1d-4848-8742-ef279d3d46f0
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 0893500f-cff2-443b-b4b2-a3cdb329cb85
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownership
+		dataType: string
+		lineageTag: 2871baa0-4670-497b-b436-4675691d2bc2
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Physical Transaction'
+		dataType: string
+		lineageTag: a3533fe0-36b9-4f36-89ec-7e9d0930e69f
+		summarizeBy: none
+		sourceColumn: Physical Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Pegged'
+		dataType: string
+		lineageTag: 06cf026c-ee07-4ee9-a726-52988935efe3
+		summarizeBy: none
+		sourceColumn: Project Pegged
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Transaction Printed'
+		dataType: string
+		lineageTag: 3426a3bd-a8dd-4865-966d-c9ea2ad74acc
+		summarizeBy: none
+		sourceColumn: Inventory Transaction Printed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receipt Correction'
+		dataType: string
+		lineageTag: fb4c0955-10e7-40a7-ba28-fc74188e64af
+		summarizeBy: none
+		sourceColumn: Receipt Correction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarantine Inventory'
+		dataType: string
+		lineageTag: 906ece23-2bcc-41e7-bd10-bb2fa1ad28c0
+		summarizeBy: none
+		sourceColumn: Quarantine Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valuation Method'
+		dataType: string
+		lineageTag: 0a6f6ce7-30c7-4a25-aefd-0eb1cdedc259
+		summarizeBy: none
+		sourceColumn: Valuation Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valuation by Warehouse Valuation Group'
+		dataType: string
+		lineageTag: 883ad650-01df-4008-9021-53e3f258c25a
+		summarizeBy: none
+		sourceColumn: Valuation by Warehouse Valuation Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Peg Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 35959551-64fe-42c9-8c5a-14a4c70eae59
+		summarizeBy: sum
+		sourceColumn: Project Peg Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effectivity Unit'
+		dataType: int64
+		formatString: 0
+		lineageTag: 502d6b65-b0c6-4ade-9bef-ea9eb31909e6
+		summarizeBy: sum
+		sourceColumn: Effectivity Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column effn_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5537626b-df49-40cb-a638-4458e97f686a
+		summarizeBy: sum
+		sourceColumn: effn_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Log Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 697eac35-a259-491b-850d-b4502d18e60c
+		summarizeBy: none
+		sourceColumn: Invoice Log Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae6c0fc2-e606-475b-a1e8-5d4bc891528e
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Sequence'
+		dataType: int64
+		formatString: 0
+		lineageTag: fdf2dee1-f846-42a3-b953-1910b22dbe11
+		summarizeBy: sum
+		sourceColumn: Invoice Sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 6678d3e4-ac81-4143-ba1a-b0ead61494c0
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4acd267d-9acb-455b-a117-8eaac13bc5e3
+		summarizeBy: sum
+		sourceColumn: item_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Transaction ID'
+		dataType: string
+		lineageTag: f854c936-47a6-4d0b-94fe-668a5d7a71e1
+		summarizeBy: none
+		sourceColumn: Inventory Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Transaction Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: edb5bb8a-0f1c-417e-aa3d-bf7955dbc434
+		summarizeBy: none
+		sourceColumn: Invoice Transaction Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Transaction ID Sequence'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ea64d9b-a3d9-4c03-8fad-cc160fd67cc5
+		summarizeBy: sum
+		sourceColumn: Inventory Transaction ID Sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 77d359bf-201d-4b97-8b3e-349ec54b4db2
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Log Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a387e1b9-4a9c-4b2d-baea-ec2426dbbaff
+		summarizeBy: none
+		sourceColumn: Actual Log Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Login Code'
+		dataType: string
+		lineageTag: 2b00014a-8349-4ffe-823f-f54a00147fe8
+		summarizeBy: none
+		sourceColumn: Login Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: a45f55a9-4ff6-4c2f-ac37-afc3fba4b29a
+		summarizeBy: sum
+		sourceColumn: Order Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column ocmp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a5e961b-a94e-46a7-9377-e0c9fe632ac5
+		summarizeBy: sum
+		sourceColumn: ocmp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: string
+		lineageTag: b99d7fac-d3f7-486e-ab23-4d1d0f031eec
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: fd698f0e-3e0d-490b-8a89-107818f1a7bf
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f6bac13-9cd2-4e62-a92c-ccc25d1c6814
+		summarizeBy: sum
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payable Receipt Sequence'
+		dataType: int64
+		formatString: 0
+		lineageTag: d7defaea-83a3-4879-b2da-f61d09aed6ea
+		summarizeBy: sum
+		sourceColumn: Payable Receipt Sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory After Transaction'
+		dataType: double
+		lineageTag: 225ccb77-0529-4255-9787-0b75b24bc3ee
+		summarizeBy: sum
+		sourceColumn: Inventory After Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quantity (Inventory Unit)'
+		dataType: double
+		lineageTag: e5c1cf87-2e27-447b-ac45-c670d012626b
+		summarizeBy: sum
+		sourceColumn: Quantity (Inventory Unit)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Receipt Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45e8d7c2-ec55-4fe6-b171-376c758aa9c7
+		summarizeBy: sum
+		sourceColumn: Receipt Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Receipt
+		dataType: string
+		lineageTag: 1c935e36-d88e-4015-b446-6ef305a6ef5a
+		summarizeBy: none
+		sourceColumn: Receipt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sequence1
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a66c4c1-9b7c-493b-aefb-7bca4d018fd9
+		summarizeBy: sum
+		sourceColumn: Sequence1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: cf12597a-ee0b-4d20-b90b-ce6b7540e134
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shipment
+		dataType: string
+		lineageTag: 78e815b6-604d-4ab8-8d95-4ac8ea58359d
+		summarizeBy: none
+		sourceColumn: Shipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 56d93821-24db-4c57-8510-a0d3c431f855
+		summarizeBy: sum
+		sourceColumn: Shipment Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 99b3d992-1c52-4b1e-8cd9-b48cd07a71f9
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 2399ceff-dbaf-4465-bd03-18cbcbd4ae9d
+		summarizeBy: sum
+		sourceColumn: site_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specification
+		dataType: string
+		lineageTag: 22f2daa1-1b99-499f-b028-391e73137274
+		summarizeBy: none
+		sourceColumn: Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sequence2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e7ecb61-aa76-4325-a4b5-dc1185466f62
+		summarizeBy: sum
+		sourceColumn: Sequence2
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16b759d4-98a9-44ee-9dda-baa89770055f
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ef22894e-16bb-49b0-bdd7-530d8273038f
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Financial Transaction Type'
+		dataType: string
+		lineageTag: bf6a7bbc-d3db-4dfa-b2a2-6b03b97341a3
+		summarizeBy: none
+		sourceColumn: Financial Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: c1b5639e-1840-4d21-9fd6-93ef9aef36f9
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warehouse Valuation Group'
+		dataType: string
+		lineageTag: c142ca15-3095-4e45-a94f-03ebff1cfd16
+		summarizeBy: none
+		sourceColumn: Warehouse Valuation Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column wvgr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a613fa7-ee84-4400-b01b-052590da76e2
+		summarizeBy: sum
+		sourceColumn: wvgr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO_Item = KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Order] & "-" & TRIM(KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse[Item])
+		lineageTag: 603723c8-4546-4e70-9dff-caa92a895039
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"]}[Data],
+				    KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse_ = #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"{[entity="KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse",version=""]}[Data]
+				in
+				    KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse_
+
+	annotation PBI_ResultType = Table
+

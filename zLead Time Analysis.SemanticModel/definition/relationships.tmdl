@@ -1,0 +1,194 @@
+relationship 27f36386-ca0d-46e2-bf17-e66d1ccd0af6
+	fromColumn: Service_Order_Activities.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 14682ada-e32c-4eef-b9f2-ed813b012d7f
+	isActive: false
+	fromColumn: Service_Orders.Company
+	toColumn: Companies.'Company Code'
+
+relationship 856a4c07-7bd7-4271-ad6e-aa3349bedf9e
+	fromColumn: Service_Orders.'Service Office'
+	toColumn: Departments.Department
+
+relationship 9d012a30-4001-4c7f-9f24-e24e47c0176e
+	isActive: false
+	fromColumn: Service_Order_Activities.'Activity date eed'
+	toColumn: Calendar.DateKey
+
+relationship ead7150b-1139-4ff2-803f-fb5c62684105
+	isActive: false
+	fromColumn: Service_Order_Material_Costs.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 7473b06a-8686-4b49-8482-eb664b53fc97
+	isActive: false
+	fromColumn: Service_Order_Labor_Costs.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 807e04a8-dc80-4e7f-b785-e30a1ebfc615
+	isActive: false
+	fromColumn: Service_Order_Other_Costs.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 65b2e923-eeef-4b32-be5c-dc9aedb4b8b6
+	fromColumn: Service_Engineer_Assignments.'Serice Order Line'
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship 372e7c00-486c-47c8-9de3-72a021c63b07
+	fromColumn: Service_Order_Labor_Costs.CC_Service_Ord_Item
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship c2dacb30-3714-40aa-ac99-540dfe44c0f3
+	fromColumn: Service_Order_Other_Costs.CC_Service_Ord_Item
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship 272043fa-b14a-49d1-b6b7-4f4f7123a482
+	fromColumn: Service_Order_Material_Costs.CC_Service_Ord_Item
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship e8fab32f-b9fb-49c2-b597-7a4762140319
+	fromColumn: SO_Mat_Lab_Oth_Costs.CC_SO_Ord_Act
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship da397e88-d26a-418d-b86f-1e1befa16785
+	fromColumn: Service_Order_Activities.'FOC Reason'
+	toColumn: 'Reason codes'.'Success/ Failure'
+
+relationship 05b50480-1e0b-47e4-95ad-db110a74f4f3
+	isActive: false
+	fromColumn: Service_Order_Other_Costs.'Sales Invoice Company'
+	toColumn: Companies.'Company Code'
+
+relationship 97e8d656-5ada-4ca0-8040-f0f506c132d3
+	isActive: false
+	fromColumn: Service_Order_Material_Costs.'Sales Invoice Company'
+	toColumn: Companies.'Company Code'
+
+relationship fb47b20f-2258-4e74-83a6-eebffde7ffa4
+	isActive: false
+	fromColumn: Service_Order_Labor_Costs.'Sales Invoice Company'
+	toColumn: Companies.'Company Code'
+
+relationship 7ea71495-c092-43ea-9860-73973a3c249d
+	isActive: false
+	fromColumn: SO_Mat_Lab_Oth_Costs.'Sales Invoice Company'
+	toColumn: Companies.'Company Code'
+
+relationship 0e18afc7-a27c-4a95-8e44-766ebbfcf71f
+	fromColumn: Exchange_Rates.Date
+	toColumn: Calendar.DateKey
+
+relationship 3aa1d916-e621-3efd-86af-a86f29cb3079
+	fromColumn: Price_Book_Lines.'Effective Date'
+	toColumn: Calendar.DateKey
+
+relationship 3466f2a0-e649-4009-82f8-bee9f7f62114
+	fromColumn: 'PriceBook03 Lines'.'Effective Date'
+	toColumn: Calendar.DateKey
+
+relationship 46d69d44-d407-490c-8c87-1662be41f364
+	fromColumn: Service_Order_Other_Costs.Item
+	toColumn: 'MD_Service_Items (tsmdm200)'.Item
+
+relationship 64d486ee-cb81-4e95-9d09-93f9f1ddaa11
+	fromColumn: KWE_tccom110_Customer_Party_Master_Sold_To.'Address Code'
+	toColumn: KWE_tccom130_Addresses.'Address Code'
+
+relationship ecaecc86-64c3-497c-a03c-422f1f1023d3
+	fromColumn: KWE_tccom110_Customer_Party_Master_Sold_To.Company
+	toColumn: Companies.'Company Code'
+
+relationship dc650e21-30ed-4bd8-a1f2-7457efd10325
+	isActive: false
+	fromColumn: KWE_tccom130_Addresses.Company
+	toColumn: Companies.'Company Code'
+
+relationship 5b0ace14-54fa-4094-895a-580d484c5026
+	isActive: false
+	fromColumn: Departments.Address
+	toColumn: KWE_tccom130_Addresses.'Address Code'
+
+relationship 58a30fe5-395a-40c7-9a63-aacc581e7d91
+	isActive: false
+	fromColumn: Service_Order_Transaction_Log.Company
+	toColumn: Companies.'Company Code'
+
+relationship be74e667-e896-4633-a8dd-41f346bbb92c
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Service_Order_Transaction_Log.'Transaction Date'
+	toColumn: Calendar.DateKey
+
+relationship 7101fb3f-d4db-4e67-a479-c0da812c8776
+	fromColumn: Service_Order_Transaction_Log.'Service Order Line'
+	toColumn: Service_Order_Activities.CC_Serice_Ord_Item
+
+relationship 0873412e-1092-4587-a50b-53ae903acce3
+	isActive: false
+	fromColumn: Service_Order_Transaction_Log.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 1357fffc-e119-4575-9e12-9a359e7ace32
+	isActive: false
+	fromColumn: SO_Mat_Lab_Oth_Costs.'Service Order'
+	toColumn: Service_Orders.'Service Order'
+
+relationship 2efe0161-6d0e-439b-a15f-57a424bc687f
+	fromColumn: Service_Order_Material_Costs.Item
+	toColumn: 'MD_Service_Items (tsmdm200)'.Item
+
+relationship 66ae0be8-0131-4171-8c1c-a8c354d0483a
+	fromColumn: Price_Book_Lines.Item
+	toColumn: 'MD_Service_Items (tsmdm200)'.Item
+
+relationship 18766911-607c-410c-b7e3-238a6bf1b730
+	fromColumn: Service_Orders.'Sold-to Business Partner'
+	toColumn: KWE_tccom110_Customer_Party_Master_Sold_To.'Sold-to Business Partner'
+
+relationship 371a50d1-eb63-46dd-bdb0-b8835748bc12
+	fromColumn: Service_Orders.'Line of Business'
+	toColumn: KWE_tcmcs031_Lines_of_Business.'Line of Business'
+
+relationship d8d9b3cc-022e-412a-ae5b-7e42947b02d5
+	isActive: false
+	toCardinality: many
+	fromColumn: Service_Engineer_Assignments.'Serice Order Line'
+	toColumn: Service_Order_Transaction_Log.'Service Order Line'
+
+relationship 5d2bd788-fa8a-4707-9c70-a3d8e58ead21
+	fromColumn: Service_Order_Transaction_Log.'Service Order Line'
+	toColumn: SOAI_Srv_Eng_Comp_Rej_all.'Service Order Line'
+
+relationship adbc6412-6ac9-4c27-a861-733a714eb743
+	fromColumn: Service_Engineer_Assignments.'Serice Order Line'
+	toColumn: SOAI_Srv_Eng_Comp_Rej_all.'Service Order Line'
+
+relationship 73da4343-5db9-4827-aff8-30714bce3a5d
+	fromColumn: Service_Engineer_Assignments.Free2Planned_Date_TrnsTbl
+	toColumn: Calendar.DateKey
+
+relationship AutoDetected_0ebb73d0-922f-486b-9f80-be14340cb907
+	isActive: false
+	fromColumn: KWE_tsacm010_Activity_Groups.Company
+	toColumn: Companies.'Company Code'
+
+relationship 345ebebc-557a-5ea7-23a3-2fc17210725a
+	fromColumn: Service_Order_Activities.'Activity Group'
+	toColumn: KWE_tsacm010_Activity_Groups.actg
+
+relationship 6e7c15a2-5eef-4be8-b3d5-83b98a960f00
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: SOAI_Trx_Free2Planned_all.'Service Order Line'
+	toColumn: SOAI_Srv_Eng_Comp_Rej_all.'Service Order Line'
+
+relationship 27033627-22dc-44b7-8b03-95fc39b61a59
+	fromColumn: Service_Order_Transaction_Log.'Service Order Line'
+	toColumn: SOAI_Trx_Free2Planned_all.'Service Order Line'
+
+relationship ce36c9d5-906a-4daa-ab17-e246390409eb
+	fromColumn: SOAI_Trx_Free2Planned_all.'Free2Planned Date'
+	toColumn: Calendar.DateKey
+

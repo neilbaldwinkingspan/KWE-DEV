@@ -1,0 +1,42 @@
+expression 'Budget Rates' =
+		let
+		    Source = PowerBI.Dataflows(null),
+		    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+		    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+		    #"Budget Rates1" = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Budget Rates"]}[Data]
+		in
+		    #"Budget Rates1"
+	lineageTag: 2111fe9c-22a8-4ded-a1dd-3f3223f4193d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Supplier Segmentation Details' =
+		let
+		    Source = PowerBI.Dataflows([]),
+		    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+		    #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"]}[Data],
+		    #"Supplier Segmentation1" = #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"{[entity="Supplier Segmentation"]}[Data]
+		in
+		    #"Supplier Segmentation1"
+	lineageTag: 307f5dad-0cb4-42fe-9afb-43d534a356ed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Item Segmentation Details' =
+		let
+		    Source = PowerBI.Dataflows([]),
+		    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+		    #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"]}[Data],
+		    #"Item Segmentation1" = #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"{[entity="Item Segmentation"]}[Data]
+		in
+		    #"Item Segmentation1"
+	lineageTag: d31721e1-36d7-4189-b22b-8c16e04a5ce9
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

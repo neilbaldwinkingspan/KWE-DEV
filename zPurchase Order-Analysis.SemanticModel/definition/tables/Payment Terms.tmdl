@@ -1,0 +1,89 @@
+table 'Payment Terms'
+	lineageTag: 6bd4d3da-218d-4045-9d94-e9780b102e43
+
+	column 'Terms Code'
+		dataType: string
+		lineageTag: d5f9f2c1-2a0f-4677-b12b-899e71f78044
+		summarizeBy: none
+		sourceColumn: Terms Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Period'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ff446df-c347-41aa-91b6-61f69440cbf5
+		summarizeBy: none
+		sourceColumn: Payment Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Calculation Method'
+		dataType: string
+		lineageTag: 2f86564c-d07d-4359-a491-abd558d791c5
+		summarizeBy: none
+		sourceColumn: Due Date Calculation Method
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Period Type'
+		dataType: string
+		lineageTag: 791f0221-77a4-4ea6-83d8-f279a86f0200
+		summarizeBy: none
+		sourceColumn: Payment Period Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Terms Description'
+		dataType: string
+		lineageTag: 3ce3cbce-29f9-4b00-bf9b-d80ccbedb274
+		summarizeBy: none
+		sourceColumn: Terms Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Terms
+		dataType: string
+		lineageTag: a114640d-49f9-49aa-8ecb-b20cb1d926a2
+		summarizeBy: none
+		sourceColumn: Terms
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Period Days'
+		dataType: string
+		lineageTag: 97d6cc4a-3a75-4e6e-8eb9-fe05ec395b9b
+		summarizeBy: none
+		sourceColumn: Payment Period Days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Payment Terms-b787a42a-46a2-4dfe-93d0-55ed221392c4' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    #"Payment Terms1" = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Payment Terms"]}[Data]
+				in
+				    #"Payment Terms1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

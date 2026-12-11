@@ -1,0 +1,67 @@
+table Exchange_Rates
+	lineageTag: 8253eec2-a10b-4c80-a7cc-5c32a1a7ef15
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 928e1824-e9c7-49b1-9591-d44c7cf364da
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'From Currency'
+		dataType: string
+		lineageTag: e3a8319d-74ac-4d92-895d-67723b559021
+		summarizeBy: none
+		sourceColumn: From Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'To Currency'
+		dataType: string
+		lineageTag: 3274f1d3-3a62-4f08-925b-b693c5f6bf6c
+		summarizeBy: none
+		sourceColumn: To Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate Type'
+		dataType: string
+		lineageTag: defde07b-af6b-4e90-849a-ca48b029d8c2
+		summarizeBy: none
+		sourceColumn: Exchange Rate Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Factor'
+		dataType: int64
+		formatString: 0
+		lineageTag: 501d5f13-844e-46bf-afea-33ecd79f2b54
+		summarizeBy: sum
+		sourceColumn: Rate Factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate
+		dataType: double
+		lineageTag: b0cf2bd4-7ecb-40f5-965f-fec9aaead536
+		summarizeBy: sum
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Exchange_Rates-2d9c9226-647e-45e2-8f05-092da31ec140 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"8d2c7e8a-c595-4e44-a331-d30d814f23ce" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="8d2c7e8a-c595-4e44-a331-d30d814f23ce"]}[Data],
+				    KWE_Exchange_Rates_ = #"8d2c7e8a-c595-4e44-a331-d30d814f23ce"{[entity="KWE_Exchange_Rates",version=""]}[Data]
+				in
+				    KWE_Exchange_Rates_
+

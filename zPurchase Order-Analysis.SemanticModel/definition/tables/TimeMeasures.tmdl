@@ -1,0 +1,640 @@
+table TimeMeasures
+	lineageTag: 56c4ec5b-4593-4e04-a386-759dae31ffa1
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem 'Current Period' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[CurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[CurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[CurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[CurrentPeriod] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+		calculationItem 'Previous Period' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[PreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[PreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[PreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[PreviousPeriod] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+		calculationItem 'Year to Current Period' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[YearToCurrentPeriod] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+		calculationItem 'Year to Previous Period' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToPreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToPreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToPreviousPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[YearToPreviousPeriod] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+		calculationItem 'Year Todate' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToDate] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToDate] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[YearToDate] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[YearToDate] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+		calculationItem 'Last 12 Completed Periods' =
+				SWITCH (
+				    TRUE (),
+				    ISSELECTEDMEASURE (
+				        [Order Value Selected Period],
+				        [Order Value Last Period],
+				        [Order Value Selected Period v Last%],
+				        [Order Count Last Period],
+				        [Order Count Selected Period],
+				        [Order Count This Year v Last%],
+				        [Average Order Value Selected Period],
+				        [Average Order Value Last Period],
+				        [Average Order Value Selected Period v Last],
+				        [Confirmed% This Year],
+				        [Confirmed% Last Year],
+				        [Confirmed% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[Last12PeriodsToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Receipt Value This Year],
+				        [Receipt Value Last Year],
+				        [Receipt Value This Year v Last%],
+				        [OTIF% Selected Period],
+				        [OTIF% Last Period],
+				        [OTIF% Selected Period v Last Change%],
+				        [OTD% Selected Period],
+				        [OTD% Last Year],
+				        [OTD% This Year v Last Change%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[Last12PeriodsToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+				        ),
+				    ISSELECTEDMEASURE (
+				        [Invoice Value This Year],
+				        [Invoice Value Last Year],
+				        [Invoice Value This Year v Last%]
+				    ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            'Calendar'[Last12PeriodsToCurrentPeriod] = 1,
+				            USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+				        ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'Calendar'[Last12PeriodsToCurrentPeriod] = 1,
+				        USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+				    )
+				)
+
+	measure 'Order Value Selected Period' = SUM ( 'Purchases'[Order Amount Report Currency] )
+		formatString: #,##0;-#,##0;
+		lineageTag: 139548d6-48fd-4018-ac07-a1d34cb4bf7b
+
+	measure 'Order Value Last Period' = CALCULATE( SUM ( 'Purchases'[Order Amount Report Currency] ), SAMEPERIODLASTYEAR('Calendar_Std'[Date] ) )
+		formatString: #,##0;-#,##0;
+		lineageTag: 192f3753-8825-48cf-88d1-771f27ae6545
+
+	measure 'Invoice Value This Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Invoice Amount Report Currency] ),
+			    'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: c9756726-1b3c-47fa-a359-152cdfbd1110
+
+	measure 'Invoice Value Last Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Invoice Amount Report Currency] ),
+			    'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Invoice Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 79326584-4733-4f3f-b083-cd097daa6b99
+
+	measure 'Receipt Value This Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Receipt Amount Report Currency] ),
+			    'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 75b6c36a-295b-4a13-b199-3d625b8e30d6
+
+	measure 'Receipt Value Last Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Receipt Amount Report Currency] ),
+			    'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 166d114d-80d7-4b3a-9b1c-335555c31c47
+
+	measure 'Order Value Selected Period v Last%' = DIVIDE([Order Value Selected Period], [Order Value Last Period])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 23abe729-2f48-4e2f-86ab-93cc0099f9ac
+
+	measure 'Invoice Value This Year v Last%' = DIVIDE([Invoice Value This Year], [Invoice Value Last Year])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: c57eee4e-a61e-4275-b848-b89bb9d9df41
+
+	measure 'Receipt Value This Year v Last%' = DIVIDE ( [Receipt Value This Year], [Receipt Value Last Year] )
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: c90cdde0-5475-4171-81e6-ffc5ffd35068
+
+	measure 'OTIF% Selected Period' = ```
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On Time and In Full Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ) )  
+			```
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: f2d1f0b8-428d-48e6-a189-4fa4a9ffab4c
+
+	measure 'OTIF% Last Period' =
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On Time and In Full Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] ) ), SAMEPERIODLASTYEAR('Calendar_Std'[Date])  )
+			
+			/* CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On Time and In Full Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ),
+			    //'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] ), SAMEPERIODLASTYEAR('Calendar'[DateKey])
+			) */
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 64fd3c53-f727-4b7a-b79f-be4047d1d3e5
+
+	measure 'OTIF% Selected Period v Last Change%' = IF(ISBLANK([OTIF% Selected Period])  || ISBLANK([OTIF% Last Period]), BLANK() , [OTIF% Selected Period] - [OTIF% Last Period])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a17c79b2-deba-49fa-ba62-512e311c937f
+
+		changedProperty = FormatString
+
+	measure 'OTD% Last Year' =
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On-time Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] ) ), SAMEPERIODLASTYEAR('Calendar_Std'[Date]))
+			
+			/*CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On-time Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ),
+			    //'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] ), SAMEPERIODLASTYEAR('Calendar'[DateKey])) */
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: bc155254-0899-48d1-965e-bf021fdf0e3f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTD% Selected Period' =
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On-time Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )  ) )
+			
+			/*CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[On-time Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ),
+			    //'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Actual Receipt Date], 'Calendar'[DateKey] )) */
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 454c6492-fd4c-41ca-bf95-b70cdeb773b7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OTD% This Year v Last Change%' = IF(ISBLANK([OTD% Selected Period])  || ISBLANK([OTD% Last Year]), BLANK() , [OTD% Selected Period] - [OTD% Last Year])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 3a205695-97c6-4238-97d9-27420a053b98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Count Last Period' = CALCULATE( DISTINCTCOUNT('Purchases'[Purchase Order]), SAMEPERIODLASTYEAR('Calendar_Std'[Date]) )
+		formatString: #,##0;-#,##0;
+		lineageTag: 2ca4ca18-3657-4939-a257-9bf62de9d25b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Count Selected Period' = DISTINCTCOUNT('Purchases'[Purchase Order])
+		formatString: #,##0;-#,##0;
+		lineageTag: 3df39056-bf92-451e-ac9f-d477b12c7edb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Count This Year v Last%' = DIVIDE([Order Count Selected Period], [Order Count Last Period])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 5d2d9401-d182-4127-bd60-3c5e2e7e09f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value Selected Period' = DIVIDE([Order Value Selected Period], [Order Count Selected Period])
+		formatString: #,##0;-#,##0;
+		lineageTag: cc51a694-d9e6-480d-92ca-9e545696333e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value Last Period' = DIVIDE([Order Value Last Period], [Order Count Selected Period])
+		formatString: #,##0;-#,##0;
+		lineageTag: 2a92a24a-4af9-478f-aaf7-c673fc218eda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value Selected Period v Last' = DIVIDE('TimeMeasures'[Average Order Value Selected Period], 'TimeMeasures'[Average Order Value Last Period])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 5d910979-7f58-4ea0-9f4d-93b424405d9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Confirmed% This Year' =
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[Confirmed Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ),
+			    'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 1f7b3821-2721-4a52-b748-75b1f01c8f71
+
+	measure 'Confirmed% Last Year' =
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( 'Purchases'[Confirmed Status] ),
+			        COUNT ( 'Purchases'[Purchase Order] )
+			    ),
+			    'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 7407f64d-9c54-4440-85c3-14be02a327ae
+
+	measure 'Confirmed% This Year v Last Change%' =
+			IF (
+			    ISBLANK ( [Confirmed% This Year] ) || ISBLANK ( [Confirmed% Last Year] ),
+			    BLANK (),
+			    [OTD% Selected Period] - [OTD% Last Year]
+			)
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: b3404a58-e58e-47b6-a3e5-4c876b4f758e
+
+	measure 'Ordered Quantity Selected Period' = SUM ( 'Purchases'[Ordered Quantity] )
+		formatString: #,##0;-#,##0;
+		lineageTag: d2e344dd-d0a4-4dbf-b31b-0db3644ed939
+
+	measure 'Ordered Quantity Last Period' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Ordered Quantity] ), SAMEPERIODLASTYEAR('Calendar_Std'[Date] ))
+		formatString: #,##0;-#,##0;
+		lineageTag: 1b2f4fd7-54c7-4661-9ce2-ece026495588
+
+	measure 'Invoiced Quantity This Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Invoiced Quantity] ),
+			    'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 47128b6e-facb-46ca-b7cf-e3089ac54d29
+
+	measure 'Invoiced Quantity Last Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Invoiced Quantity] ),
+			    'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 48444bfd-c0a2-41c7-90b8-cbfe9ea2fe91
+
+	measure 'Received Quantity This Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Delivered Quantity] ),
+			    'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: c4d2783d-fbbb-433e-bf60-5d2450fbd2a8
+
+	measure 'Received Quantity Last Year' =
+			CALCULATE (
+			    SUM ( 'Purchases'[Delivered Quantity] ),
+			    'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			)
+		formatString: #,##0;-#,##0;
+		lineageTag: 2cfd6192-d66e-4ed4-9581-b549b808bb24
+
+	measure 'Average Order Price Selected Year' =
+			CALCULATE (
+			    DIVIDE(SUM ( 'Purchases'[Order Amount Report Currency] ),SUM ( 'Purchases'[Ordered Quantity] )) )
+			
+			/* CALCULATE (
+			    DIVIDE(SUM ( 'Purchases'[Order Amount Report Currency] ),SUM ( 'Purchases'[Ordered Quantity] )),
+			    //'Calendar'[ThisYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] )
+			) */
+		formatString: #,##0.00;-#,##0.00;
+		lineageTag: f9d11024-b3d8-4e98-ba2b-f4a44d023260
+
+	measure 'Average Order Price Last Period' = ```
+			CALCULATE (
+			    SUM ( 'Purchases'[Order Amount Report Currency] )/SUM ( 'Purchases'[Ordered Quantity] ), SAMEPERIODLASTYEAR('Calendar_Std'[Date])
+			) 
+			
+			/* CALCULATE (
+			    SUM ( 'Purchases'[Order Amount Report Currency] )/SUM ( 'Purchases'[Ordered Quantity] ),
+			    //'Calendar'[LastYear] = 1,
+			    USERELATIONSHIP ( 'Purchases'[Order Date], 'Calendar'[DateKey] ), SAMEPERIODLASTYEAR('Calendar'[DateKey])
+			) */ 
+			```
+		formatString: #,##0.00;-#,##0.00;
+		lineageTag: f65fcf2c-967a-49de-a189-2784b81592dc
+
+	measure 'Average Order Price Selected Period v Last Change%' = DIVIDE(([Average Order Price Selected Year]-[Average Order Price Last Period]), [Average Order Price Last Period])
+		formatString: #,##0.0%;-#,##0.0%
+		lineageTag: 96094c54-f032-436c-8b4d-933cabd26cd0
+
+	measure 'Receipt Value' =
+			CALCULATE (
+			    SUM ('Purchases'[Receipt Amount Report Currency]),
+			    USERELATIONSHIP('Purchases'[Actual Receipt Date], 'Calendar_Std'[Date]))
+		formatString: #,0
+		lineageTag: d9e37071-0167-45a9-89c4-d38fac1bb9c7
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Time Measures'
+		dataType: string
+		lineageTag: f0824cb2-1825-4dc0-ad15-0f6ea8e77833
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		lineageTag: b326c43c-30d1-496c-8d22-449df1a66c7f
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

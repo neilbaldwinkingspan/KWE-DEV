@@ -1,0 +1,191 @@
+relationship 3cf194e0-1bdd-4a78-9b7c-7e01704147a1
+	crossFilteringBehavior: bothDirections
+	fromColumn: Purchases.Item
+	toColumn: Items.Item
+
+relationship b9e677db-6b16-40a5-b0c9-218bd3371273
+	crossFilteringBehavior: bothDirections
+	fromColumn: Purchases.Site
+	toColumn: Sites.'Site Code'
+
+relationship 5ade48b0-fbe9-4334-b119-a1ad5d6dce6b
+	crossFilteringBehavior: bothDirections
+	fromColumn: Purchases.Warehouse
+	toColumn: Warehouses.'Warehouse Code'
+
+relationship efb1ba35-e3db-4379-b197-9527ec543825
+	fromColumn: Purchases.'Purchase Office'
+	toColumn: Departments.'Department Code'
+
+relationship 5160b05b-3a6e-4b9b-ac3d-7875edf22b57
+	fromColumn: Purchases.'Order Date'
+	toColumn: Calendar.DateKey
+
+relationship ec3a87ef-9417-476e-9d53-0b7f71f463eb
+	isActive: false
+	fromColumn: Purchases.'Confirmed Receipt Date'
+	toColumn: Calendar.DateKey
+
+relationship 12c0f139-4da4-426c-9f71-32bd940bca75
+	isActive: false
+	fromColumn: Purchases.'Actual Receipt Date'
+	toColumn: Calendar.DateKey
+
+relationship e82c9388-6a7f-4f81-82f4-12b5d1b07ad2
+	isActive: false
+	fromColumn: Purchases.'Invoice Date'
+	toColumn: Calendar.DateKey
+
+relationship f13fee49-123a-47c7-9d98-2c0f7058ae29
+	isActive: false
+	fromColumn: Purchases.'OTIF Planned Receipt Date'
+	toColumn: Calendar.DateKey
+
+relationship 34bfdef4-67df-41b4-80e0-7aea07f74e78
+	isActive: false
+	fromColumn: Purchases.'Planned Receipt Date'
+	toColumn: Calendar.DateKey
+
+relationship 30364071-0e89-44b1-8397-9608630f67f7
+	crossFilteringBehavior: bothDirections
+	fromColumn: Purchases.'Buy-from Business Partner'
+	toColumn: BusinessPartners.'Business Partner'
+
+relationship fbe168d9-6739-4ab9-a968-4e91d5b3e073
+	fromColumn: Items.'Item Segmentation'
+	toColumn: 'Item Segmentation'.'Item Segmentation'
+
+relationship e3c63d9b-e394-47e3-98f9-408f5b6c0188
+	fromColumn: BusinessPartners.'Supplier Segmentation'
+	toColumn: 'Supplier Segmentation'.'Supplier Segmentation'
+
+relationship 6985a48b-f50d-4800-b4aa-e4a75bfd558e
+	fromColumn: 'Purchase Invoices'.'Business Partner'
+	toColumn: BusinessPartners.'Business Partner'
+
+relationship 48038bfa-c747-4b8d-88b1-9a4566f1c901
+	fromColumn: 'Purchase Invoices'.'Invoice Receipt Date'
+	toColumn: Calendar.DateKey
+
+relationship 75c6bec5-ab3f-4776-830e-4fe4247c0327
+	fromColumn: Purchases.'Terms of Payment'
+	toColumn: 'Payment Terms'.'Terms Code'
+
+relationship 357d154f-77b2-45d6-be39-29d8dfb3103a
+	fromColumn: 'Purchase Invoices'.'Report Currency'
+	toColumn: Currencies.'From Currency'
+
+relationship b3994a45-f908-495a-a90d-42bbcfc24166
+	fromColumn: Purchases.'Report Currency'
+	toColumn: Currencies.'From Currency'
+
+relationship ec209690-c54f-4ea5-b68f-e7cfe7f1356a
+	isActive: false
+	fromColumn: Purchases.'Actual Receipt Date'
+	toColumn: 'Calendar Comp'.DateKey
+
+relationship 0a2c7c4b-fe0a-4fca-959f-cbe0c5e61b00
+	isActive: false
+	fromColumn: Purchases.'Order Date'
+	toColumn: 'Calendar Comp'.DateKey
+
+relationship 276bfeb1-6db4-4214-8bd4-c6e0b3ca0c0a
+	isActive: false
+	fromColumn: 'Purchase Invoices'.'Purchase Office'
+	toColumn: Departments.'Department Code'
+
+relationship 86542001-2907-475b-a47f-dcae5cd0db81
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Items.Item
+	toColumn: KWE_tcibd001_Items_General.Item
+
+relationship 00cbf09f-0091-4570-b562-43c9596a0f82
+	isActive: false
+	fromColumn: Purchases.Item
+	toColumn: KWE_tcibd001_Items_General.Item
+
+relationship ffde2a84-2efe-4ed3-8197-03660bcb5ad1
+	isActive: false
+	toCardinality: many
+	fromColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse.'Transaction Date'
+	toColumn: Purchases.'Actual Receipt Date'
+
+relationship 3245f26f-ff20-fc01-6726-24967c54c042
+	toCardinality: many
+	fromColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse.PO_Item
+	toColumn: Purchases.PO_Item
+
+relationship 6a361cd4-5bc3-4d1c-864d-9e2395652133
+	isActive: false
+	fromColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse.'Transaction Date'
+	toColumn: Calendar.DateKey
+
+relationship 4222fe58-2918-4d19-880b-b5d2172053ec
+	isActive: false
+	fromColumn: KWE_whinr110_Inventory_Transactions_by_Item_and_Warehouse.Item
+	toColumn: KWE_tcibd001_Items_General.Item
+
+relationship 8b023f0f-848e-4344-ba29-36de3307ad2a
+	toCardinality: many
+	fromColumn: Purchases_Inventory_Trx.PO_Item
+	toColumn: Purchases.PO_Item
+
+relationship 91b78509-5e68-48f9-9a2c-938e533264ea
+	isActive: false
+	fromColumn: Purchases_Inventory_Trx.'Transaction Date'
+	toColumn: Calendar.DateKey
+
+relationship 82b0c481-d61d-4033-b0c1-2e800827bddc
+	isActive: false
+	toCardinality: many
+	fromColumn: Purchases_Inventory_Trx.'Transaction Date'
+	toColumn: Purchases.'Actual Receipt Date'
+
+relationship 73e802e0-abf2-4289-9093-01cd76d220de
+	isActive: false
+	fromColumn: Purchases_Inventory_Trx.Item
+	toColumn: KWE_tcibd001_Items_General.Item
+
+relationship 6ec84a19-4edb-40fd-8680-dcdd645ca989
+	isActive: false
+	fromColumn: Purchases_Inventory_Trx.'Transaction Date'
+	toColumn: 'Calendar Comp'.DateKey
+
+relationship 11cb3a96-be81-411b-9a76-ff37718ed99e
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Calendar.DateKey
+	toColumn: Calendar_Std.Date
+
+relationship 31ae07e5-435c-4d8c-bc39-445daf8410fc
+	fromColumn: Purchases.'Order Date'
+	toColumn: Calendar_Std.Date
+
+relationship d7ff9add-2a6f-4354-a45a-90e37bfe6eb8
+	isActive: false
+	fromColumn: Purchases.'Actual Receipt Date'
+	toColumn: Calendar_Std.Date
+
+relationship 0c0d5ad2-7ccf-4953-8f6a-28aa50627881
+	isActive: false
+	fromColumn: Purchases_Inventory_Trx.'Transaction Date'
+	toColumn: Calendar_Std.Date
+
+relationship 946bc127-8b44-4b12-ab4c-22f25cd6610a
+	fromColumn: 'Purchase Invoices'.'Invoice Receipt Date'
+	toColumn: Calendar_Std.Date
+
+relationship c2b60890-63db-4694-be41-db8e3e8f6492
+	isActive: false
+	toCardinality: many
+	fromColumn: 'Purchase Invoices'.'Purchase Order'
+	toColumn: Purchases.'Purchase Order'
+
+relationship 530c34f4-3fd0-4e6e-90ad-f4e33447e95b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: KWE_tdipu100_Item_Actual_Purchase_Prices.Item
+	toColumn: Items.Item
+

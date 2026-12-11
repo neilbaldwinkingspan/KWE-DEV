@@ -1,0 +1,219 @@
+table SOAI_Trx_Free2Planned_all
+	lineageTag: 7a669ea4-2977-4b23-bcc8-eef033931f8c
+
+	column 'Service Order'
+		lineageTag: 6a43c4e6-338a-4bf8-ac04-99546aece449
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Transaction_Log[Service Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Free2Planned Time'
+		formatString: General Date
+		lineageTag: eb94616d-266f-46a4-a336-95f68cef2cf7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Free2Planned Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Release Time'
+		formatString: General Date
+		lineageTag: 16887521-f83f-44c5-b41b-8adb8b5cffd4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Release Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		formatString: 0
+		lineageTag: ff835706-f2d0-40ee-b9ef-5c90148dd916
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Service_Order_Transaction_Log[Line Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order Line'
+		lineageTag: c98a6064-3aab-413c-872c-80a448507893
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Order_Transaction_Log[Service Order Line]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Closed Time'
+		formatString: General Date
+		lineageTag: cb1517d0-0aad-41a4-8d79-b385dffd50fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Closed Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Cancelled Time'
+		formatString: General Date
+		lineageTag: b7ed433e-81d4-482f-99d9-e3190a8d29da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Cancelled Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_Planned2Released =
+			DATEDIFF(SOAI_Trx_Free2Planned_all[Free2Planned Date],SOAI_Trx_Free2Planned_all[Planned2Release Date],DAY)
+			/* IF(ISBLANK(SOAI_Trx_Free2Planned_all[Planned2Release Date]), BLANK(),DATEDIFF(SOAI_Trx_Free2Planned_all[Free2Planned Date],SOAI_Trx_Free2Planned_all[Planned2Release Date],DAY)) */
+		formatString: 0
+		lineageTag: 5c85f5df-0d01-4301-a6d3-2aebd33cc97b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Free2Planned Date'
+		formatString: General Date
+		lineageTag: 27208c73-2270-4527-b5e4-6e717d40e705
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Free2Planned Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Release Date'
+		formatString: General Date
+		lineageTag: 37961482-ff55-4c43-8923-4daac8fca085
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Release Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Closed Date'
+		formatString: General Date
+		lineageTag: ac1b0468-d420-4623-bc2b-be51082455c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Closed Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned2Cancelled Date'
+		formatString: General Date
+		lineageTag: e8dd1426-a36b-464d-a777-c29e7305a3de
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Planned2Cancelled Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_Planned2Completed = DATEDIFF(SOAI_Trx_Free2Planned_all[Free2Planned Date],SOAI_Trx_Free2Planned_all[LatestCompleted Date],DAY)
+		formatString: 0
+		lineageTag: 560dfb90-ed2b-4b29-b628-e781cc333f08
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_Planned2Rejected = DATEDIFF(SOAI_Trx_Free2Planned_all[Free2Planned Date],SOAI_Trx_Free2Planned_all[LatestRejection Date],DAY)
+		formatString: 0
+		lineageTag: d9c09d3e-9872-4476-8f2a-f84e66514bb7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestCompleted Date' = LOOKUPVALUE(SOAI_Srv_Eng_Comp_Rej_all[LatestCompletion Date],SOAI_Srv_Eng_Comp_Rej_all[Service Order Line],SOAI_Trx_Free2Planned_all[Service Order Line])
+		formatString: dd/mm/yyyy
+		lineageTag: bf106bac-9a15-4607-ad62-92fafd81bf49
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'LatestRejection Date' = LOOKUPVALUE(SOAI_Srv_Eng_Comp_Rej_all[LatestRejected Date], SOAI_Srv_Eng_Comp_Rej_all[Service Order Line], SOAI_Trx_Free2Planned_all[Service Order Line])
+		formatString: General Date
+		lineageTag: 1b991229-1ecd-4ba9-bc89-a1966aa68e9b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestAssigned Date' = LOOKUPVALUE(SOAI_Srv_Eng_Comp_Rej_all[LatestAssigned Date], SOAI_Srv_Eng_Comp_Rej_all[Service Order Line], SOAI_Trx_Free2Planned_all[Service Order Line])
+		formatString: dd/mm/yyyy
+		lineageTag: bd5fe548-7961-47e8-b0e1-299f73bde10a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition SOAI_Trx_Free2Planned_all = calculated
+		mode: import
+		source = ```
+				
+				VAR Free2Planned = 
+				    SUMMARIZE(
+				        FILTER(Service_Order_Transaction_Log, Service_Order_Transaction_Log[Status Change] = 1),
+				        Service_Order_Transaction_Log[Service Order], 
+				        Service_Order_Transaction_Log[Line Number], 
+				        Service_Order_Transaction_Log[Service Order Line],
+				        "Free2Planned Time", MAX(Service_Order_Transaction_Log[Transaction Time]),
+				        "Free2Planned Date", MAX(Service_Order_Transaction_Log[Transaction Date])
+				    )
+				
+				VAR Planned2Release = 
+				    SUMMARIZE(
+				        FILTER(Service_Order_Transaction_Log, Service_Order_Transaction_Log[Status Change] = 2),
+				        Service_Order_Transaction_Log[Service Order], 
+				        Service_Order_Transaction_Log[Line Number], 
+				        Service_Order_Transaction_Log[Service Order Line],
+				        "Planned2Release Time", MAX(Service_Order_Transaction_Log[Transaction Time]),
+				        "Planned2Release Date", MAX(Service_Order_Transaction_Log[Transaction Date])
+				    )
+				
+				VAR Planned2Closed = 
+				    SUMMARIZE(
+				        FILTER(Service_Order_Transaction_Log, Service_Order_Transaction_Log[Status Change] = 3),
+				        Service_Order_Transaction_Log[Service Order], 
+				        Service_Order_Transaction_Log[Line Number], 
+				        Service_Order_Transaction_Log[Service Order Line],
+				        "Planned2Closed Time", MAX(Service_Order_Transaction_Log[Transaction Time]),
+				        "Planned2Closed Date", MAX(Service_Order_Transaction_Log[Transaction Date])
+				    )
+				
+				VAR Planned2Cancelled = 
+				    SUMMARIZE(
+				        FILTER(Service_Order_Transaction_Log, Service_Order_Transaction_Log[Status Change] = 4),
+				        Service_Order_Transaction_Log[Service Order], 
+				        Service_Order_Transaction_Log[Line Number], 
+				        Service_Order_Transaction_Log[Service Order Line],
+				        "Planned2Cancelled Time", MAX(Service_Order_Transaction_Log[Transaction Time]),
+				        "Planned2Cancelled Date", MAX(Service_Order_Transaction_Log[Transaction Date])
+				    )
+				
+				RETURN
+				    NATURALLEFTOUTERJOIN(
+				        NATURALLEFTOUTERJOIN(
+				            NATURALLEFTOUTERJOIN(Free2Planned, Planned2Release),
+				            Planned2Closed
+				        ),
+				        Planned2Cancelled
+				    )
+				
+				/*
+				 SOAI_Trx_Free2Planned_all = NATURALLEFTOUTERJOIN( NATURALLEFTOUTERJOIN( NATURALLEFTOUTERJOIN(   SUMMARIZE(FILTER(Service_Order_Transaction_Log,Service_Order_Transaction_Log[Status Change] = 1), Service_Order_Transaction_Log[Service Order], Service_Order_Transaction_Log[Line Number], Service_Order_Transaction_Log[Service Order Line], "Free2Planned Time", MAX(Service_Order_Transaction_Log[Transaction Time]), "Free2Planned Date", MAX(Service_Order_Transaction_Log[Transaction Date])), 
+				
+				SUMMARIZE(FILTER(Service_Order_Transaction_Log,Service_Order_Transaction_Log[Status Change] = 2), Service_Order_Transaction_Log[Service Order], Service_Order_Transaction_Log[Line Number], Service_Order_Transaction_Log[Service Order Line],"Planned2Release Date", MAX(Service_Order_Transaction_Log[Transaction Date]),  "Planned2Release Time", MAX(Service_Order_Transaction_Log[Transaction Time])) ),
+				  
+				SUMMARIZE(FILTER(Service_Order_Transaction_Log,Service_Order_Transaction_Log[Status Change] = 3), Service_Order_Transaction_Log[Service Order], Service_Order_Transaction_Log[Line Number], Service_Order_Transaction_Log[Service Order Line], "Planned2Closed Time", MAX(Service_Order_Transaction_Log[Transaction Time]), "Planned2Closed Date", MAX(Service_Order_Transaction_Log[Transaction Date])) ),
+				 
+				 SUMMARIZE(FILTER(Service_Order_Transaction_Log,Service_Order_Transaction_Log[Status Change] = 4), Service_Order_Transaction_Log[Service Order], Service_Order_Transaction_Log[Line Number], Service_Order_Transaction_Log[Service Order Line], "Planned2Cancelled Time", MAX(Service_Order_Transaction_Log[Transaction Time]), "Planned2Cancelled Date", MAX(Service_Order_Transaction_Log[Transaction Date]))   )  
+				 */
+				
+				```
+
+	annotation PBI_Id = 1f0715e795104d2f977c445dec5b541e
+

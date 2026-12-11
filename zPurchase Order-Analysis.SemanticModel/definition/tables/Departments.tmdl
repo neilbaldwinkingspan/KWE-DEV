@@ -1,0 +1,108 @@
+table Departments
+	lineageTag: d7c8c9ad-4e65-4ef4-9bcc-27883d5367d6
+
+	column 'Department Code'
+		dataType: string
+		lineageTag: 081d57b5-f02a-4780-8a7b-f8ddf1e1ec61
+		summarizeBy: none
+		sourceColumn: Department Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Type'
+		dataType: string
+		lineageTag: 8bdd335d-570d-48e9-8f29-bf0ed1b81cb9
+		summarizeBy: none
+		sourceColumn: Department Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Company'
+		dataType: string
+		lineageTag: 4e9717fa-cfa6-4e10-b8d4-cf131e82acc9
+		summarizeBy: none
+		sourceColumn: Financial Company
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: d3ba5ee9-fd0a-471a-a33f-c77f8b1744fb
+		summarizeBy: none
+		sourceColumn: Address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: a378b78c-5fb1-4941-b9c4-611134818c55
+		summarizeBy: none
+		sourceColumn: Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 27e35bf6-3caa-416a-b56d-124cf266051b
+		summarizeBy: none
+		sourceColumn: Site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1e1f6293-e88a-4315-9af0-da9c77486ec7
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 62e2a114-e674-4eb3-b67a-7829f53e2a23
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 570a9893-374f-41e6-914f-ff3b539b4d28
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Departments-ab81e755-e22e-4187-bc59-64b27e30dfc1 = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Departments1 = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Departments"]}[Data]
+				in
+				    Departments1
+
+	annotation PBI_ResultType = Table
+

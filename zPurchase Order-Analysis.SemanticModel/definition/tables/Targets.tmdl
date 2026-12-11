@@ -1,0 +1,48 @@
+table Targets
+	lineageTag: fa11bde0-e324-4328-85c3-854f4fc71cc7
+
+	column Measure
+		dataType: string
+		lineageTag: babfbe55-28dd-48eb-aefc-e58c721bfb08
+		summarizeBy: none
+		sourceColumn: Measure
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: 8fa2ca57-23dc-48d3-9079-083265f78a27
+		summarizeBy: none
+		sourceColumn: Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target
+		dataType: double
+		formatString: 0
+		lineageTag: 1982b589-cd0f-4d35-a473-b82db304c66f
+		summarizeBy: sum
+		sourceColumn: Target
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Targets-b195f396-082b-4337-9e30-3be1bcad3daf = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("7dOxDoMwDATQf8kMUuwQ4syVKnUpSzfE//9GG2hVm/imrt3Qu4DEKbeuYXncrmEIHJlG4tdTjWEbtPMYCTg6n4BPwDPwGXgBLsCr7xSBg//1+0lHP+J4Oy/ce+tHcu+tHym9t35Eet/7cb5fgAvw6vvRT+qdgPPXL8vd3iuK8RS8L5YbwDcSCiYUZBTMKCgoEBRUEOwNugH6839XP3dlB2lcDdK4GqRxNUjjapDG1SCNF+ACvPquB2mcgH8GuT0B", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Measure = _t, Period = _t, Target = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Measure", type text}, {"Period", type text}, {"Target", Int64.Type}}),
+				    #"Grouped Rows" = Table.Group(#"Changed Type", {"Measure", "Period"}, {{"Target", each List.Max([Target]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

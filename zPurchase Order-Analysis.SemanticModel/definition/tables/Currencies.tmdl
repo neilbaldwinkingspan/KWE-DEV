@@ -1,0 +1,28 @@
+table Currencies
+	lineageTag: 5635a398-0095-46ac-a060-de341db1010f
+
+	column 'From Currency'
+		dataType: string
+		lineageTag: 7509e33a-df23-442d-852b-fe69703d608f
+		summarizeBy: none
+		sourceColumn: From Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Currencies-65a939ed-8c53-48aa-ae51-350af32be24b = m
+		mode: import
+		source =
+				let
+				    Source = #"Budget Rates",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"To Currency", "Effective Rate"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Columns", {"From Currency"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Grouped Rows",{"Count"})
+				in
+				    #"Removed Columns1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

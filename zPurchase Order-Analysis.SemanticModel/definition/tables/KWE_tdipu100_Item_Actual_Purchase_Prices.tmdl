@@ -1,0 +1,170 @@
+table KWE_tdipu100_Item_Actual_Purchase_Prices
+	lineageTag: 57adf400-5c3b-4b44-94d2-f8ad38817d38
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b6f055d-aa91-498f-9d92-bf3c39357a5c
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 4b9becbd-bcf3-405c-84fc-e926d89c4c17
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Purchase Price Transaction Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 968468ae-0acd-4c07-8276-c5f3db727410
+		summarizeBy: none
+		sourceColumn: Latest Purchase Price Transaction Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Purchase Price'
+		dataType: double
+		lineageTag: 39b4bdb4-957f-4fb2-973c-de9371dba021
+		summarizeBy: sum
+		sourceColumn: Average Purchase Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Purchase Price in Home Currency 1'
+		dataType: double
+		lineageTag: 40857490-37ed-4e6b-bb95-54ff33ac6255
+		summarizeBy: sum
+		sourceColumn: Average Purchase Price in Home Currency 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Purchase Price in Home Currency 2'
+		dataType: double
+		lineageTag: 9541c56b-1a63-477a-b82d-fb47c99a7af9
+		summarizeBy: sum
+		sourceColumn: Average Purchase Price in Home Currency 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Purchase Price in Home Currency 3'
+		dataType: double
+		lineageTag: 23d443f0-eb97-492f-a78e-20b23c9dfb9c
+		summarizeBy: sum
+		sourceColumn: Average Purchase Price in Home Currency 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Latest Purchase Price'
+		dataType: double
+		lineageTag: f8e0e988-38bc-4ffb-a463-7cbe2a015d71
+		summarizeBy: sum
+		sourceColumn: Latest Purchase Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Latest Purchase Price in Home Currency 1'
+		dataType: double
+		lineageTag: 361d2f33-9a0d-48aa-956b-0c9022143f0d
+		summarizeBy: sum
+		sourceColumn: Latest Purchase Price in Home Currency 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Latest Purchase Price in Home Currency 2'
+		dataType: double
+		lineageTag: 9f53e46c-d9fe-41c2-9e09-1f1ebb9fb3fe
+		summarizeBy: sum
+		sourceColumn: Latest Purchase Price in Home Currency 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Latest Purchase Price in Home Currency 3'
+		dataType: double
+		lineageTag: 4838f169-3bc4-4bff-a279-0069c07a8e30
+		summarizeBy: sum
+		sourceColumn: Latest Purchase Price in Home Currency 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cumulative Purchase Receipts'
+		dataType: double
+		lineageTag: 47d38b9f-9de8-4b98-b2eb-2b1eb8a3fc23
+		summarizeBy: sum
+		sourceColumn: Cumulative Purchase Receipts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 48ce2e72-05d8-4709-9919-3053dbd45f20
+		summarizeBy: sum
+		sourceColumn: item_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: a09e0328-b8d4-4f7e-887e-2acfe731b0b0
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6b1ba4e0-bcd9-4a95-b96f-3fc11fa4cfcb
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ed1555c8-f603-442d-a714-47fa9b00223d
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tdipu100_Item_Actual_Purchase_Prices = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"361c2e59-b01a-4bdd-8e4a-fcb732aa92f0" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="361c2e59-b01a-4bdd-8e4a-fcb732aa92f0"]}[Data],
+				    KWE_tdipu100_Item_Actual_Purchase_Prices_ = #"361c2e59-b01a-4bdd-8e4a-fcb732aa92f0"{[entity="KWE_tdipu100_Item_Actual_Purchase_Prices",version=""]}[Data]
+				in
+				    KWE_tdipu100_Item_Actual_Purchase_Prices_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

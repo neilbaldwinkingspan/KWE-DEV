@@ -1,0 +1,466 @@
+table Calendar
+	lineageTag: 1a4cab8f-05ba-428b-8ebb-4c6a88625b80
+
+	column DateSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b4a35fd-2424-4d56-b6bc-f33aab834aec
+		summarizeBy: sum
+		sourceColumn: DateSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7dd5619e-d6bc-4c9e-9fed-655e452c299c
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateInt
+		dataType: int64
+		formatString: 0
+		lineageTag: ca047f6e-9ef7-4e97-aa5d-e3016ac671fb
+		summarizeBy: sum
+		sourceColumn: DateInt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fa78cd1-3df5-46f2-9f3b-dbfd6c11a3e5
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 0823b2a0-96a1-4a2c-bc82-8b58224d0f52
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: eec0541c-fd58-4567-9820-92b049472223
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 228118bc-680d-4f64-8a93-1ec0708a8cfa
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: f244ead9-3c33-48d2-b64b-ce19b857fd20
+		summarizeBy: sum
+		sourceColumn: WeekDayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: 394e9aec-65fa-4026-b9e0-1d6b9ecc0482
+		summarizeBy: sum
+		sourceColumn: YearSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: fd48da3d-1b4f-40e9-9b57-f441d761a149
+		summarizeBy: sum
+		sourceColumn: PeriodSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: 357feb08-7e94-4b92-984f-c6a2b41d82d5
+		summarizeBy: sum
+		sourceColumn: WeekSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInYear
+		dataType: int64
+		formatString: 0
+		lineageTag: ab640849-06f5-4c7d-8674-c5863a22b4c3
+		summarizeBy: sum
+		sourceColumn: DayInYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f02b5c5-e298-4b2f-ac86-4792f6fc4a61
+		summarizeBy: sum
+		sourceColumn: DayInPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c961fd0-77e4-4e68-b1c9-65d981e2083c
+		summarizeBy: sum
+		sourceColumn: DayInWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 2964da59-22dd-4f96-8e63-c1f933845da0
+		summarizeBy: sum
+		sourceColumn: WeekDayInYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: d489d13a-6ef5-4ec0-bd89-cc440b90bc46
+		summarizeBy: sum
+		sourceColumn: WeekDayInPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: bd2b5863-ddd9-4244-a55d-d86c3c146dd7
+		summarizeBy: sum
+		sourceColumn: WeekDayInWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Today
+		dataType: int64
+		formatString: 0
+		lineageTag: 436588cf-29d7-4397-af4f-d1550c59c24f
+		summarizeBy: sum
+		sourceColumn: Today
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yesterday
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e12491c-4170-4049-bfee-a94b4b8ff5b8
+		summarizeBy: sum
+		sourceColumn: Yesterday
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYear
+		dataType: int64
+		formatString: 0
+		lineageTag: adc3a823-6209-467c-b953-753986772633
+		summarizeBy: sum
+		sourceColumn: ThisYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cca5649-11ab-425c-add2-d8b8a99df757
+		summarizeBy: sum
+		sourceColumn: LastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 876cdd42-434c-4d11-849d-8fa5fed101af
+		summarizeBy: sum
+		sourceColumn: NextYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a880dc0-4234-4c52-8b53-c89a52ba7c48
+		summarizeBy: sum
+		sourceColumn: CurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: ebeca4cd-cf6b-4a9b-bb9b-827b9bc084c2
+		summarizeBy: sum
+		sourceColumn: PreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 7228a9e7-7c03-4f50-8f29-5fd14bdd0872
+		summarizeBy: sum
+		sourceColumn: NextPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eceea7a-0780-4c5d-b110-e3ba75af0fa1
+		summarizeBy: sum
+		sourceColumn: YearToCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 8165a40d-88e0-44de-9301-f83dc9b4a5e7
+		summarizeBy: sum
+		sourceColumn: YearToPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c010905-6a23-41f6-81cb-a18a73892964
+		summarizeBy: sum
+		sourceColumn: CurrentWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: c264e055-4968-4f60-8ad1-8e47f2c6f7a3
+		summarizeBy: sum
+		sourceColumn: PreviousWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 43645dc5-3a79-4702-842a-1b8f3300b0bd
+		summarizeBy: sum
+		sourceColumn: NextWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToCurrentWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: e5141fa0-9788-4662-a8d0-83cf22969155
+		summarizeBy: sum
+		sourceColumn: YearToCurrentWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToPreviousWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d78ffce-18a5-4ece-840d-631635040e33
+		summarizeBy: sum
+		sourceColumn: YearToPreviousWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 905fa996-2e5c-4a9d-8615-eeb38e1c7cb5
+		summarizeBy: sum
+		sourceColumn: YearToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d406d35-fa35-43ca-84cb-529e9eed0512
+		summarizeBy: sum
+		sourceColumn: ThisYearCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dfde3c5-a284-49d5-87c4-cf6abb75c4fd
+		summarizeBy: sum
+		sourceColumn: LastYearCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eca7d5c-2341-4e8a-bb0a-ce2d5ef24fd1
+		summarizeBy: sum
+		sourceColumn: ThisYearToCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 1da68089-99b7-4c04-9c2b-359535222a60
+		summarizeBy: sum
+		sourceColumn: LastYearToCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b8268df-d68b-49dd-9baf-0478ff736b5a
+		summarizeBy: sum
+		sourceColumn: ThisYearPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 17bcdc0c-85f4-41ae-b8f7-2ca4816bc638
+		summarizeBy: sum
+		sourceColumn: LastYearPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 99f443bb-26cb-494e-bd33-692c69f6f065
+		summarizeBy: sum
+		sourceColumn: ThisYearToPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f5b1747-6c4c-4b1b-8657-1bf6be912bd4
+		summarizeBy: sum
+		sourceColumn: LastYearToPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearNextPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 43fd5fce-8b2d-4e7d-bc42-8b350fa5c085
+		summarizeBy: sum
+		sourceColumn: ThisYearNextPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: bfca66e3-12e9-4c28-8ac4-98cde98915d4
+		summarizeBy: sum
+		sourceColumn: ThisYearToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: f3509a99-b9f7-4fea-8677-3db9ef765a6e
+		summarizeBy: sum
+		sourceColumn: LastYearToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last12PeriodsToCurrentPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: b2cad4d4-c9fe-4b9a-8f1f-6cba592cfc65
+		summarizeBy: sum
+		sourceColumn: Last12PeriodsToCurrentPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last12PeriodsToPreviousPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ca63b4c-77ab-44bf-8b35-46d813622b89
+		summarizeBy: sum
+		sourceColumn: Last12PeriodsToPreviousPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: f27b5d09-d9a1-4624-a042-e56586965267
+		summarizeBy: sum
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Period
+		dataType: string
+		lineageTag: 497fa0a8-2dcc-4b80-bb69-905107a5d79c
+		summarizeBy: none
+		sourceColumn: Year-Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 74ab7170-17fa-4266-9099-7ec7a1ec5625
+		summarizeBy: sum
+		sourceColumn: YearWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Week
+		dataType: string
+		lineageTag: 14741f9e-f8b2-4a01-881d-7d4a28604159
+		summarizeBy: none
+		sourceColumn: Year-Week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar-85a8979b-3caa-4d90-86bd-9883e570d009 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Calendar_ = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Calendar",version=""]}[Data]
+				in
+				    Calendar_
+
+	annotation PBI_ResultType = Table
+

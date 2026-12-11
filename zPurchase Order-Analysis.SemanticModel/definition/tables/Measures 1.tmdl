@@ -1,0 +1,53 @@
+table 'Measures 1'
+	lineageTag: 609a27d3-16a5-4444-96c5-4d86cb1cdaf9
+
+	column 'Measures 1'
+		lineageTag: bac99495-9fdf-4f63-8368-5a21e8cc3c64
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Measures Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Measures Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measures Fields'
+		lineageTag: 5a9b304c-9088-4fda-a20e-b467984df460
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Measures Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measures Order'
+		formatString: 0
+		lineageTag: 16cb279d-8225-479b-91db-2961f0e180a4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures 1-885f89b5-220e-49c0-9c26-3535a50f2307' = calculated
+		mode: import
+		source =
+				{
+				    ("60 and Over Credit Days % of Total", NAMEOF('Purchases'[60 and Over Credit Days % of Total]), 0),
+				    ("Average PO Value", NAMEOF('Purchases'[Average PO Value]), 1),
+				    ("Confirmed Order %", NAMEOF('Purchases'[Confirmed Order %]), 2),
+				    ("Count of Orders", NAMEOF('Purchases'[Count of Orders]), 3),
+				    ("OTD% Total", NAMEOF('Purchases'[OTD% Total]), 4),
+				    ("OTIF% Total", NAMEOF('Purchases'[OTIF% Total]), 5),
+				    ("Planned v Manual %", NAMEOF('Purchases'[Planned v Manual %]), 6),
+				    ("Ordered Quantity", NAMEOF('Purchases'[Total Ordered Quantity Abs]), 7),
+				    ("Ordered Value", NAMEOF('Purchases'[Total Order Amount Report Currency]), 8)
+				}
+
+	annotation PBI_Id = 20bd0394bbd34a799ff5ddcfd7bf5542
+

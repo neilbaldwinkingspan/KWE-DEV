@@ -1,0 +1,978 @@
+table KWE_tccom110_Customer_Party_Master_Sold_To
+	lineageTag: e7ba70cc-9aff-4f44-8c8a-e8105bb57494
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 8920f6a4-402f-49c5-b500-2d8fdfa0b4d4
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annual Revenue Currency'
+		dataType: string
+		lineageTag: ce298245-d022-4df4-a940-d021c6765f39
+		summarizeBy: none
+		sourceColumn: Annual Revenue Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column arcu_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 25a51ff9-fa06-42fa-8fd7-ba47b5cb746f
+		summarizeBy: sum
+		sourceColumn: arcu_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annual Revenue'
+		dataType: double
+		lineageTag: 7f60133f-c14b-4273-bce0-874ed9fd2df4
+		summarizeBy: sum
+		sourceColumn: Annual Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Business Partner for Prices/Discounts'
+		dataType: string
+		lineageTag: 6477ea46-b033-4802-9321-b74f79da7d67
+		summarizeBy: none
+		sourceColumn: Business Partner for Prices/Discounts
+
+		annotation SummarizationSetBy = Automatic
+
+	column bppr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: aea5bd1a-5370-4933-94c6-78a5182534b5
+		summarizeBy: sum
+		sourceColumn: bppr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner for Statistics Update'
+		dataType: string
+		lineageTag: f2b1f324-85d4-4835-b532-f137a5a2851e
+		summarizeBy: none
+		sourceColumn: Business Partner for Statistics Update
+
+		annotation SummarizationSetBy = Automatic
+
+	column bpus_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c78829aa-acaa-4b38-9b11-2289719a8044
+		summarizeBy: sum
+		sourceColumn: bpus_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Code'
+		dataType: string
+		lineageTag: 3654024f-6a0a-43a8-9e67-7335437df32e
+		summarizeBy: none
+		sourceColumn: Address Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cadr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 24eae821-0434-4c4f-a7f4-9b88ecc8d8d4
+		summarizeBy: sum
+		sourceColumn: cadr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Signal'
+		dataType: string
+		lineageTag: fa9cc859-da75-4e9b-8d71-bf2278ab5b8e
+		summarizeBy: none
+		sourceColumn: Business Partner Signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cbps_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 94f60618-42aa-42fd-a641-64498e4ca6ee
+		summarizeBy: sum
+		sourceColumn: cbps_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line of Business'
+		dataType: string
+		lineageTag: 7302bc66-1fe8-4d04-a265-355ccdbafcf9
+		summarizeBy: none
+		sourceColumn: Line of Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column cbrn_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 988a0cc2-ef35-4d10-be01-8d4be282f709
+		summarizeBy: sum
+		sourceColumn: cbrn_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Type'
+		dataType: string
+		lineageTag: edaafd9b-7b63-4a51-ac2a-4843969b4591
+		summarizeBy: none
+		sourceColumn: Business Partner Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column cbtp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7266a510-aae8-4e07-814a-35feb4e52c4a
+		summarizeBy: sum
+		sourceColumn: cbtp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Code'
+		dataType: string
+		lineageTag: 26c32d08-9a76-49f0-a781-b7e8075efeda
+		summarizeBy: none
+		sourceColumn: Calendar Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccal_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 08e486a6-10f8-4749-95f0-da5fcfe40f5a
+		summarizeBy: sum
+		sourceColumn: ccal_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contact%Code
+		dataType: string
+		lineageTag: 503e8ac8-665b-4203-85af-35864cf32bfe
+		summarizeBy: none
+		sourceColumn: Contact%Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contact
+		dataType: string
+		lineageTag: e0c11b76-8326-4e18-aebb-832e1936934a
+		summarizeBy: none
+		sourceColumn: Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccnt_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e78abe38-0f40-43e5-ad8a-d3775ff41b6c
+		summarizeBy: sum
+		sourceColumn: ccnt_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Terms of Delivery'
+		dataType: string
+		lineageTag: 11ea1449-b4bf-470c-9b7b-d58e9d824902
+		summarizeBy: none
+		sourceColumn: Terms of Delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdec_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: fb8f119a-3105-4c33-aaf9-d8ffbb7f6a65
+		summarizeBy: sum
+		sourceColumn: cdec_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdf_cdbu
+		dataType: string
+		lineageTag: 6f0e8874-5d5b-4501-a817-6c7fa9f667f1
+		summarizeBy: none
+		sourceColumn: cdf_cdbu
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdf_cdmg
+		dataType: string
+		lineageTag: 630b7f02-54c7-48eb-882e-88945be63ad3
+		summarizeBy: none
+		sourceColumn: cdf_cdmg
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 33797693-66e6-49de-8bab-3defd522a0cd
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column chan_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 762fa5e9-645c-44e5-a04d-1eac503005f5
+		summarizeBy: sum
+		sourceColumn: chan_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: 4d2e6da5-7aa9-489f-97b2-0a6fb0dfacb9
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column clan_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9741434a-ed76-48cb-abce-417d45eeeb7e
+		summarizeBy: sum
+		sourceColumn: clan_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'List Group'
+		dataType: string
+		lineageTag: c87c6698-2271-439d-891f-380858b7a9e2
+		summarizeBy: none
+		sourceColumn: List Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column clgr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: cbd3384d-d9a5-4856-8b29-8c18f71b7741
+		summarizeBy: sum
+		sourceColumn: clgr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownership
+		dataType: string
+		lineageTag: e8651eab-2c06-4d9c-8bcb-569c1983ca87
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search Key'
+		dataType: string
+		lineageTag: c2c59a4e-47a3-4ac7-a8df-8800a26f2d9f
+		summarizeBy: none
+		sourceColumn: Search Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Office'
+		dataType: string
+		lineageTag: 4ad3c12c-4145-420f-b0d1-3822324276ed
+		summarizeBy: none
+		sourceColumn: Sales Office
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Price List'
+		dataType: string
+		lineageTag: ca82484b-95da-471b-ad00-848f15de13cb
+		summarizeBy: none
+		sourceColumn: Sales Price List
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpls_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: fca8e554-8db2-45e4-84ef-3b68eca3c42f
+		summarizeBy: sum
+		sourceColumn: cpls_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creation Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 19504df7-a051-4b32-a02b-8da27a02c013
+		summarizeBy: none
+		sourceColumn: Creation Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: fd73c70b-1547-45e2-a962-b1f23a0901cd
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column creg_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bc33310f-0c81-4b75-8917-d81ea975b50f
+		summarizeBy: sum
+		sourceColumn: creg_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal Sales Representative'
+		dataType: string
+		lineageTag: 445b3783-438b-4500-93dc-b6a28ef7db2a
+		summarizeBy: none
+		sourceColumn: Internal Sales Representative
+
+		annotation SummarizationSetBy = Automatic
+
+	column crep_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: af3131f4-2232-48c9-8284-73995a861319
+		summarizeBy: sum
+		sourceColumn: crep_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Time'
+		dataType: string
+		lineageTag: b2a09323-e384-467f-b08d-5f62d240d6af
+		summarizeBy: none
+		sourceColumn: Response Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Type'
+		dataType: string
+		lineageTag: 8be994ac-e94e-430a-b523-87b9d2d583a3
+		summarizeBy: none
+		sourceColumn: Response Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: d71f767b-8010-4f8d-89c6-f56494e066f1
+		summarizeBy: sum
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column cspr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d5d2d780-7234-49aa-990f-fadebb4911d7
+		summarizeBy: sum
+		sourceColumn: cspr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allow Alternative List Groups'
+		dataType: string
+		lineageTag: dd25f3b9-db49-4764-b96b-50d04e8fc5d7
+		summarizeBy: none
+		sourceColumn: Allow Alternative List Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Apply Automatic Promotions'
+		dataType: string
+		lineageTag: 263ac389-8941-4bc0-9fb5-eb73c90b71f3
+		summarizeBy: none
+		sourceColumn: Apply Automatic Promotions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acknowledge by Exception'
+		dataType: string
+		lineageTag: af247757-3e4f-4195-a4cf-164afa50763f
+		summarizeBy: none
+		sourceColumn: Acknowledge by Exception
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Automaticallly Process Sales Schedule Releases'
+		dataType: string
+		lineageTag: c5881cf3-0db6-4a04-a695-bd198b32d6f5
+		summarizeBy: none
+		sourceColumn: Automaticallly Process Sales Schedule Releases
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allow Shipment of Multiple Alternative Items'
+		dataType: string
+		lineageTag: d1b00c50-f88c-4d5a-9abe-9e104109b165
+		summarizeBy: none
+		sourceColumn: Allow Shipment of Multiple Alternative Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner Status'
+		dataType: string
+		lineageTag: 67932b68-566e-4b31-889a-2c681e6bc319
+		summarizeBy: none
+		sourceColumn: Business Partner Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculate Additional Costs For'
+		dataType: string
+		lineageTag: edce7c7e-fbcc-4e32-bd47-50982344e944
+		summarizeBy: none
+		sourceColumn: Calculate Additional Costs For
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculate Additional Costs'
+		dataType: string
+		lineageTag: 7af0354f-252b-4f71-b34a-0a32f0c49e9f
+		summarizeBy: none
+		sourceColumn: Calculate Additional Costs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDI Order Change Response'
+		dataType: string
+		lineageTag: a4d85c5a-07aa-4615-be4e-037c01843f99
+		summarizeBy: none
+		sourceColumn: EDI Order Change Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Business Partner for Freight'
+		dataType: string
+		lineageTag: 24932156-3915-4ea4-bf42-924054af5ded
+		summarizeBy: none
+		sourceColumn: Invoice Business Partner for Freight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method of Additional Cost Calculation'
+		dataType: string
+		lineageTag: 3365cee3-8576-4769-a888-5cfae51ecdae
+		summarizeBy: none
+		sourceColumn: Method of Additional Cost Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Determiner'
+		dataType: string
+		lineageTag: f7ac445a-89b6-4a29-ab05-65a74163a4f4
+		summarizeBy: none
+		sourceColumn: Rate Determiner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eligible for Promotion'
+		dataType: string
+		lineageTag: 11f856b0-acc8-4403-ab03-4fb505242600
+		summarizeBy: none
+		sourceColumn: Eligible for Promotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rating
+		dataType: string
+		lineageTag: 98eceb5e-0408-4e63-ab6a-9b981ebaf7c4
+		summarizeBy: none
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Self-Billing
+		dataType: string
+		lineageTag: 799267fb-3910-46f2-bb04-e28a73519845
+		summarizeBy: none
+		sourceColumn: Self-Billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Constraint'
+		dataType: string
+		lineageTag: 30abb685-ce52-4d3b-8d1b-0de88a7c99fd
+		summarizeBy: none
+		sourceColumn: Shipping Constraint
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Quantity Qualifier'
+		dataType: string
+		lineageTag: f77d486f-b475-41d5-a241-4a18db5ba794
+		summarizeBy: none
+		sourceColumn: Schedule Quantity Qualifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SSCC Standard'
+		dataType: string
+		lineageTag: c45d3cf7-917a-4ca5-9c6c-46648213e140
+		summarizeBy: none
+		sourceColumn: SSCC Standard
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Use Confirmation'
+		dataType: string
+		lineageTag: 8413d89a-8698-4007-8f17-6ebfd681c739
+		summarizeBy: none
+		sourceColumn: Use Confirmation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eedff44d-248a-48c4-9f76-3feef272cc50
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry Code'
+		dataType: string
+		lineageTag: 9de7849c-53b5-49d7-9f0a-ab392b03f07a
+		summarizeBy: none
+		sourceColumn: Industry Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column incd_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 43fad948-b0aa-4c8e-b32e-e581130bcc21
+		summarizeBy: sum
+		sourceColumn: incd_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice-to Business Partner'
+		dataType: string
+		lineageTag: 9220295d-406b-4cf9-a485-5b896f9beda5
+		summarizeBy: none
+		sourceColumn: Invoice-to Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column itbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 39c40511-ed9a-4414-b6c6-02d18cd4d1dd
+		summarizeBy: sum
+		sourceColumn: itbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6a5840a3-7e97-4b79-9738-75948ddedcab
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logistic Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: c9e91c9b-6c84-4e1c-8150-0e366befbde9
+		summarizeBy: sum
+		sourceColumn: Logistic Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column lcmp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cfbda7b-1601-41ff-b510-9ff8d0a35aca
+		summarizeBy: sum
+		sourceColumn: lcmp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modification Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fe0838f1-ff9d-4fc0-b036-db04c594a3dd
+		summarizeBy: none
+		sourceColumn: Last Modification Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lower Margin'
+		dataType: double
+		lineageTag: 14761ed7-2ada-4b62-8a13-0b5d761b16c6
+		summarizeBy: sum
+		sourceColumn: Lower Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Last Modified by'
+		dataType: string
+		lineageTag: 706b49e2-d3f5-42a2-be0e-c1e7b43397dc
+		summarizeBy: none
+		sourceColumn: Last Modified by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner specific Handling Unit Mask'
+		dataType: string
+		lineageTag: f0ee1a4d-4423-4a65-b84c-dfdd103b03a8
+		summarizeBy: none
+		sourceColumn: Business Partner specific Handling Unit Mask
+
+		annotation SummarizationSetBy = Automatic
+
+	column mask_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: ffce6a32-5a04-4bce-bf4f-c156f5f0bc00
+		summarizeBy: sum
+		sourceColumn: mask_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Employees'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14003113-9107-4e62-95be-1eabea8f769a
+		summarizeBy: sum
+		sourceColumn: Number of Employees
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Discount'
+		dataType: double
+		lineageTag: d1ff0775-fc6e-43a5-b6f6-204cf2df6231
+		summarizeBy: sum
+		sourceColumn: Order Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sold-to Business Partner'
+		dataType: string
+		lineageTag: 366f5f19-b4c7-4e84-82e8-c3a53dab1c81
+		summarizeBy: none
+		sourceColumn: Sold-to Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column ofbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c81bf745-0dc1-4684-8850-a72767350658
+		summarizeBy: sum
+		sourceColumn: ofbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ofbp_stbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d6f5e27-ac2a-458c-8fd6-5fef6c09c02b
+		summarizeBy: sum
+		sourceColumn: ofbp_stbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Our Supplier Number'
+		dataType: string
+		lineageTag: b98eb386-9488-4756-98fe-e26eeb34758f
+		summarizeBy: none
+		sourceColumn: Our Supplier Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Sales Representative'
+		dataType: string
+		lineageTag: 254171bf-8776-4ccd-a391-0374d85e9c16
+		summarizeBy: none
+		sourceColumn: External Sales Representative
+
+		annotation SummarizationSetBy = Automatic
+
+	column osrp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 98dc51b1-564e-4ac2-8e07-dab9af8fe463
+		summarizeBy: sum
+		sourceColumn: osrp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price List for Direct Delivery'
+		dataType: string
+		lineageTag: 26e1ca5f-0308-4e16-b8a0-ed879a1dbb0a
+		summarizeBy: none
+		sourceColumn: Price List for Direct Delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column pldd_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bc95579-669c-412f-9e96-66d77cbeb0cc
+		summarizeBy: sum
+		sourceColumn: pldd_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Priority'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a99d86a-4f06-4f68-a662-6534d001203f
+		summarizeBy: sum
+		sourceColumn: Customer Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column prio_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 61eccc3c-dce5-4d12-b4d7-6cab2cfd1767
+		summarizeBy: sum
+		sourceColumn: prio_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Point of Title Passage'
+		dataType: string
+		lineageTag: 9fe689f9-6398-46ea-92ab-ef130ce323b2
+		summarizeBy: none
+		sourceColumn: Point of Title Passage
+
+		annotation SummarizationSetBy = Automatic
+
+	column ptpa_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e3e5189-3133-48db-88bf-7b39fb33fbcd
+		summarizeBy: sum
+		sourceColumn: ptpa_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Return Terms of Delivery'
+		dataType: string
+		lineageTag: 44dcd9c8-7800-43ff-877f-49820dcc1fee
+		summarizeBy: none
+		sourceColumn: Return Terms of Delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column rdec_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 617be44f-46c4-4f06-bf2a-a326e532ffa2
+		summarizeBy: sum
+		sourceColumn: rdec_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order Type'
+		dataType: string
+		lineageTag: 734e7a1d-a839-4232-b421-42d38eceb017
+		summarizeBy: none
+		sourceColumn: Sales Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship-to Business Partner'
+		dataType: string
+		lineageTag: f1455709-3cd5-43da-849d-e9075788224b
+		summarizeBy: none
+		sourceColumn: Ship-to Business Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column stbp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 501ec2c3-b9f3-406e-87bb-0b1f819f4474
+		summarizeBy: sum
+		sourceColumn: stbp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 48605664-ebfc-4c06-98ad-a45a36660b18
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Territory'
+		dataType: string
+		lineageTag: 2bdaf879-b380-48d0-981e-fe8f0c25c377
+		summarizeBy: none
+		sourceColumn: Sales Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ster_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b5a94d-0b49-4079-8762-c705671e75a3
+		summarizeBy: sum
+		sourceColumn: ster_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fax Number'
+		dataType: string
+		lineageTag: 98054a07-ece7-471b-9ff6-9437ab24d932
+		summarizeBy: none
+		sourceColumn: Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phone Number'
+		dataType: string
+		lineageTag: 954f7ba3-3030-48d2-a20c-c1f156d98f89
+		summarizeBy: none
+		sourceColumn: Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City/Area Code for Fax Number'
+		dataType: string
+		lineageTag: 9087312d-5720-4b62-a270-32b40ef87634
+		summarizeBy: none
+		sourceColumn: City/Area Code for Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country for Fax Number'
+		dataType: string
+		lineageTag: c3ddaaa3-928b-47a8-83ab-0e89f5a8201a
+		summarizeBy: none
+		sourceColumn: Country for Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extension for Fax Number'
+		dataType: string
+		lineageTag: 5e4914e6-1c9f-4c3d-b1bd-d5228d15be64
+		summarizeBy: none
+		sourceColumn: Extension for Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Number for Fax Number'
+		dataType: string
+		lineageTag: 744eacfe-8122-47c4-b42b-4720c3443a0c
+		summarizeBy: none
+		sourceColumn: Local Number for Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ec3aa376-de13-4103-87d9-5c49005855a3
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City/Area Code for Phone Number'
+		dataType: string
+		lineageTag: ca7a837a-3267-48f9-b601-c62105d93461
+		summarizeBy: none
+		sourceColumn: City/Area Code for Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country for Phone Number'
+		dataType: string
+		lineageTag: 485ab176-b053-4947-9879-e8072fdc6b39
+		summarizeBy: none
+		sourceColumn: Country for Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extension for Phone Number'
+		dataType: string
+		lineageTag: d2fde824-0baa-456e-9b61-2cc68c84067c
+		summarizeBy: none
+		sourceColumn: Extension for Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Number for Phone Number'
+		dataType: string
+		lineageTag: 760abffa-9898-4c01-b065-8ca25e14bee7
+		summarizeBy: none
+		sourceColumn: Local Number for Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Text
+		dataType: int64
+		formatString: 0
+		lineageTag: 3147aa6a-ec99-4964-911c-71ab148ff9af
+		summarizeBy: sum
+		sourceColumn: Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column txta_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c47394ee-ae5c-417c-a428-606835cc9b3b
+		summarizeBy: sum
+		sourceColumn: txta_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Upper Margin'
+		dataType: double
+		lineageTag: 58371cf2-c69b-43ef-b6dc-39a6a7e2dada
+		summarizeBy: sum
+		sourceColumn: Upper Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Created by'
+		dataType: string
+		lineageTag: 3e3e9595-6546-4b68-a789-f70da287abc6
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tccom110_Customer_Party_Master_Sold_To-308afc27-80f0-4fe5-8151-188392cebf06 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"539a0439-8888-428b-8eae-ea05957d85da" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="539a0439-8888-428b-8eae-ea05957d85da"]}[Data],
+				    KWE_tccom110_Customer_Party_Master_Sold_To_ = #"539a0439-8888-428b-8eae-ea05957d85da"{[entity="KWE_tccom110_Customer_Party_Master_Sold_To",version=""]}[Data]
+				in
+				    KWE_tccom110_Customer_Party_Master_Sold_To_
+

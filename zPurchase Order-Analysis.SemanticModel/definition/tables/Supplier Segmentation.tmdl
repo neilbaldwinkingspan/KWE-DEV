@@ -1,0 +1,61 @@
+table 'Supplier Segmentation'
+	lineageTag: 9701bb4f-1084-473c-ad5d-18d795fc063d
+
+	measure 'Colour Measure Suppliers' = MAX('Supplier Segmentation'[Colour])
+		lineageTag: 4f28ecfb-d9f9-4a5c-a690-eea0ca9056bd
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Supplier Segmentation'
+		dataType: string
+		lineageTag: e623cf65-3a1c-453c-8ed9-7744148cfa35
+		summarizeBy: none
+		sourceColumn: Supplier Segmentation
+		sortByColumn: 'Sort Order'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: e705bf29-faa7-481a-b5ed-af36d01a4b23
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colour
+		dataType: string
+		lineageTag: 04fba924-b1d3-4046-b0f5-22f21ecab251
+		summarizeBy: none
+		sourceColumn: Colour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Supplier Segmentation-601cb912-a662-4f85-8f06-683b78f534b2' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Segmentation = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Segmentation"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Segmentation,{{"Segmentation", "Supplier Segmentation"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Colour", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

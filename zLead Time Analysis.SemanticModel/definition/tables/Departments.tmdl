@@ -1,0 +1,244 @@
+table Departments
+	lineageTag: 22de3bfe-a7df-41cf-8b7b-66d533da4ee3
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b22d272-a202-4354-a975-d4401a632401
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 246af3e7-7d49-438a-afdb-2eda079a4ae5
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Type'
+		dataType: string
+		lineageTag: 7aa1ab09-768d-4131-8b7b-33615225baed
+		summarizeBy: none
+		sourceColumn: Department Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4831449c-d2c3-4b23-b82a-1e195e7c56e9
+		summarizeBy: none
+		sourceColumn: Financial Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Code'
+		dataType: string
+		lineageTag: 07fc0f8b-96eb-4cb6-b7de-b8642cff7441
+		summarizeBy: none
+		sourceColumn: Calendar Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 4adb0f7a-49bb-4134-a0fa-6c0980459f14
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extra Intrastat Info'
+		dataType: string
+		lineageTag: c408bcdb-b715-44bc-898c-895748211238
+		summarizeBy: none
+		sourceColumn: Extra Intrastat Info
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: ae5b8eb6-1963-4aba-8c7a-33c4e3a3c661
+		summarizeBy: none
+		sourceColumn: Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Availability Type'
+		dataType: string
+		lineageTag: 1e2cf032-aa61-4e11-b1d3-6e8c770bbcc2
+		summarizeBy: none
+		sourceColumn: Availability Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Rate Code'
+		dataType: string
+		lineageTag: 8c31caca-029b-43ad-a106-3bad913f75fa
+		summarizeBy: none
+		sourceColumn: Labor Rate Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 671ff90a-453f-4be9-a66e-f7ac87fa5d00
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccal_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 183bd382-3395-49b6-8279-5b55232b2edf
+		summarizeBy: none
+		sourceColumn: ccal_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cadr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 53140b37-35b4-43a2-932a-51cb4f2aeed0
+		summarizeBy: none
+		sourceColumn: cadr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column casi_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 776360d3-2e1d-405d-9379-e4d9954cf683
+		summarizeBy: none
+		sourceColumn: casi_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column emno_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0092570b-9d79-42b2-8bd6-31c2b62708ab
+		summarizeBy: none
+		sourceColumn: emno_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ract_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d7cd7970-263e-4724-9807-3e956f246a03
+		summarizeBy: none
+		sourceColumn: ract_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column clrt_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e881f5f6-888d-4f71-881a-5b33857fc5ac
+		summarizeBy: none
+		sourceColumn: clrt_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fdd27a6-83f8-4158-bc4c-38ed9fdb1c89
+		summarizeBy: none
+		sourceColumn: site_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cwoc_eunt
+		dataType: string
+		lineageTag: d338cbe4-e115-4362-b6d4-ad665b8bbdf8
+		summarizeBy: none
+		sourceColumn: cwoc_eunt
+
+		annotation SummarizationSetBy = Automatic
+
+	column eunt_rcmp
+		dataType: int64
+		formatString: 0
+		lineageTag: da8ac649-de33-49e4-a9b3-8c33f215e602
+		summarizeBy: none
+		sourceColumn: eunt_rcmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 26447849-428c-4c26-ac00-f865f77a5ac9
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: beaca239-fd46-4eb3-ba62-a1c1a4367aa2
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 5762d4a9-108b-4e2b-8051-276ca3a97241
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City (Letterhead)'
+		dataType: string
+		lineageTag: 333ceec8-117e-4743-8712-c422677311a5
+		summarizeBy: none
+		sourceColumn: City (Letterhead)
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 17615f44-a132-42c3-88e9-479b9ffa3d9f
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Code/Desc' = Departments[Department]&" - "&Departments[Description]
+		lineageTag: 8bd2d0f3-8e02-4572-9f48-e0844c75fd78
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dept Group'
+		dataType: string
+		lineageTag: 83474ee0-9807-4205-b75d-d7046273dbda
+		summarizeBy: none
+		sourceColumn: Dept Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Departments-c0400ef9-cd6a-4871-af18-d5869425f7a1 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3e7e67e8-6cf7-4d98-af34-7e3c69931c5d" = Workspaces{[workspaceId="3e7e67e8-6cf7-4d98-af34-7e3c69931c5d"]}[Data],
+				    #"0a8a096d-fe9d-4051-9939-645db0f02437" = #"3e7e67e8-6cf7-4d98-af34-7e3c69931c5d"{[dataflowId="0a8a096d-fe9d-4051-9939-645db0f02437"]}[Data],
+				    KWE_tcmcs065_Departments_ = #"0a8a096d-fe9d-4051-9939-645db0f02437"{[entity="KWE_tcmcs065_Departments",version=""]}[Data],
+				    #"Added Custom" = Table.AddColumn(KWE_tcmcs065_Departments_, "Dept Group", each if Text.Contains("R001/R002/R003/S012", [Department]) then "GB/Irl" else "Other")
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+

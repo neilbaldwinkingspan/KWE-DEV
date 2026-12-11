@@ -1,0 +1,48 @@
+table Period
+	lineageTag: 0b578dae-4166-43cb-a2ce-688e211396b0
+
+	column Period
+		lineageTag: ddaa6e3f-11b0-4c77-a8e4-6d1228308f8f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 78f4e1bc-d5dc-46d3-b543-a86d32b6708b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7c9f1a67-d2df-4380-82e0-89701d5b1f37
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Period = calculated
+		mode: import
+		source =
+				{
+				    ("Fiscal", NAMEOF('Calendar'[Year-Period]), 0),
+				    ("Calendar", NAMEOF('Calendar'[Year-Month]), 1)
+				}
+
+	annotation PBI_Id = 6edb19b080764726a5555d94e9e2b58e
+

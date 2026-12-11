@@ -1,0 +1,67 @@
+table 'PriceBook03 Lines'
+	lineageTag: ebed859a-7a9f-442e-ac82-95150c521e60
+
+	column 'Price Book'
+		lineageTag: 2d3c64e6-8dd2-4d18-bbf0-ea855aa1b0b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Price Book]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		lineageTag: 7e48cab2-ed8d-474e-8266-2ab0fca2a8a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Item]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		lineageTag: 66748ed5-c97a-42a1-8499-68a824c0fb05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Currency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		formatString: General Date
+		lineageTag: 5396a533-ed25-46b9-901e-3bc46c6e1699
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Effective Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Unit'
+		lineageTag: 2178b95c-5795-45a1-9921-190280b8572c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Price Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		lineageTag: a7ac8719-bfd8-4b23-8051-517da449bd76
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Price_Book_Lines[Price]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Recent_EffDate = RANKX(FILTER('PriceBook03 Lines','PriceBook03 Lines'[Item] = EARLIER('PriceBook03 Lines'[Item]) && 'PriceBook03 Lines'[Currency] = EARLIER('PriceBook03 Lines'[Currency])),'PriceBook03 Lines'[Effective Date],,DESC)
+		formatString: 0
+		lineageTag: 6b7a3238-a203-40b1-9921-01ee1e454b03
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PriceBook03 Lines-c6afb505-516c-43bf-8ad8-be5b01b3308a' = calculated
+		mode: import
+		source = SUMMARIZE(FILTER(VALUES(Price_Book_Lines), Price_Book_Lines[Price Book] = "PRB000003"), Price_Book_Lines[Price Book], Price_Book_Lines[Item], Price_Book_Lines[Currency], Price_Book_Lines[Effective Date], Price_Book_Lines[Price Unit], Price_Book_Lines[Price])
+
+	annotation PBI_Id = 103e5d41b761444ba22682572190665e
+

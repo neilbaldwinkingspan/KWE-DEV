@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.130.930.0 (24.06)
+
+annotation PBI_QueryOrder = ["Departments","Companies","Service_Order_Activities","Service_Engineer_Assignments","Service_Orders","Calendar","Service_Order_Material_Costs","Service_Order_Labor_Costs","Service_Order_Other_Costs","Price_Book_Lines","SO_Mat_Lab_Oth_Costs","Reason codes","Exchange_Rates","MD_Service_Items (tsmdm200)","KWE_tccom110_Customer_Party_Master_Sold_To","KWE_tccom130_Addresses","Service_Order_Transaction_Log","Business Partners","KWE_tcmcs031_Lines_of_Business","KWE_tsacm010_Activity_Groups"]
+
+ref table Departments
+ref table Companies
+ref table Service_Order_Activities
+ref table Service_Engineer_Assignments
+ref table Service_Orders
+ref table Calendar
+ref table Service_Order_Material_Costs
+ref table Service_Order_Labor_Costs
+ref table Service_Order_Other_Costs
+ref table Price_Book_Lines
+ref table SO_Mat_Lab_Oth_Costs
+ref table 'Reason codes'
+ref table Exchange_Rates
+ref table Summary_Items_Mat_Lab_oth_Act
+ref table 'PriceBook03 Lines'
+ref table 'MD_Service_Items (tsmdm200)'
+ref table KWE_tccom110_Customer_Party_Master_Sold_To
+ref table KWE_tccom130_Addresses
+ref table Service_Order_Transaction_Log
+ref table SOAI_Trx_Free2Planned_all
+ref table 'Business Partners'
+ref table KWE_tcmcs031_Lines_of_Business
+ref table SOAI_Srv_Eng_Comp_Rej_all
+ref table KWE_tsacm010_Activity_Groups
+
+ref cultureInfo en-US
+

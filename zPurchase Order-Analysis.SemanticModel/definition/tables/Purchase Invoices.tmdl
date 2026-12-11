@@ -1,0 +1,479 @@
+table 'Purchase Invoices'
+	lineageTag: 654a3833-5d9f-4c2f-92b4-84b0ea39608c
+
+	measure 'Invoices out for Approval' = calculate(sum('Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[OutFor Approval]=1)
+		formatString: #,0
+		lineageTag: ffa6b8f5-b7f6-4024-b762-854654add74a
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Credits out for Approval' = calculate(sum('Purchase Invoices'[CreditCount]), 'Purchase Invoices'[OutFor Approval]=1)
+		lineageTag: 5ad3d133-06fa-4709-bc7b-8a2419493652
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Credits per Month' = CALCULATE(SUM('Purchase Invoices'[CreditCount])/12, 'Calendar'[Last12PeriodsToPreviousPeriod]=1)
+		formatString: #,0.0
+		lineageTag: b3514bd4-0704-452c-b352-94cdb7e00d1d
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Average Invoices per Month' = calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count])/12, 'Calendar'[Last12PeriodsToPreviousPeriod]=1)
+		formatString: #,0.0
+		lineageTag: 0b8fbb9c-dde7-4b0e-8490-ac998d9f2a8d
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Credits as %age of Invoices' =
+			CALCULATE(DIVIDE(SUM('Purchase Invoices'[CreditCount]), SUM('Purchase Invoices'[Invoice Count])), 'Calendar'[Last12PeriodsToPreviousPeriod]=1, ALL(Items) )
+			
+			/* CALCULATE(DIVIDE(SUM('Purchase Invoices'[CreditCount]), SUM('Purchase Invoices'[Invoice Count])), 'Calendar'[Last12PeriodsToPreviousPeriod]=1, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) */
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 30468b1d-8264-40e0-bbdd-32ea629688fb
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Invoices Requiring Approval% Last 12 Months' = divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Calendar'[Last12PeriodsToPreviousPeriod]=1, 'Purchase Invoices'[Purchase Order Related] = 1),calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Calendar'[Last12PeriodsToPreviousPeriod]=1, 'Purchase Invoices'[Purchase Order Related] = 1))
+		formatString: 0%;-0%;0%
+		lineageTag: a47bfb0d-ca9d-4497-84b6-5130e4c6ed15
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Invoices Requiring Approval% Last Period' = divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Calendar'[PreviousPeriod]=1, 'Purchase Invoices'[Purchase Order Related] = 1),calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Calendar'[PreviousPeriod]=1, 'Purchase Invoices'[Purchase Order Related] = 1))
+		formatString: 0%;-0%;0%
+		lineageTag: d4a34261-6a78-44be-a5ed-955bf7bac808
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Count of Invoices' = sum('Purchase Invoices'[Invoice Count])
+		lineageTag: f08af1fa-2f26-4e22-ac43-b5967f9c17a6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Invoices Requiring Approval%' =
+			divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items) ),
+			calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items) ) )
+			
+			/*divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ),
+			calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) ) */
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f57cd633-9e71-4f0a-a71b-9c0084b1a430
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Credits% Colour' = if([Credits as %age of Invoices] <= 0.02,"#BFEFB5","#EFB5B9")
+		lineageTag: 10972125-d72b-4544-832f-a31ddb62eb8b
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Invoices Requiring Approval% Colour' = if([Invoices Requiring Approval%] >= 0.05,"#EFB5B9","#BFEFB5")
+		lineageTag: d41f77cf-ec68-4901-8c3b-34df59793867
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Invoice Amount' = SUM('Purchase Invoices'[Amount])
+		lineageTag: a05573ff-fc08-4490-b318-4d24cc6b8e1a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Invoice Amount for Approval' = calculate(sum('Purchase Invoices'[Amount]), 'Purchase Invoices'[OutFor Approval]=1)
+		lineageTag: caf9c2e3-060c-4d6e-a5f2-2726f9c03c11
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Invoice Amount Report Currency' =
+			CALCULATE(sum('Purchase Invoices'[Invoice Amt Report Currency]), ALL(Items) )
+			
+			/* CALCULATE(sum('Purchase Invoices'[Invoice Amt Report Currency]), ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) */
+		formatString: #,0
+		lineageTag: 159c2de1-68f1-4e6b-a152-b9c913b717d8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Invoice Amount Requiring Approval%' =
+			divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Amt Report Currency]), 'Purchase Invoices'[Approver]<>"", ALL(Items) ),
+			CALCULATE(sum('Purchase Invoices'[Invoice Amt Report Currency]), ALL(Items)) )
+			
+			/* divide(calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Amt Report Currency]), 'Purchase Invoices'[Approver]<>"", ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ),
+			CALCULATE(sum('Purchase Invoices'[Invoice Amt Report Currency]), ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) )  */
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e519ef1d-1d97-4580-ba34-1bf9e5deecc0
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Invoice Amount Requiring Approval Report Currency' =
+			calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Amt Report Currency]), 'Purchase Invoices'[Approver]<>"", ISBLANK('Purchase Invoices'[Approver]) = FALSE, ALL(Items) )
+			
+			/* Invoice Amount Requiring Approval Report Currency = calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Amt Report Currency]), 'Purchase Invoices'[Approver]<>"", ISBLANK('Purchase Invoices'[Approver]) = FALSE, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) */
+		formatString: #,0
+		lineageTag: 297dc4c6-47f7-4362-8eee-8c21105aa487
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Invoice Approval% Colour' = if([Invoice Amount Requiring Approval%] <= 0.20,"#BFEFB5","#EFB5B9")
+		lineageTag: 48110186-52da-48e6-b88a-130999dc7efe
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Count of PO Related Invoices' =
+			calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items) )
+			
+			/* calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) )  */
+		formatString: #,0
+		lineageTag: 456355a6-88e0-468e-ba3b-1454cde3ac5b
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Invoices Requiring Approval Count' =
+			CALCULATE( SUMX('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items) )
+			
+			/* calculate(sumx('Purchase Invoices', 'Purchase Invoices'[Invoice Count]), 'Purchase Invoices'[Approver]<>"", 'Purchase Invoices'[Purchase Order Related] = 1, ALL(Items), ALL(Purchases[Buyer]), ALL(Departments) ) */
+		formatString: #,0
+		lineageTag: cfb6a072-835d-414b-af88-850a97596bcb
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Invoices' = COUNTA('Purchase Invoices'[Invoice Count])
+		formatString: #,0
+		lineageTag: 4b96e18c-6124-4ccc-9e2b-fefbbba83b2b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e38b6b1-c3be-4a07-923d-49720eaf54bf
+		summarizeBy: sum
+		sourceColumn: Financial Company
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: d5854e8f-c7fa-4151-9f08-96f2c30d6be6
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Document
+		dataType: int64
+		formatString: 0
+		lineageTag: b181165f-fbe3-465e-a618-782b4909064f
+		summarizeBy: sum
+		sourceColumn: Document
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 0301a725-9e93-4948-ab16-9b00084a5f49
+		summarizeBy: none
+		sourceColumn: Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 86e0a49c-05dc-43b3-b965-3edb2a1925aa
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoice Status'
+		dataType: string
+		lineageTag: 20c0ef6d-9b6b-45bd-a063-8ece9cd59c11
+		summarizeBy: none
+		sourceColumn: Invoice Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Receipt Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c52d3376-6c62-4636-9eda-fbdb2d559525
+		summarizeBy: none
+		sourceColumn: Invoice Receipt Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approver
+		dataType: string
+		lineageTag: 9d2e9dda-2252-451b-93fb-f36ee2353e18
+		summarizeBy: none
+		sourceColumn: Approver
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document Type'
+		dataType: string
+		lineageTag: a0c8680f-8951-4592-bd95-a1e521d2759e
+		summarizeBy: none
+		sourceColumn: Document Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Partner'
+		dataType: string
+		lineageTag: 0959fadf-d69d-4d86-8ff6-577a7d872b19
+		summarizeBy: none
+		sourceColumn: Business Partner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Blocking Code'
+		dataType: string
+		lineageTag: f2f95e00-6098-49f3-83b4-90d8bfda093b
+		summarizeBy: none
+		sourceColumn: Blocking Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Blocking Reference'
+		dataType: string
+		lineageTag: 85b74602-4354-49e8-b31b-8ba941c69d7d
+		summarizeBy: none
+		sourceColumn: Blocking Reference
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Matching Status'
+		dataType: string
+		lineageTag: 01eed687-3cc6-46ee-b7f6-2c8fe3461005
+		summarizeBy: none
+		sourceColumn: Matching Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OutFor Approval'
+		dataType: int64
+		formatString: 0
+		lineageTag: aeadd7da-271f-4592-b4ea-58c5e99da359
+		summarizeBy: sum
+		sourceColumn: OutFor Approval
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Required Approval'
+		dataType: int64
+		formatString: 0
+		lineageTag: 050f5596-ed65-4bcc-8b58-69b41543b844
+		summarizeBy: sum
+		sourceColumn: Required Approval
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: b3fb121e-14e9-48ba-8de0-1ee0fe8dd11b
+		summarizeBy: sum
+		sourceColumn: Invoice Count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditCount
+		dataType: int64
+		formatString: 0
+		lineageTag: cc574e6d-7b7f-46b7-b137-c487f431f91d
+		summarizeBy: sum
+		sourceColumn: CreditCount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buyer
+		dataType: string
+		lineageTag: d1eebda0-d754-4e30-9c2f-1ec8dfa890da
+		summarizeBy: none
+		sourceColumn: Buyer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Office'
+		dataType: string
+		lineageTag: 18090b60-b830-4af9-b9b9-da6a8fe5049b
+		summarizeBy: none
+		sourceColumn: Purchase Office
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Order Related'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6556a374-2634-4acf-b52b-48b3f207725b
+		summarizeBy: sum
+		sourceColumn: Purchase Order Related
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Order'
+		dataType: string
+		lineageTag: 7cbf386a-bf2c-48ec-b45c-314429f96f4c
+		summarizeBy: none
+		sourceColumn: Purchase Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Currency'
+		dataType: string
+		lineageTag: d3b708ef-e7cb-4986-bafd-35a47a512b15
+		summarizeBy: none
+		sourceColumn: Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount in Company Currency'
+		dataType: double
+		lineageTag: 757ac1c6-b8e1-4a12-9cea-a8ce26b187a8
+		summarizeBy: sum
+		sourceColumn: Amount in Company Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Report Currency'
+		dataType: string
+		lineageTag: 66046f37-e535-4305-a4a8-d6050bc41360
+		summarizeBy: none
+		sourceColumn: Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Amt Report Currency'
+		dataType: double
+		lineageTag: 53abf7ca-4e25-426c-aeaf-0b71b3673b45
+		summarizeBy: sum
+		sourceColumn: Invoice Amt Report Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO pur tbl' = LOOKUPVALUE(Purchases[Purchase Order],Purchases[Purchase Order],'Purchase Invoices'[Purchase Order])
+		lineageTag: 15b520b5-2764-4265-811d-89d6d1e020d8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Purchase Invoices-a81c7098-e71c-4089-9778-861192b7c92c' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"]}[Data],
+				    #"Purchase Invoices1" = #"e11bdd8b-90a0-409c-9f90-7b172e3a3cf2"{[entity="Purchase Invoices"]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(#"Purchase Invoices1", {"Company Currency"}, #"Budget Rates", {"From Currency"}, "Budget Rates", JoinKind.LeftOuter),
+				    #"Expanded Budget Rates" = Table.ExpandTableColumn(#"Merged Queries", "Budget Rates", {"To Currency", "Effective Rate"}, {"To Currency", "Effective Rate"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded Budget Rates",{{"To Currency", "Report Currency"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Invoice Amt Report Currency", each [Amount in Company Currency]*[Effective Rate], Number.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Effective Rate"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

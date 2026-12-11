@@ -1,0 +1,113 @@
+table SOAI_Srv_Eng_Comp_Rej_all
+	lineageTag: b1926ef9-2cf2-4769-8c94-6097627a03d2
+
+	column 'Service Order'
+		lineageTag: 914b2b82-7bff-4c4b-a3e8-fbdd87ca0887
+		summarizeBy: none
+		sourceColumn: Service_Engineer_Assignments[Service Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		formatString: 0
+		lineageTag: 73a5c86f-2b83-4b43-af6b-377036b842d2
+		summarizeBy: sum
+		sourceColumn: Service_Engineer_Assignments[Activity Line Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order Line'
+		lineageTag: 91a78d3b-e4f5-492a-81bf-057c65746a4e
+		summarizeBy: none
+		sourceColumn: Service_Engineer_Assignments[Serice Order Line]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rejection Reason'
+		lineageTag: 0077307d-e28a-40ee-ae0a-51585c1a67ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Service_Engineer_Assignments[Rejection Reason]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestAssigned Time'
+		formatString: General Date
+		lineageTag: 77ee7510-0ea2-4496-a6b2-479506b2a553
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LatestAssigned Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestCompleted Time'
+		formatString: General Date
+		lineageTag: bf66cbf0-8dab-4b0c-bd5a-40ecb97bc4f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LatestCompleted Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestRejected Time'
+		formatString: General Date
+		lineageTag: 61b2b244-0998-41ca-9822-5726823b74fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LatestRejected Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LatestAssigned Date' = SOAI_Srv_Eng_Comp_Rej_all[LatestAssigned Time]
+		formatString: dd/mm/yyyy
+		lineageTag: bf175027-4f38-471a-a3bc-b1369f0b1216
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'LatestCompletion Date' = SOAI_Srv_Eng_Comp_Rej_all[LatestCompleted Time]
+		formatString: dd/mm/yyyy
+		lineageTag: aef5bfcf-3e62-45d8-8182-7fc48ca71aab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'LatestRejected Date' = SOAI_Srv_Eng_Comp_Rej_all[LatestRejected Time]
+		formatString: dd/mm/yyyy
+		lineageTag: e6e845d1-bc72-4f5c-82e4-19d01c873f57
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition SOAI_Srv_Eng_Comp_Rej_all = calculated
+		mode: import
+		source = ```
+				NATURALLEFTOUTERJOIN( NATURALLEFTOUTERJOIN(   
+				SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Accepted"), Service_Engineer_Assignments[Service Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], "LatestAssigned Time", MAX(Service_Engineer_Assignments[Job Sheet Completion Time])),
+				
+				SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Completed"), Service_Engineer_Assignments[Service Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], "LatestCompleted Time", MAX(Service_Engineer_Assignments[Job Sheet Completion Time])) ),
+				
+				 SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Rejected"), Service_Engineer_Assignments[Service Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], Service_Engineer_Assignments[Rejection Reason], "LatestRejected Time", MAX(Service_Engineer_Assignments[Reject Time]))   )
+				 
+				 /*  NATURALLEFTOUTERJOIN( NATURALLEFTOUTERJOIN(   
+				SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Assigned"), Service_Engineer_Assignments[Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], Service_Engineer_Assignments[Service Engineer], "LatestAccepted Time", MAX(Service_Engineer_Assignments[Job Sheet Completion Time])),
+				
+				SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Completed"), Service_Engineer_Assignments[Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], Service_Engineer_Assignments[Service Engineer], "Accepted2Closed Time", MAX(Service_Engineer_Assignments[Job Sheet Completion Time])) ),
+				
+				 SUMMARIZE(FILTER(Service_Engineer_Assignments,Service_Engineer_Assignments[Status] = "Rejected"), Service_Engineer_Assignments[Order], Service_Engineer_Assignments[Activity Line Number], Service_Engineer_Assignments[Serice Order Line], Service_Engineer_Assignments[Service Engineer], Service_Engineer_Assignments[Rejection Reason], "Accepted2Rejected Time", MAX(Service_Engineer_Assignments[Reject Time]))   )   */
+				```
+
+	annotation PBI_Id = 35352504bda84f9399fb514f73785a65
+

@@ -1,0 +1,271 @@
+table Service_Order_Transaction_Log
+	lineageTag: 11932490-1bad-42e4-84a0-62be50517373
+
+	measure RowCount = COUNTROWS(Service_Order_Transaction_Log)
+		formatString: 0
+		lineageTag: 0f30d788-6991-4204-a066-b0e411846d3c
+
+	measure 'SOAs Free2Planned' = CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order Line]),Service_Order_Transaction_Log[Status Change] =1)
+		formatString: 0
+		lineageTag: e9041fb9-09db-4b99-946a-f2645393ac85
+
+	measure 'SOAs Planned2Released' = ```
+			CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order Line]),Service_Order_Transaction_Log[Status Change] = 2, FILTER(SOAI_Trx_Free2Planned_all,SOAI_Trx_Free2Planned_all[Days_Planned2Released] <= 1 ) ) 
+			
+			/* REMOVEFILTERS('Calendar'[DateKey]) */
+			/* CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order]),Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Released", USERELATIONSHIP('Calendar'[DateKey],Service_Order_Transaction_Log[SOA Planned Date (Within 1 Day)]) )  */
+			```
+		formatString: #,0
+		lineageTag: 8d41d048-fda5-44fd-9295-273fdfde13c0
+
+	measure '% Service Order Activities Released Within a Day of Planned' = [SOAs Planned2Released]/[SOAs Free2Planned]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bd5053b2-1f99-4392-a2f4-d7804508e91c
+
+	measure 'SOAs Planned2ClosedIn3Days' = ```
+			CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order]),Service_Order_Transaction_Log[Status Change] = 3, FILTER(SOAI_Trx_Free2Planned_all,SOAI_Trx_Free2Planned_all[Days_Planned2Completed] <= 3 ) ) 
+			
+			/* REMOVEFILTERS(Service_Order_Transaction_Log[Transaction Date]) */
+			/* CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order]),Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Closed", USERELATIONSHIP('Calendar'[DateKey],Service_Order_Transaction_Log[SOA Planned Date (Within 3 Days)]), ALLSELECTED('Calendar'[DateKey]) ) */
+			```
+		formatString: 0
+		lineageTag: e17a22df-a830-42a0-933d-1b2625011892
+
+	measure '% Service Order Activities Completed Within 3 Days of Planned' = [SOAs Planned2ClosedIn3Days]/[SOAs Free2Planned]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c02f6565-320c-464e-ad97-2b727e907ae3
+
+	measure 'SOAs Planned2ClosedIn7Days' = ```
+			CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order]),Service_Order_Transaction_Log[Status Change] = 3, FILTER(SOAI_Trx_Free2Planned_all,SOAI_Trx_Free2Planned_all[Days_Planned2Completed] <= 7 ) ) 
+			```
+		formatString: 0
+		lineageTag: 0b64b838-0be5-4460-b632-da5328968ad4
+
+	measure '% Service Order Activities Completed Within 7 Days of Planned' = [SOAs Planned2ClosedIn7Days]/[SOAs Free2Planned]
+		lineageTag: 079bc879-e3c7-4b5c-8e36-a538e0ae70e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SOAs Planned2RejectedIn7Days' = ```
+			CALCULATE(COUNT(Service_Order_Transaction_Log[Service Order]),Service_Order_Transaction_Log[Status Change] = 4, FILTER(SOAI_Trx_Free2Planned_all,SOAI_Trx_Free2Planned_all[Days_Planned2Rejected] <= 7 ) ) 
+			```
+		formatString: 0
+		lineageTag: e4612169-a1dc-4ca0-971a-b1c663a82fb6
+
+	measure '% Service Order Activities Rejected Within 7 Days of Planned' = [SOAs Planned2RejectedIn7Days]/[SOAs Free2Planned]
+		lineageTag: f307afe1-a14a-412c-bbdd-05cb841bbcf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: fb46f84a-ccbd-4327-aff3-57e80b6ca4b5
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order'
+		dataType: string
+		lineageTag: ee2ef3d0-eac5-4255-be61-c304b37d5e60
+		summarizeBy: none
+		sourceColumn: Service Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Changed Entity'
+		dataType: string
+		lineageTag: da754dc3-a917-4fcc-b788-0eac1ca57526
+		summarizeBy: none
+		sourceColumn: Changed Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 311648c5-0c61-45a2-8c31-9e6a60111ebd
+		summarizeBy: sum
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8b84fd6b-df10-4ad7-b099-388d1f168baf
+		summarizeBy: none
+		sourceColumn: Transaction Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Changed'
+		dataType: string
+		lineageTag: 3f96648b-1122-4078-a652-da4ee4d16c63
+		summarizeBy: none
+		sourceColumn: Field Changed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sequence Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f53c6323-f337-43e6-8cbe-11258ba1e17e
+		summarizeBy: sum
+		sourceColumn: Sequence Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Done By'
+		dataType: string
+		isHidden
+		lineageTag: c0039c76-f4ad-4c60-a49d-0f4b5d222bb5
+		summarizeBy: none
+		sourceColumn: Done By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logging mode'
+		dataType: string
+		isHidden
+		lineageTag: eef04f12-3f1d-4b38-9313-d2895d5bd621
+		summarizeBy: none
+		sourceColumn: Logging mode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Received Amount (new value)'
+		dataType: double
+		isHidden
+		lineageTag: 54bb95e1-9933-4be3-b621-6ac02ba416e2
+		summarizeBy: sum
+		sourceColumn: Received Amount (new value)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Received Amount (old value)'
+		dataType: double
+		lineageTag: 35e5c7fa-dddc-47e9-ab3d-016a919bf906
+		summarizeBy: sum
+		sourceColumn: Received Amount (old value)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column username
+		dataType: string
+		lineageTag: 7676725f-4b95-4a95-ba16-4503fa03927c
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 91bf50ae-5e06-48f4-a81b-cc39c8369b86
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Old Value'
+		dataType: string
+		lineageTag: a737eec2-03ce-4a63-a4e5-29c1e72c5ae4
+		summarizeBy: none
+		sourceColumn: Old Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Value'
+		dataType: string
+		lineageTag: e7390f98-c60d-4b45-8ccb-ebf05c457be1
+		summarizeBy: none
+		sourceColumn: New Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 8c13b32d-d235-4d96-8b39-bcbd1d77763d
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order Line' = Service_Order_Transaction_Log[Service Order] & "-" & Service_Order_Transaction_Log[Line Number]
+		lineageTag: 4fb3f1cb-ed41-43dc-8283-5c3389773239
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date' = DATE(YEAR(Service_Order_Transaction_Log[Transaction Time]),MONTH(Service_Order_Transaction_Log[Transaction Time]),DAY(Service_Order_Transaction_Log[Transaction Time]))
+		formatString: dd/mm/yyyy
+		lineageTag: e9dc8719-40a5-4c11-a9f2-13aa85a5be3a
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Transaction_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6ed9b78-6980-4295-9bce-192f359c4b15
+		summarizeBy: none
+		sourceColumn: Transaction_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Status Change' = ```
+			SWITCH(TRUE(), Service_Order_Transaction_Log[Old Value] = "Free" && Service_Order_Transaction_Log[New Value] = "Planned", 1,  Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Released", 2, Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Closed", 3, Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Canceled", 4,0)
+			/* 
+			Status Change = SWITCH(TRUE(),Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Free" && Service_Order_Transaction_Log[New Value] = "Planned", 1, Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Released", 2, Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Closed", 3, Service_Order_Transaction_Log[Changed Entity] = "Service Order Activity" && Service_Order_Transaction_Log[Old Value] = "Planned" && Service_Order_Transaction_Log[New Value] = "Canceled", 4,0)
+			*/
+			```
+		formatString: 0
+		lineageTag: 05ce2c13-3496-46c8-848a-30b61fa6207b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Service_Order_Transaction_Log = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"56fd01ef-2f95-444b-8778-7829fa5c5247" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="56fd01ef-2f95-444b-8778-7829fa5c5247"]}[Data],
+				    KWE_tssoc270_Service_Order_Transaction_Log_ = #"56fd01ef-2f95-444b-8778-7829fa5c5247"{[entity="KWE_tssoc270_Service_Order_Transaction_Log",version=""]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(KWE_tssoc270_Service_Order_Transaction_Log_, "Transaction Time", "Transaction Time - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"Transaction Time - Copy", "Transaction_Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Transaction_Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

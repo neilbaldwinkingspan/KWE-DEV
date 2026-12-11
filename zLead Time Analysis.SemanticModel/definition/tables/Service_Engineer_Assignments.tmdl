@@ -1,0 +1,509 @@
+table Service_Engineer_Assignments
+	lineageTag: 8095e4af-c839-4132-83a7-b2641dd635b1
+
+	measure SOs_P2Comp_3day =
+			CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Completed", Service_Engineer_Assignments[Days_P2Comp] >= 0 && Service_Engineer_Assignments[Days_P2Comp] <= 3 )
+			// Service_Engineer_Assignments[Days_P2Comp] >= 1 && Service_Engineer_Assignments[Days_P2Comp] <= 3 )
+		formatString: 0
+		lineageTag: 360255cd-e228-4c65-8334-4a98184e602d
+
+	measure 'SOs Planned2Released in a Day' = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]),Service_Engineer_Assignments[Days_P2Rel] = 1)
+		formatString: 0
+		lineageTag: b0fe36dd-3fb9-455d-bcbe-c9a1afb9c34f
+
+	measure SOs_P2Comp_7day = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Completed", Service_Engineer_Assignments[Days_P2Comp] >= 4 && Service_Engineer_Assignments[Days_P2Comp] <= 7 )
+		formatString: 0
+		lineageTag: 13bd5f8b-d670-4ac2-9d27-a277f20e84d3
+
+	measure SOs_P2Rej_7day = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Rejected", Service_Engineer_Assignments[Days_P2Rej] >= 0 && Service_Engineer_Assignments[Days_P2Rej] <= 7 )
+		formatString: 0
+		lineageTag: c573400e-8f7a-42a1-aa4b-d9c90c968d46
+
+	measure '% SOs Released in a Day of Planned' = DIVIDE([SOs Planned2Released in a Day],SUM(Service_Engineer_Assignments[SOs_Free2Plnd]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 10a608e2-ebad-4a43-bd2f-82eb921e2a8c
+
+	measure '% SOs Completed in 3 Days of Planned' = DIVIDE([SOs_P2Comp_3day],Service_Engineer_Assignments[SOs_P2Comp_All])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a6722809-6d44-4f68-9b36-f3af8ff42cdd
+
+	measure '% SOs Completed in 7 Days of Planned' = DIVIDE([SOs_P2Comp_7day],Service_Engineer_Assignments[SOs_P2Comp_All])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 81615cba-f25e-4add-a0de-261f7a6c8a83
+
+	measure '% SOs Rejected in 7 Days of Planned' = DIVIDE([SOs_P2Rej_7day],SUM(Service_Engineer_Assignments[SOs_Free2Plnd]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c169a230-58a4-4d46-a6f2-2c597ab3a817
+
+	measure SOs_P2Comp_10day = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Completed", Service_Engineer_Assignments[Days_P2Comp] >= 8 && Service_Engineer_Assignments[Days_P2Comp] <= 10 )
+		formatString: 0
+		lineageTag: fe872b81-f962-4b1c-8dd2-c6cdeea4364a
+
+	measure '% SOs Completed in 10 Days of Planned' = DIVIDE([SOs_P2Comp_10day],Service_Engineer_Assignments[SOs_P2Comp_All])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ec8372d6-af29-437d-8289-e246254a267c
+
+	measure SOs_P2Comp_Over_10days = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Completed", Service_Engineer_Assignments[Days_P2Comp] > 10 )
+		formatString: 0
+		lineageTag: 8ff565c3-9f24-4ac5-8771-a720c728fc6e
+
+	measure '% SOs Completed After 10 Days of Planned' = ```
+			DIVIDE([SOs_P2Comp_Over_10days],Service_Engineer_Assignments[SOs_P2Comp_All]) 
+			 // sum([SOs_Free2Plnd])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 15bfc749-4e7e-41a1-ae69-8754f702b856
+
+	measure SOs_P2Rej_Over_7day = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Rejected", Service_Engineer_Assignments[Days_P2Rej] > 7 )
+		formatString: 0
+		lineageTag: 4bfabb48-29c6-4961-9d4b-dde4ea63b563
+
+	measure '% SOs Rejected after 7 Days of Planned' = DIVIDE([SOs_P2Rej_Over_7day],SUM(Service_Engineer_Assignments[SOs_Free2Plnd]))
+		lineageTag: 0fc0f5b3-533d-45e7-8466-56a895611f9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SOs_P2Comp_All = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), Service_Engineer_Assignments[Status] = "Completed" )
+		formatString: 0
+		lineageTag: 96c34eb0-d353-4053-aee2-07455827fbeb
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: d58aaa0e-6dd3-4637-8ab5-fe34f268aba3
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: fbe05e44-8104-48f4-b221-d46e0c127278
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Order'
+		dataType: string
+		lineageTag: 6787d125-2f7d-4b06-bca4-df2cbc989e71
+		summarizeBy: none
+		sourceColumn: Service Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4b6d7fa-605c-4ee9-84dd-b5cce7b41b4c
+		summarizeBy: sum
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Engineer'
+		dataType: string
+		lineageTag: b748bc1e-b337-4812-9913-bdfbcf935ea4
+		summarizeBy: none
+		sourceColumn: Service Engineer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Line Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f841c0a1-f594-467d-a353-911f8a05ef28
+		summarizeBy: sum
+		sourceColumn: Activity Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f4ca0874-171f-493f-a19a-b99c008a5383
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Downloaded Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 44b13bdd-d7ee-40bf-b003-fdef7e904f60
+		summarizeBy: none
+		sourceColumn: Downloaded Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accept Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f20c1610-a9c4-448a-a1f3-b53a962199e4
+		summarizeBy: none
+		sourceColumn: Accept Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reject Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dc099713-8a56-42b1-ace4-a3ecfd6f5559
+		summarizeBy: none
+		sourceColumn: Reject Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rejection Reason'
+		dataType: string
+		lineageTag: a750ae8a-8f47-4c93-b817-cf8f2e1c3f77
+		summarizeBy: none
+		sourceColumn: Rejection Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Start Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6c98dd7a-bf3e-4017-b6fa-9f619dc1dde1
+		summarizeBy: none
+		sourceColumn: Planned Start Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Finish Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c20d2a0d-4045-40ea-a927-cf40df581d56
+		summarizeBy: none
+		sourceColumn: Planned Finish Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Travel Start Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f668d46-72c8-40e4-b12d-87ea34ecaf4c
+		summarizeBy: none
+		sourceColumn: Planned Travel Start Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Travel Finish Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f3b5506e-d9b4-4106-83e8-507f779b83ca
+		summarizeBy: none
+		sourceColumn: Planned Travel Finish Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Start Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d1f90d72-e698-40b2-b435-63f3ed058d57
+		summarizeBy: none
+		sourceColumn: Actual Start Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Finish Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eace4c81-7807-4fe4-9c4f-3d5b255f1fa9
+		summarizeBy: none
+		sourceColumn: Actual Finish Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Travel Start Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a587d12f-8fe1-4681-86fb-fd560acb482f
+		summarizeBy: none
+		sourceColumn: Actual Travel Start Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Travel Finish Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: be4eb69a-b16c-4f57-b94e-d343411d2330
+		summarizeBy: none
+		sourceColumn: Actual Travel Finish Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Sheet Completion Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 71060bef-80b3-4ddc-8fba-d95154dd995c
+		summarizeBy: none
+		sourceColumn: Job Sheet Completion Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Changed Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b273c2cc-513e-49ed-9e0e-2a0b7148b21b
+		summarizeBy: none
+		sourceColumn: Last Changed Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Date/Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4cf81eda-7a4b-43f6-978e-b1edb5bc3286
+		summarizeBy: none
+		sourceColumn: Escalation Date/Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Duration'
+		dataType: double
+		lineageTag: b7001c68-131e-4cf1-b9df-ff5b10d9e540
+		summarizeBy: sum
+		sourceColumn: Activity Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Travel Duration'
+		dataType: double
+		lineageTag: f17f6a5e-d1c4-46e1-aea4-0a5f4c572394
+		summarizeBy: sum
+		sourceColumn: Travel Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Travel Distance'
+		dataType: double
+		lineageTag: e78361f9-620e-44e5-98e2-1e43d375f65d
+		summarizeBy: sum
+		sourceColumn: Travel Distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Use Engineer Calendar for Planning'
+		dataType: string
+		lineageTag: eea0a234-e85b-4a92-a75f-e958790858d3
+		summarizeBy: none
+		sourceColumn: Use Engineer Calendar for Planning
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pager / Phone Enabled'
+		dataType: string
+		lineageTag: afd053f9-7ad7-4121-8669-7baa6fca1ea4
+		summarizeBy: none
+		sourceColumn: Pager / Phone Enabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Page Required'
+		dataType: string
+		lineageTag: a090e719-c99b-4cea-a355-389480d69073
+		summarizeBy: none
+		sourceColumn: Page Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activate Paging'
+		dataType: string
+		lineageTag: aa0d46ff-c53b-450f-a400-8090e248f1d5
+		summarizeBy: none
+		sourceColumn: Activate Paging
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paging Interval'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8315ce42-d1a4-4e94-b090-5c4c5f1162b2
+		summarizeBy: sum
+		sourceColumn: Paging Interval
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Page Sent'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 564b461f-72c4-487f-ac00-7909dc29df28
+		summarizeBy: none
+		sourceColumn: Last Page Sent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paging Counter'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72c8b2c9-edd1-4e84-835f-0390be791934
+		summarizeBy: sum
+		sourceColumn: Paging Counter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paging Assignment Text'
+		dataType: int64
+		formatString: 0
+		lineageTag: c68b4904-267a-4f71-8069-0e4c4264b0f5
+		summarizeBy: sum
+		sourceColumn: Paging Assignment Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdf_zip
+		dataType: int64
+		formatString: 0
+		lineageTag: a8857947-d571-458e-8fca-85bfd981a2b1
+		summarizeBy: sum
+		sourceColumn: cdf_zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column orno_acln_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bdb9b9e-5410-42c8-96bb-4a1c5a577a60
+		summarizeBy: sum
+		sourceColumn: orno_acln_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column emno_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: aa90e941-5c38-4ade-b20c-78626cd917da
+		summarizeBy: sum
+		sourceColumn: emno_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column rejr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d7532786-8e26-4171-bd38-4add221f0758
+		summarizeBy: sum
+		sourceColumn: rejr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column txta_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0412d101-e0e7-45aa-b4bf-43ae98ed6f52
+		summarizeBy: sum
+		sourceColumn: txta_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdf_zip_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fe5bffb-b223-4733-8e37-3872103a20df
+		summarizeBy: sum
+		sourceColumn: cdf_zip_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 12b4220f-9646-47f0-90ba-5b6c5f0f62b6
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95963fd8-642b-4b92-aa28-07637757787f
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b4157a3-281a-4a88-90b2-5d6add87c756
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serice Order Line' = Service_Engineer_Assignments[Service Order] & "-" &  Service_Engineer_Assignments[Activity Line Number]
+		lineageTag: 3454d925-4e1e-4b37-9a2d-33d06937b292
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Free2Planned_Date_TrnsTbl = LOOKUPVALUE(Service_Order_Transaction_Log[Transaction Date], Service_Order_Transaction_Log[Old Value], "Free", Service_Order_Transaction_Log[New Value], "Planned",Service_Order_Transaction_Log[Service Order Line], Service_Engineer_Assignments[Serice Order Line])
+		formatString: General Date
+		lineageTag: 05161f3a-9f07-4e68-8e7d-ec35bb764c7b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planned2Released_TrnsTbl = LOOKUPVALUE(Service_Order_Transaction_Log[Transaction Date], Service_Order_Transaction_Log[Old Value], "Planned", Service_Order_Transaction_Log[New Value], "Released",Service_Order_Transaction_Log[Service Order Line], Service_Engineer_Assignments[Serice Order Line])
+		formatString: General Date
+		lineageTag: 1dd5d8d5-2adb-4f68-a2af-d4b939a62cf4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_P2Rel =
+			NETWORKDAYS(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Planned2Released_TrnsTbl],1)
+			    //DATEDIFF(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Planned2Released_TrnsTbl], DAY)
+		formatString: 0
+		lineageTag: 6138c3e2-c942-4118-88d5-4b036a6c77e2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_P2Comp =
+			NETWORKDAYS(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Job Sheet Completion Time],1)
+			// DATEDIFF(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Job Sheet Completion Time], DAY)
+		formatString: 0
+		lineageTag: 4ab7a1fa-ed43-4981-aa0b-a6012444d56d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_P2Rej =
+			NETWORKDAYS(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Reject Time],1)
+			//DATEDIFF(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl],Service_Engineer_Assignments[Reject Time], DAY)
+		formatString: 0
+		lineageTag: e2d4eaf9-2876-4554-9dcf-51bf8e9eadec
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOs_Free2Plnd = CALCULATE(DISTINCTCOUNT(Service_Engineer_Assignments[Service Order]), NOT( ISBLANK(Service_Engineer_Assignments[Free2Planned_Date_TrnsTbl])) ) //, Service_Engineer_Assignments[Status] = "Completed")
+		formatString: 0
+		lineageTag: a239cbfd-8c2a-41f2-af0c-84b24c638abd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Service_Engineer_Assignments-f549c6f7-2426-4b77-b4c6-5331381851c5 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"56fd01ef-2f95-444b-8778-7829fa5c5247" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="56fd01ef-2f95-444b-8778-7829fa5c5247"]}[Data],
+				    KWE_tssoc205_Service_Engineer_Assignments_ = #"56fd01ef-2f95-444b-8778-7829fa5c5247"{[entity="KWE_tssoc205_Service_Engineer_Assignments",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(KWE_tssoc205_Service_Engineer_Assignments_,{{"Order", "Service Order"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

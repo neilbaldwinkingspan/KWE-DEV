@@ -1,0 +1,48 @@
+table Sites
+	lineageTag: b30ba68c-65d3-46e9-8adc-c5cf491e5f29
+
+	column 'Site Code'
+		dataType: string
+		lineageTag: 7a16e020-7558-482c-b184-7d5d4f8142fd
+		summarizeBy: none
+		sourceColumn: Site Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Description'
+		dataType: string
+		lineageTag: 693270c6-a0f2-4347-9b7a-89c1ddcfea8e
+		summarizeBy: none
+		sourceColumn: Site Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: eb63b65d-f326-4beb-a9a4-799d1df7c7d5
+		summarizeBy: none
+		sourceColumn: Site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sites-d55abd8b-7151-4aac-a777-4ee63f0691bd = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Source{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    Sites1 = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Sites"]}[Data]
+				in
+				    Sites1
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

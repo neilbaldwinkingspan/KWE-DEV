@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ZeusSalesPivot"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14383c3a-46ac-9133-4dd6-c8b723aef8d5"
+  }
+}

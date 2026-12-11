@@ -1,0 +1,659 @@
+table Sales
+	lineageTag: 9e41c70d-e766-4aa7-b170-930a791657d1
+
+	column Database
+		dataType: string
+		lineageTag: a44a9263-e7e3-4b27-aec3-3a32361ed621
+		summarizeBy: none
+		sourceColumn: Database
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: 1d990dc9-403d-4591-9b2b-df987f4b2c82
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column perID
+		dataType: int64
+		formatString: 0
+		lineageTag: 97795d23-1ea3-4e8a-822a-b8852b87f662
+		summarizeBy: count
+		sourceColumn: perID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: e0e1aecd-3bc3-4998-895b-5dfa4c0eae4a
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 9cb81b9e-17ae-4f68-ac1d-2e1b524e3fec
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetUnit
+		dataType: double
+		lineageTag: a4c71ba9-3da5-40ac-9842-df1e67afb9a2
+		summarizeBy: sum
+		sourceColumn: BudgetUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetNett
+		dataType: double
+		lineageTag: b68c3d66-2638-4b01-ac04-ddabd1f79d72
+		summarizeBy: sum
+		sourceColumn: BudgetNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetGross
+		dataType: double
+		lineageTag: 6d978311-d081-4477-b61a-f0bb99eef5df
+		summarizeBy: sum
+		sourceColumn: BudgetGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetValue
+		dataType: double
+		lineageTag: 4be4ac37-17a5-4997-8da3-9dda3a3968d1
+		summarizeBy: sum
+		sourceColumn: BudgetValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetCost
+		dataType: double
+		lineageTag: 15c5d23e-902b-4993-85e1-5380b68dda74
+		summarizeBy: sum
+		sourceColumn: BudgetCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastUnit
+		dataType: double
+		lineageTag: 6a34f4fe-d13d-443b-9084-203e301d583a
+		summarizeBy: sum
+		sourceColumn: ForecastUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastValue
+		dataType: double
+		lineageTag: 28428fd6-08e4-48ab-8fd3-d6b9e2b3e949
+		summarizeBy: sum
+		sourceColumn: ForecastValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastGross
+		dataType: double
+		lineageTag: 9c1d519c-f71b-4b56-92cc-394908525e7a
+		summarizeBy: sum
+		sourceColumn: ForecastGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastNett
+		dataType: double
+		lineageTag: d16f0b61-dfea-49a4-a88d-74b5bdee7fef
+		summarizeBy: sum
+		sourceColumn: ForecastNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastCost
+		dataType: double
+		lineageTag: f8b2e70c-ad3c-4a58-9f9c-8046bdb163b4
+		summarizeBy: sum
+		sourceColumn: ForecastCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetUnit
+		dataType: double
+		lineageTag: ae729817-32ab-47cf-be79-80e9f38cf9cf
+		summarizeBy: sum
+		sourceColumn: TargetUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetValue
+		dataType: double
+		lineageTag: 3d9bc886-f878-459d-ba62-abf0861ea4a1
+		summarizeBy: sum
+		sourceColumn: TargetValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetGross
+		dataType: double
+		lineageTag: d99810f6-8f70-44e5-a05c-b3c3dcf49c07
+		summarizeBy: sum
+		sourceColumn: TargetGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetNett
+		dataType: double
+		lineageTag: 8364036f-77ec-475b-99d7-f514799ddc6e
+		summarizeBy: sum
+		sourceColumn: TargetNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetCost
+		dataType: double
+		lineageTag: d5834f62-1c2d-4653-b67b-85bfbfed57ca
+		summarizeBy: sum
+		sourceColumn: TargetCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderUnit
+		dataType: double
+		lineageTag: e2dc69b4-15fa-4fbc-a9d2-9e053685808e
+		summarizeBy: sum
+		sourceColumn: OrderUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderValue
+		dataType: double
+		lineageTag: 87af885b-d6af-4c13-ae91-30306e44fe4e
+		summarizeBy: sum
+		sourceColumn: OrderValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderGross
+		dataType: double
+		lineageTag: bee788dc-3c92-456d-abb9-69140b05b6c8
+		summarizeBy: sum
+		sourceColumn: OrderGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderNett
+		dataType: double
+		lineageTag: 9f620e47-802d-474b-8cdc-daac370e04ef
+		summarizeBy: sum
+		sourceColumn: OrderNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderCost
+		dataType: double
+		lineageTag: 46077319-4088-4929-a5e8-21ebca7f89cc
+		summarizeBy: sum
+		sourceColumn: OrderCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceUnit
+		dataType: double
+		lineageTag: 091149d3-d2d9-461d-b3f6-21510585fabc
+		summarizeBy: sum
+		sourceColumn: InvoiceUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceValue
+		dataType: double
+		lineageTag: f1a9ad97-380d-4b85-9fc5-d013f29ec570
+		summarizeBy: sum
+		sourceColumn: InvoiceValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceGross
+		dataType: double
+		lineageTag: c93535e9-98a0-4bd2-815a-57d03a6eec6d
+		summarizeBy: sum
+		sourceColumn: InvoiceGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceNett
+		dataType: double
+		lineageTag: 1d14c43a-39bd-4324-bed8-901084b5812e
+		summarizeBy: sum
+		sourceColumn: InvoiceNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceCost
+		dataType: double
+		lineageTag: 0e7e3625-8da7-49a2-a246-fe8b1f449aaa
+		summarizeBy: sum
+		sourceColumn: InvoiceCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueUnit
+		dataType: double
+		lineageTag: f6a90280-aadd-4b78-a534-f5032c41003d
+		summarizeBy: sum
+		sourceColumn: DueUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueValue
+		dataType: double
+		lineageTag: 2e4dc5da-9741-4b5c-bdbf-9368456aab22
+		summarizeBy: sum
+		sourceColumn: DueValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueGross
+		dataType: double
+		lineageTag: 4a48f61d-b17b-4e4a-a52a-cae5ec1325a6
+		summarizeBy: sum
+		sourceColumn: DueGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueNett
+		dataType: double
+		lineageTag: 4a4e3d2b-cee7-48e2-a0dd-0c3d50b4605f
+		summarizeBy: sum
+		sourceColumn: DueNett
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DueCost
+		dataType: double
+		lineageTag: 531dc502-a5fc-422b-bb23-947b17156448
+		summarizeBy: sum
+		sourceColumn: DueCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentUnit
+		dataType: double
+		lineageTag: 36488ace-52bf-44a5-8f1d-ec0d43662dbe
+		summarizeBy: sum
+		sourceColumn: AdjustmentUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentValue
+		dataType: double
+		lineageTag: 91d9aa96-9314-454b-bc91-2b845c01766a
+		summarizeBy: sum
+		sourceColumn: AdjustmentValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AdjustmentCost
+		dataType: double
+		lineageTag: 9ebf7d9e-5df4-4116-88e0-c0368f4ddd2c
+		summarizeBy: sum
+		sourceColumn: AdjustmentCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedUnit
+		dataType: double
+		lineageTag: eaed1195-aa0f-4f4a-bdda-46686e87cce9
+		summarizeBy: sum
+		sourceColumn: ReportedUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedValue
+		dataType: double
+		lineageTag: 1b292ccb-8010-41ad-b52b-4c51aa6ddd56
+		summarizeBy: sum
+		sourceColumn: ReportedValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedCost
+		dataType: double
+		lineageTag: 6f4b7712-5204-47c5-a4c6-b761bde679d6
+		summarizeBy: sum
+		sourceColumn: ReportedCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RebateValue
+		dataType: double
+		lineageTag: d50764df-3bfa-4f66-bc66-d6131a3c518d
+		summarizeBy: sum
+		sourceColumn: RebateValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysOrderGross
+		dataType: double
+		lineageTag: 6278d4ea-467f-4e4f-b34f-40a0c83fb9eb
+		summarizeBy: sum
+		sourceColumn: DaysOrderGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysInvoiceGross
+		dataType: double
+		lineageTag: 5984126b-44fa-445d-9be9-4aff12f3894b
+		summarizeBy: sum
+		sourceColumn: DaysInvoiceGross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: f6de2873-840c-4a6a-b34c-f6bfe3204380
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 870a3123-ae6b-4458-8b90-bdc38d70af0f
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubMarket
+		dataType: string
+		lineageTag: 761e274d-b8d1-450d-9225-a058d17bad72
+		summarizeBy: none
+		sourceColumn: SubMarket
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 794edd4b-6ed0-440e-9437-3ca6f41b5a64
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Real Product Category'
+		dataType: string
+		lineageTag: d6be04bb-dd73-42dc-bc4e-178681e45fe1
+		summarizeBy: none
+		sourceColumn: Real Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Real Product SubCategory'
+		dataType: string
+		lineageTag: ebd61a05-28ce-4ade-b002-7eb2bf903940
+		summarizeBy: none
+		sourceColumn: Real Product SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: 26acc02f-4e95-4742-bfa2-a9ce7b3b18f0
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product SubCategory'
+		dataType: string
+		lineageTag: 18d239f7-69a2-43c8-b962-c99f5e85f894
+		summarizeBy: none
+		sourceColumn: Product SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductGroupB
+		dataType: string
+		lineageTag: 8dda2741-e6e3-45a8-990e-15fb18b23cb5
+		summarizeBy: none
+		sourceColumn: ProductGroupB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: ab2d9b1e-7667-45df-af6a-c45ec64c27dd
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Centre'
+		dataType: string
+		lineageTag: 1700ce28-08d8-44a6-8f56-42a9ec1276a3
+		summarizeBy: none
+		sourceColumn: Cost Centre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComshareName
+		dataType: string
+		lineageTag: 1a0277b4-e573-4725-8239-58b4a9e98d90
+		summarizeBy: none
+		sourceColumn: ComshareName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 1d2e45bb-7bcb-47b1-8d26-dad8770033f9
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrConv
+		dataType: string
+		lineageTag: 168dae70-f5de-45a4-8f6e-4f7635c28be3
+		summarizeBy: none
+		sourceColumn: CurrConv
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExchRate
+		dataType: double
+		lineageTag: 20617334-4d37-4f40-ad0b-765caae5e77d
+		summarizeBy: sum
+		sourceColumn: ExchRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column couCode
+		dataType: string
+		lineageTag: 571d140c-1c3b-4c95-9c4c-cff90080b056
+		summarizeBy: none
+		sourceColumn: couCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column famCode
+		dataType: string
+		lineageTag: 6ce4dce6-7fcf-4432-b266-22103b580679
+		summarizeBy: none
+		sourceColumn: famCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenCode
+		dataType: string
+		lineageTag: 82cd3217-bbf2-4e56-9675-dd062e54efdc
+		summarizeBy: none
+		sourceColumn: cenCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column braCode
+		dataType: string
+		lineageTag: b5fd516c-c200-42d8-8ee9-278b92b7a312
+		summarizeBy: none
+		sourceColumn: braCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column braID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de07379-75af-4f56-a517-e503e32cbe51
+		summarizeBy: count
+		sourceColumn: braID
+
+		annotation SummarizationSetBy = Automatic
+
+	column cenID
+		dataType: int64
+		formatString: 0
+		lineageTag: ad244110-86e3-479c-af84-38598a9f3992
+		summarizeBy: count
+		sourceColumn: cenID
+
+		annotation SummarizationSetBy = Automatic
+
+	column comID
+		dataType: int64
+		formatString: 0
+		lineageTag: b70d3080-80bd-4a95-a14e-b1051295cd72
+		summarizeBy: count
+		sourceColumn: comID
+
+		annotation SummarizationSetBy = Automatic
+
+	column famID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fc4986e-4a9c-4fc1-8418-9cedfc43a78b
+		summarizeBy: count
+		sourceColumn: famID
+
+		annotation SummarizationSetBy = Automatic
+
+	column sysID
+		dataType: int64
+		formatString: 0
+		lineageTag: b57f9b37-c78d-42e9-b18e-e7be6a112cb3
+		summarizeBy: count
+		sourceColumn: sysID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: abb2a2bc-b862-4d8f-8aee-4bbe88b841a7
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyDsc
+		dataType: string
+		lineageTag: 7856fc29-4597-4cae-bdca-349f5c9b5a40
+		summarizeBy: none
+		sourceColumn: CompanyDsc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("kelbisql1", "Zeus", [Query = "select * from dbo.VFinanceAllCurrencies"])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

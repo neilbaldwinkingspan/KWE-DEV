@@ -1,0 +1,482 @@
+table 'Selected Dates'
+	lineageTag: 7d514b1a-2c3c-4c59-a464-11571ba0bfed
+
+	column DateSeq
+		formatString: 0
+		lineageTag: 88a732ba-5297-4cc9-9ef1-795e2938230e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[DateSeq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		formatString: General Date
+		lineageTag: c27d7d3c-2a38-47f6-b57a-f411861dfaa2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar[DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateInt
+		formatString: 0
+		lineageTag: 6c617e96-13c7-41ff-b654-ac1e8e5e26e7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[DateInt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 2cb2720f-d543-4d47-b643-8cd18b2fd3e5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		formatString: 0
+		lineageTag: 863b4e11-d631-4863-9fd5-16fe1bbf7034
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Period]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		formatString: 0
+		lineageTag: 760fcb03-34a1-48cd-83fe-d98e446ff5da
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		lineageTag: ef868158-5d7f-4b54-a5e2-63e22c884e13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar[DayOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayNumber
+		formatString: 0
+		lineageTag: ce2ad875-22ec-4e0c-8b12-553e5f5376b9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[WeekDayNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearSeq
+		formatString: 0
+		lineageTag: f1121c5e-1ef2-48ee-9c9f-509bfb235c34
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearSeq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodSeq
+		formatString: 0
+		lineageTag: 0a2a457b-0113-4e40-a36a-88aacf458857
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[PeriodSeq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekSeq
+		formatString: 0
+		lineageTag: 695a3e12-89e5-4fd9-b626-5bbe819aabb0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[WeekSeq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInYear
+		formatString: 0
+		lineageTag: 18b2e7f1-505f-4d31-a5db-6df3f8ff9b45
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[DayInYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInPeriod
+		formatString: 0
+		lineageTag: a5ddf1e9-2ac7-4f65-ba9f-07d398e9f592
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[DayInPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInWeek
+		formatString: 0
+		lineageTag: 6e16aca7-3c5f-4d90-b681-64f7c7e929e3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[DayInWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInYear
+		formatString: 0
+		lineageTag: adef0df1-2262-44ac-9f5e-c79ab43720e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[WeekDayInYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInPeriod
+		formatString: 0
+		lineageTag: 84e2657c-f7f3-4e53-8a91-c8050f7635a4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[WeekDayInPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayInWeek
+		formatString: 0
+		lineageTag: fbb6ef51-1384-4287-b6b2-0f2b0b1ba914
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[WeekDayInWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Today
+		formatString: 0
+		lineageTag: 7e544dff-8824-4784-8c9c-abc235814531
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Today]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yesterday
+		formatString: 0
+		lineageTag: 97247a8d-9abe-4d91-9a53-3a6ca12b1778
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Yesterday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearCurrentPeriod
+		formatString: 0
+		lineageTag: c43e05bf-aae5-46cf-bf0c-6b163a10eced
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYearCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToCurrentPeriod
+		formatString: 0
+		lineageTag: e4708ea4-4142-49f3-a504-0c398eb027b0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYearToCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearPreviousPeriod
+		formatString: 0
+		lineageTag: 647c9038-ffee-4f6a-bebb-d53fd3c7f6d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYearPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToPreviousPeriod
+		formatString: 0
+		lineageTag: de9c0d81-98a6-4da1-b612-61108b62781a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYearToPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYearToDate
+		formatString: 0
+		lineageTag: ec8c5723-4fb4-47de-92c7-8a545b386466
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYearToDate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToPreviousPeriod
+		formatString: 0
+		lineageTag: 62811ef4-bfa8-4806-9e28-a6b79bbb331b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearToPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToDate
+		formatString: 0
+		lineageTag: 2fe09b4e-c8fd-4240-ab75-fe220a459e5c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearToDate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearCurrentPeriod
+		formatString: 0
+		lineageTag: d0031dde-9733-4f2b-80de-b32193b8b241
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearToCurrentPeriod
+		formatString: 0
+		lineageTag: baae9aa0-69ff-4514-b89f-2d9ab4cf4c1e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearToCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearPreviousPeriod
+		formatString: 0
+		lineageTag: ce2304b0-7582-48c3-865d-21c49536fb68
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYearNextPeriod
+		formatString: 0
+		lineageTag: 459387eb-f3af-4529-bf92-9e0a4c714d77
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYearNextPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThisYear
+		formatString: 0
+		lineageTag: ae32fc7c-ed2d-4181-be76-072927fc93e3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[ThisYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastYear
+		formatString: 0
+		lineageTag: efb9b177-0041-4c07-ba77-5fb5958ec841
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[LastYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentPeriod
+		formatString: 0
+		lineageTag: 5d96d2f0-3889-449d-998b-b7a3aad9b29f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[CurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToCurrentPeriod
+		formatString: 0
+		lineageTag: 74474611-fef3-4882-85b5-9586fa0bf038
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearToCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToDate
+		formatString: 0
+		lineageTag: 5dc0ebaa-f686-4b0e-91f9-99f7786b7942
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearToDate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousPeriod
+		formatString: 0
+		lineageTag: a50cb06e-cc79-4635-9f4b-ef1984d464be
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[PreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToPreviousPeriod
+		formatString: 0
+		lineageTag: 19832cb1-c8c2-45c2-a640-8880ace18612
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearToPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last12PeriodsToCurrentPeriod
+		formatString: 0
+		lineageTag: 42f0a3e7-c041-4c49-81bf-b84fd5a10fbb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Last12PeriodsToCurrentPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last12PeriodsToPreviousPeriod
+		formatString: 0
+		lineageTag: d5dfd61c-5214-4ab6-81c7-e2930b3baff2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Last12PeriodsToPreviousPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		formatString: 0
+		lineageTag: c2984a8f-003c-4e44-8fdb-9ad76b6d5787
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Period
+		lineageTag: 654b2d2f-8353-4d6d-8f6c-fa66321ff991
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar[Year-Period]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextYear
+		formatString: 0
+		lineageTag: 6866b28f-cc21-4ac7-818e-ef47d3067f8a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[NextYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextPeriod
+		formatString: 0
+		lineageTag: d334b94f-0521-4cf9-b1ea-b91eaf3181d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[NextPeriod]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentWeek
+		formatString: 0
+		lineageTag: c7682235-b01b-4c31-8bed-59f95830b507
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[CurrentWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousWeek
+		formatString: 0
+		lineageTag: 5a715812-945b-435e-8302-3a44ed46e1dc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[PreviousWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextWeek
+		formatString: 0
+		lineageTag: ea445488-a4bd-43a0-9121-e23f010ca1e0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[NextWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToCurrentWeek
+		formatString: 0
+		lineageTag: 90108950-b151-4ccb-983a-5c74e3d6b615
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearToCurrentWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToPreviousWeek
+		formatString: 0
+		lineageTag: 7f20925c-75d7-498c-99c8-941c1049a197
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearToPreviousWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeek
+		formatString: 0
+		lineageTag: c1b14a1a-3620-4f3e-b81f-ace5ae1507a0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[YearWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Week
+		lineageTag: ab6ce172-972e-4b16-b8f5-66f796b4175b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar[Year-Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comp_period
+		formatString: 0
+		lineageTag: 028984db-4c7c-43fd-995b-2fc8603a25a1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Comp_period]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month
+		lineageTag: 033e3260-720e-42b3-ab32-40286224e435
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar[Year-Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Cal'
+		formatString: 0
+		lineageTag: d3c8de43-21ef-4a2a-9f6a-7a189146a516
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Calendar[Year Cal]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Selected Dates-c010ca54-96ec-44b7-9d6e-3936a35d077c' = calculated
+		mode: import
+		source = CALCULATETABLE('Calendar', TimeMeasures[Time Measures] = SELECTEDVALUE(TimeMeasures[Time Measures]))
+
+	annotation PBI_Id = fcb10133721f4d1e9c92d3e703910428
+

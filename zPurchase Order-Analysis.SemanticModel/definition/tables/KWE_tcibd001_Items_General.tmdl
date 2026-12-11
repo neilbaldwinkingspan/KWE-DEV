@@ -1,0 +1,956 @@
+table KWE_tcibd001_Items_General
+	lineageTag: 81b86530-9c13-4836-b36d-99e550b7f98c
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d3e837c-5db1-4c04-9e4c-a1b5a7eb894b
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: b5e5fbb0-f769-4850-bde9-ec5f0d0bfbd5
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extra Information'
+		dataType: string
+		lineageTag: 6ac12724-4c20-4d2d-8aa7-392d27832623
+		summarizeBy: none
+		sourceColumn: Extra Information
+
+		annotation SummarizationSetBy = Automatic
+
+	column Picture
+		dataType: string
+		lineageTag: 602ac98e-9a9b-4d44-ac89-7d8c754d9638
+		summarizeBy: none
+		sourceColumn: Picture
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creation Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8c185c5-8962-44ce-ab80-0137b54f7371
+		summarizeBy: none
+		sourceColumn: Creation Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modification Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7b205f5f-d365-4e8d-ac33-83ab8df3b4d6
+		summarizeBy: none
+		sourceColumn: Last Modification Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Technical Coordinator'
+		dataType: string
+		lineageTag: 9bdf4e23-053f-4a95-bc12-c5ab153e43a0
+		summarizeBy: none
+		sourceColumn: Technical Coordinator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: b891ef09-b6e9-439a-b244-69e56d20d70e
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Group'
+		dataType: string
+		lineageTag: d6d5595a-e52d-4ebd-9331-af3370841cda
+		summarizeBy: none
+		sourceColumn: Item Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Type Specification'
+		dataType: string
+		lineageTag: a9e82d6c-7be1-4965-8b56-66369036308c
+		summarizeBy: none
+		sourceColumn: Item Type Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order System'
+		dataType: string
+		lineageTag: cec04981-8d75-4ef4-8375-2f992726ae3b
+		summarizeBy: none
+		sourceColumn: Order System
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Unit'
+		dataType: string
+		lineageTag: adefd4e0-3eea-4988-bd2d-6d964ee36cd8
+		summarizeBy: none
+		sourceColumn: Inventory Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Set'
+		dataType: string
+		lineageTag: bf3f7043-3646-4cd8-8a01-f326fa8a2774
+		summarizeBy: none
+		sourceColumn: Unit Set
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lot Controlled'
+		dataType: string
+		lineageTag: 462da977-b269-4a03-9374-ed64982ab976
+		summarizeBy: none
+		sourceColumn: Lot Controlled
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serialized
+		dataType: string
+		lineageTag: 42d3c4a3-745f-4e60-b0fb-41ce00f71dee
+		summarizeBy: none
+		sourceColumn: Serialized
+
+		annotation SummarizationSetBy = Automatic
+
+	column Configurable
+		dataType: string
+		lineageTag: d428d85f-452e-4232-9647-e961c77b9094
+		summarizeBy: none
+		sourceColumn: Configurable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type of Replacement'
+		dataType: string
+		lineageTag: 09f8d053-4934-46bf-8853-a6adace688c7
+		summarizeBy: none
+		sourceColumn: Type of Replacement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 4e6fa83e-b8cb-4a3e-b4a2-45dcf188afae
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Variant'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fcdfdb9-0558-4fcb-a2d2-3cff58182a49
+		summarizeBy: sum
+		sourceColumn: Product Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Derived-from Item'
+		dataType: string
+		lineageTag: 27ab189c-c0a4-4589-ae65-0a2b3b60e844
+		summarizeBy: none
+		sourceColumn: Derived-from Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard To Order'
+		dataType: string
+		lineageTag: 177dc1fd-c92b-41e7-a10d-feb3cc74311f
+		summarizeBy: none
+		sourceColumn: Standard To Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Option Set'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34a033bd-0a2a-416f-94a8-ae81d5dbd4eb
+		summarizeBy: sum
+		sourceColumn: Option Set
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customized
+		dataType: string
+		lineageTag: d062c571-cc12-4330-978d-cb442cb1c18b
+		summarizeBy: none
+		sourceColumn: Customized
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customizable
+		dataType: string
+		lineageTag: 029e5bdb-ab7e-462d-b917-a632d8cdcd84
+		summarizeBy: none
+		sourceColumn: Customizable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Policy'
+		dataType: string
+		lineageTag: 8938f804-a893-4e01-9d28-13507c0e5c33
+		summarizeBy: none
+		sourceColumn: Order Policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'With PCS'
+		dataType: string
+		lineageTag: 6e8385d4-01f6-465c-a4c4-fc0056b22206
+		summarizeBy: none
+		sourceColumn: With PCS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Configuration Group'
+		dataType: string
+		lineageTag: d8fb94e1-d30c-431c-8817-4c726daa6872
+		summarizeBy: none
+		sourceColumn: Configuration Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Generate Effectivity Units'
+		dataType: string
+		lineageTag: 070e0c13-16e9-4320-9ef7-7fd6d202f3ab
+		summarizeBy: none
+		sourceColumn: Generate Effectivity Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effectivity Units are Interchangeable'
+		dataType: string
+		lineageTag: f2d0b0de-8d0e-4e17-b2a3-afd5913050d0
+		summarizeBy: none
+		sourceColumn: Effectivity Units are Interchangeable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revision Controlled'
+		dataType: string
+		lineageTag: 2ba2bebf-a9a9-4161-bdf5-34e045019fa6
+		summarizeBy: none
+		sourceColumn: Revision Controlled
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision-Controlled
+		dataType: string
+		lineageTag: 7c975df1-9ff9-4b12-a00a-4d69b3db44c5
+		summarizeBy: none
+		sourceColumn: Revision-Controlled
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Effective Supply'
+		dataType: string
+		lineageTag: 97293944-06f0-4cca-b4bf-5eab6e8af32c
+		summarizeBy: none
+		sourceColumn: Unit Effective Supply
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Update Method for E-Item Relation'
+		dataType: string
+		lineageTag: f16b3f74-e049-48bd-94b8-b51c8439c00b
+		summarizeBy: none
+		sourceColumn: Update Method for E-Item Relation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Change Management Allowed'
+		dataType: string
+		lineageTag: a34847b1-1682-419c-99b1-cb1b501fee0e
+		summarizeBy: none
+		sourceColumn: Change Management Allowed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Change Order'
+		dataType: string
+		lineageTag: f2ac11fc-f988-4cd8-bad8-0e7b1252de1d
+		summarizeBy: none
+		sourceColumn: Change Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7856bc20-e1f7-47cf-9a83-71a96f8a4a6a
+		summarizeBy: none
+		sourceColumn: Effective Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effectivity Dates by Change Order'
+		dataType: string
+		lineageTag: 655f6416-bf92-47ef-91c3-fcc125a33eaa
+		summarizeBy: none
+		sourceColumn: Effectivity Dates by Change Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Change Orders Allowed'
+		dataType: string
+		lineageTag: 8c303385-5384-4586-8b6b-0d4a90a64efe
+		summarizeBy: none
+		sourceColumn: Multiple Change Orders Allowed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subassembly
+		dataType: string
+		lineageTag: 648edb27-578b-4b7a-b0ad-fdc06bd307f5
+		summarizeBy: none
+		sourceColumn: Subassembly
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Container Item'
+		dataType: string
+		lineageTag: 59a11e4e-4295-41bb-ae0d-377cd99fa7a4
+		summarizeBy: none
+		sourceColumn: Container Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Container
+		dataType: string
+		lineageTag: d72b83a3-f1cb-4089-924a-2bf0303494b3
+		summarizeBy: none
+		sourceColumn: Container
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Component'
+		dataType: string
+		lineageTag: dd86d276-1b0b-463f-a188-6a442ab9535b
+		summarizeBy: none
+		sourceColumn: Cost Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Costs at Level'
+		dataType: string
+		lineageTag: 21979e4b-37dc-49a7-a175-cc5f7bd499bf
+		summarizeBy: none
+		sourceColumn: Standard Costs at Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mandatory Project Peg'
+		dataType: string
+		lineageTag: bf2e847d-a8da-41f7-8193-d211a58c38a8
+		summarizeBy: none
+		sourceColumn: Mandatory Project Peg
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inherit Project Peg'
+		dataType: string
+		lineageTag: 06c29e48-5dda-4cf0-beb4-a91a5e592132
+		summarizeBy: none
+		sourceColumn: Inherit Project Peg
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Pegged Safety Stock Allowed'
+		dataType: string
+		lineageTag: fbdc6c98-d7dc-4cde-b90c-1fa35ac35809
+		summarizeBy: none
+		sourceColumn: Project Pegged Safety Stock Allowed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contains Export Licensed Components'
+		dataType: string
+		lineageTag: 8979e1ee-b9fa-4ffa-9c06-961a9fa60f18
+		summarizeBy: none
+		sourceColumn: Contains Export Licensed Components
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restrict Commingling and Transfers'
+		dataType: string
+		lineageTag: 89d5ddb7-e917-4c94-a3c5-cfc8c2a5660d
+		summarizeBy: none
+		sourceColumn: Restrict Commingling and Transfers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Pegged'
+		dataType: string
+		lineageTag: 32979034-bc0a-4ba6-8de3-eaf71ec8994e
+		summarizeBy: none
+		sourceColumn: Demand Pegged
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Pegging Type'
+		dataType: string
+		lineageTag: 3efb222f-aa62-41fd-892d-c301c7d2a949
+		summarizeBy: none
+		sourceColumn: Demand Pegging Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Use Unallocated Inventory'
+		dataType: string
+		lineageTag: d21c975b-c086-42af-a4fb-357a4c4f286c
+		summarizeBy: none
+		sourceColumn: Use Unallocated Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject to Trade Compliance'
+		dataType: string
+		lineageTag: bee43a57-a82f-4c5b-8349-3c8e1c59d34f
+		summarizeBy: none
+		sourceColumn: Subject to Trade Compliance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Default Supply Source'
+		dataType: string
+		lineageTag: 18db75c8-297a-4dd1-8c9f-23e49adb6bf8
+		summarizeBy: none
+		sourceColumn: Default Supply Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date-Effective Item Data present'
+		dataType: string
+		lineageTag: c8de373c-0adc-41e8-8f01-c85c6d1fdfb0
+		summarizeBy: none
+		sourceColumn: Date-Effective Item Data present
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: double
+		lineageTag: f080c7b1-f541-4dff-bba1-879cbf3085a9
+		summarizeBy: sum
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Weight Unit'
+		dataType: string
+		lineageTag: 5e74e7d3-01f0-41cd-8d66-11dee814f36a
+		summarizeBy: none
+		sourceColumn: Weight Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Type'
+		dataType: string
+		lineageTag: 566f21dc-3b17-4486-8cb0-861c28055597
+		summarizeBy: none
+		sourceColumn: Product Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Class'
+		dataType: string
+		lineageTag: 17c43b00-7012-4e0d-ba7b-72d018660303
+		summarizeBy: none
+		sourceColumn: Product Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Line'
+		dataType: string
+		lineageTag: 87279e6f-5f7b-40a8-9240-caac7ce0dbb2
+		summarizeBy: none
+		sourceColumn: Product Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 9dac117c-9473-4860-8361-ee0394bb1e8a
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selection Code'
+		dataType: string
+		lineageTag: ff5843cd-0859-4c5d-b02f-a6686ee07d23
+		summarizeBy: none
+		sourceColumn: Selection Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Signal'
+		dataType: string
+		lineageTag: 02331b59-8e98-48cb-abd5-88a7ac53ccc6
+		summarizeBy: none
+		sourceColumn: Item Signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsible Department'
+		dataType: string
+		lineageTag: f8663f7e-bf19-4b23-ab00-10bd2a4d7618
+		summarizeBy: none
+		sourceColumn: Responsible Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country of Origin'
+		dataType: string
+		lineageTag: 64a037cb-e677-4ed4-b47d-d25154b48aa6
+		summarizeBy: none
+		sourceColumn: Country of Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environmental Compliance'
+		dataType: string
+		lineageTag: 706e3d16-e029-462e-a19d-3f52f08c2ffb
+		summarizeBy: none
+		sourceColumn: Environmental Compliance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EAN Code'
+		dataType: string
+		lineageTag: a754c211-9184-4e82-8fb1-3c2b5ff62688
+		summarizeBy: none
+		sourceColumn: EAN Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Harmonized System Code'
+		dataType: string
+		lineageTag: a18c6898-aa54-4962-9dce-256ed9f812ca
+		summarizeBy: none
+		sourceColumn: Harmonized System Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Critical Safety Item'
+		dataType: string
+		lineageTag: d2b5e88e-7ce1-4e7a-aca7-995c60cb037f
+		summarizeBy: none
+		sourceColumn: Critical Safety Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Schedule in Use'
+		dataType: string
+		lineageTag: 4c5815c1-f09c-4bf9-86a6-0c970fcfd21d
+		summarizeBy: none
+		sourceColumn: Purchase Schedule in Use
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Type'
+		dataType: string
+		lineageTag: be65e08e-b767-41b1-88b9-188d685ccb9b
+		summarizeBy: none
+		sourceColumn: Schedule Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'General Item Text'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c0005dd-f6f5-4574-a709-b5a4e2f7137d
+		summarizeBy: sum
+		sourceColumn: General Item Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column cood_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: a172b355-fee7-4a80-90dd-58137a319308
+		summarizeBy: sum
+		sourceColumn: cood_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column citg_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 86ef980a-f9a7-4250-9ea7-28b2922fba5d
+		summarizeBy: sum
+		sourceColumn: citg_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuni_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: ac13940a-cddd-4fb4-b06e-848e6f8f1a1a
+		summarizeBy: sum
+		sourceColumn: cuni_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column uset_cwun_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: d0430802-5223-497c-9520-5516633a937f
+		summarizeBy: sum
+		sourceColumn: uset_cwun_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column uset_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: b60094eb-afeb-4355-a783-5ff431731411
+		summarizeBy: sum
+		sourceColumn: uset_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cprj_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 280f699b-e366-436b-bf0f-c5e388c3c7ee
+		summarizeBy: sum
+		sourceColumn: cprj_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column dfit_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 31752cc0-a69b-408d-aac9-7d154282bb01
+		summarizeBy: sum
+		sourceColumn: dfit_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccfg_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: aadd8a81-88b3-4778-affa-e8d344e478d1
+		summarizeBy: sum
+		sourceColumn: ccfg_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cntr_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f3ef310-b463-4866-928a-2bf50d2dec1c
+		summarizeBy: sum
+		sourceColumn: cntr_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpcp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e947de6c-5fc7-4364-a75e-9a4667987aa6
+		summarizeBy: sum
+		sourceColumn: cpcp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cwun_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: ea756668-1ade-4f60-ac6d-5c14a8fa32cc
+		summarizeBy: sum
+		sourceColumn: cwun_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ctyp_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ca68554-230d-4ab3-97eb-c05532ea392e
+		summarizeBy: sum
+		sourceColumn: ctyp_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpcl_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c3f15832-438f-410e-915f-e81c14ff1055
+		summarizeBy: sum
+		sourceColumn: cpcl_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpln_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eb81d35-83a3-4d54-b2be-40b00e965df8
+		summarizeBy: sum
+		sourceColumn: cpln_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmnf_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: bb9875d8-0f24-4bbb-8026-1bdb830d1100
+		summarizeBy: sum
+		sourceColumn: cmnf_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column csel_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c9570d4-5966-4589-898e-c4feca5ff283
+		summarizeBy: sum
+		sourceColumn: csel_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column csig_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: e38e745a-bc39-407e-b51c-3eed93c63031
+		summarizeBy: sum
+		sourceColumn: csig_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column rdpt_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f5587e5-d7ea-4401-b9da-7e27a36ae0ec
+		summarizeBy: sum
+		sourceColumn: rdpt_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ctyo_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4db0a4af-b9ee-435f-a6f7-00272ac114c5
+		summarizeBy: sum
+		sourceColumn: ctyo_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccde_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e36d949-35aa-4d88-9bf8-c08f4e2969d4
+		summarizeBy: sum
+		sourceColumn: ccde_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column txta_ref_compnr
+		dataType: int64
+		formatString: 0
+		lineageTag: 168685c8-27c8-44b6-b927-a736b4806ada
+		summarizeBy: sum
+		sourceColumn: txta_ref_compnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpva_rcmp
+		dataType: int64
+		formatString: 0
+		lineageTag: 8848eeb5-ceef-4e53-8f94-45cf09410015
+		summarizeBy: sum
+		sourceColumn: cpva_rcmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 15f1eed1-0156-44ee-86eb-8c6f72cb59e6
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d27ab8a-f1be-4044-bd28-19ac76d45448
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description'
+		dataType: string
+		lineageTag: 6ef6bb5a-76ba-4844-a515-586fd55163d9
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search Key I'
+		dataType: string
+		lineageTag: f36c41b5-1739-4cad-a877-3607bd706335
+		summarizeBy: none
+		sourceColumn: Search Key I
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search Key II'
+		dataType: string
+		lineageTag: 91dbd8db-1788-40b1-ad0b-090544ed7047
+		summarizeBy: none
+		sourceColumn: Search Key II
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Material'
+		dataType: string
+		lineageTag: 5e6e3fa4-8c55-4add-8f92-a8857c8a4b2f
+		summarizeBy: none
+		sourceColumn: Item Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Size'
+		dataType: string
+		lineageTag: f8c5fe80-e6a4-41d1-b7cb-811a199caa3c
+		summarizeBy: none
+		sourceColumn: Item Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Standard'
+		dataType: string
+		lineageTag: 1f271123-1952-4366-ac3e-500e667c0ea8
+		summarizeBy: none
+		sourceColumn: Item Standard
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Old Product Code'
+		dataType: string
+		lineageTag: 2439b558-394b-41e5-9321-db9ae3ee34a7
+		summarizeBy: none
+		sourceColumn: Old Product Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pallet Definition'
+		dataType: string
+		lineageTag: c7d60194-1385-4f75-8668-2e961825c8fa
+		summarizeBy: none
+		sourceColumn: Pallet Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sage Drawing Number'
+		dataType: string
+		lineageTag: 8cf640c9-6c6e-4dc8-b1b0-8497f0530dce
+		summarizeBy: none
+		sourceColumn: Sage Drawing Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxonomy1
+		dataType: string
+		lineageTag: da09c01a-e72b-48c5-8d1a-c7a8c6b9dba9
+		summarizeBy: none
+		sourceColumn: Taxonomy1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxonomy2
+		dataType: string
+		lineageTag: 54af9028-297f-40fd-9db2-74da57208193
+		summarizeBy: none
+		sourceColumn: Taxonomy2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxonomy3
+		dataType: string
+		lineageTag: 69ea6d34-bb37-4858-b51f-c3bd7964c7e4
+		summarizeBy: none
+		sourceColumn: Taxonomy3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxonomy4
+		dataType: string
+		lineageTag: ff61a340-32c3-4032-a595-3bb4787e5829
+		summarizeBy: none
+		sourceColumn: Taxonomy4
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 84ff225c-746a-45ba-b727-34b518afbe6a
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'C - Production Group'
+		dataType: string
+		lineageTag: 1f8dc945-a766-4d64-88ae-f3857b42ec00
+		summarizeBy: none
+		sourceColumn: C - Production Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Spend Level 1'
+		dataType: string
+		lineageTag: 62316d00-7fc8-411a-8fc3-eeb2d59ed923
+		summarizeBy: none
+		sourceColumn: Spend Level 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Spend Level 2'
+		dataType: string
+		lineageTag: a4093668-b77d-4b56-b78f-ae96505293dc
+		summarizeBy: none
+		sourceColumn: Spend Level 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Spend Level 3'
+		dataType: string
+		lineageTag: 470b811f-dde8-4ecd-8644-81448eabc9e1
+		summarizeBy: none
+		sourceColumn: Spend Level 3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tcibd001_Items_General = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"907c1c82-6a33-4061-aa3c-6bee9f3a2a9c" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="907c1c82-6a33-4061-aa3c-6bee9f3a2a9c"]}[Data],
+				    KWE_tcibd001_Items_General_ = #"907c1c82-6a33-4061-aa3c-6bee9f3a2a9c"{[entity="KWE_tcibd001_Items_General",version=""]}[Data]
+				in
+				    KWE_tcibd001_Items_General_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

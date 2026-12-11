@@ -1,0 +1,72 @@
+table KWE_tcmcs031_Lines_of_Business
+	lineageTag: a5dd0d3c-0e31-482b-bf6a-86922f994209
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 96dd8d08-0e5c-4d08-912f-451ced1a7eca
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line of Business'
+		dataType: string
+		lineageTag: a472d00b-1fa4-4d8e-b013-95af151d3f75
+		summarizeBy: none
+		sourceColumn: Line of Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: d569e551-55a8-4ba4-9ac5-33fc84106b64
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a82a6d12-5bd0-4cb0-8570-4cdb54cfe742
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 6b491b32-b25c-4817-8f5e-b6b62e88addb
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d2825afc-f262-4bc4-bf33-9448cd7a0ff6
+		summarizeBy: none
+		sourceColumn: lastModified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line of Business Description' = KWE_tcmcs031_Lines_of_Business[Line of Business] & " - " & KWE_tcmcs031_Lines_of_Business[Description]
+		lineageTag: f61413f8-2d0a-4d50-9dba-6ebc2fd3a3ba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KWE_tcmcs031_Lines_of_Business = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"8d2c7e8a-c595-4e44-a331-d30d814f23ce" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="8d2c7e8a-c595-4e44-a331-d30d814f23ce"]}[Data],
+				    KWE_tcmcs031_Lines_of_Business_ = #"8d2c7e8a-c595-4e44-a331-d30d814f23ce"{[entity="KWE_tcmcs031_Lines_of_Business",version=""]}[Data]
+				in
+				    KWE_tcmcs031_Lines_of_Business_
+
