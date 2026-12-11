@@ -1,0 +1,32 @@
+table 'Static Depts'
+	lineageTag: 06382a56-b199-4ca3-a0d3-4e570f7d41de
+
+	column Department
+		dataType: string
+		lineageTag: 4818ec05-3ff2-49eb-94de-67094f07101d
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 46b1d722-b7bb-416c-a33f-8826e070c4f8
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Static Depts-133ad0b0-3e04-44fe-a53b-680ce812d12b' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bZI7DsJADETvkprC3mQ/KZdAESl8LRAS4v7XYGFJsTO0T/Z45Jnns7uKaLfpdvk+73L32nyJI9ITGQo5nvbLYbqsyNNQKGTOx+W0gshbidFISAW1lWwPNDPwDHn0n61zvi3TDwSh60EZOUY9I/5S8IAeOmgm5mXb+HqMgvJWowOEvkz+LaIvq+kBCu2zrObXktREbDWXVkcdbmlPhB2ppyEypFiogtLvcYdpXhEWysQJ+HZKa84Rwo4ZdcyoY4WQb2hdAQqAamhcQ6s1bJQDvTbirYi3okPAZYiBUGKLiS0m1kqsNaLJscnj9QY=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Department = _t, Owner = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Department", type text}, {"Owner", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

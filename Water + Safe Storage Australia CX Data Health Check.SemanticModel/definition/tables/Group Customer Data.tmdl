@@ -1,0 +1,981 @@
+table 'Group Customer Data'
+	lineageTag: 557a04dc-9ab5-4c83-b52b-d2320e8395eb
+
+	measure 'Check Account ID KPI' = DIVIDE(SUM('Group Customer Data'[Check Account Creation Date]), COUNT('Group Customer Data'[Account Creation Date]))
+		formatString: 0%;-0%;0%
+		lineageTag: 58f03cf7-6b34-42e3-9e0e-70e8090773fa
+
+	measure 'Check Email Address KPI' = DIVIDE(SUM('Group Customer Data'[Check Email Address]), COUNT('Group Customer Data'[Check Email Address]))
+		formatString: 0%;-0%;0%
+		lineageTag: 1dd178cc-05de-4787-a642-b31503f88114
+
+	measure 'Check Address String KPI' = DIVIDE(SUM('Group Customer Data'[Has Address]),COUNT('Group Customer Data'[Has Address]))
+		formatString: 0%;-0%;0%
+		lineageTag: 44a5457b-8896-4ba0-a3e3-4115e10e27f3
+
+	measure 'Check Attribute 1 KPI' = DIVIDE(SUM('Group Customer Data'[Check Attribute 1]), COUNT('Group Customer Data'[Check Attribute 1]))
+		formatString: 0%;-0%;0%
+		lineageTag: cd16b1f9-06c5-4f57-8b87-df0c0fde3b71
+
+	measure 'Check Attribute 2 KPI' = DIVIDE(SUM('Group Customer Data'[Check Attribute 2]), COUNT('Group Customer Data'[Check Attribute 2]))
+		formatString: 0%;-0%;0%
+		lineageTag: 28f6e402-1cde-43bf-b92d-7e8883c71445
+
+	measure 'Check Closed Loop - Email KPI' = DIVIDE(SUM('Group Customer Data'[Check Closed Loop - Email]), COUNT('Group Customer Data'[Check Closed Loop - Email]))
+		formatString: 0%;-0%;0%
+		lineageTag: 7d20f0be-cf7f-460c-ad1a-bd62c8a9d116
+
+	measure 'Check Closed Loop - First Name KPI' = DIVIDE(SUM('Group Customer Data'[Check Closed Loop - Full Name]), COUNT('Group Customer Data'[Check Closed Loop - Full Name]))
+		formatString: 0%;-0%;0%
+		lineageTag: 8d0e8159-9bd3-482b-a33d-74ada29a0b84
+
+	measure 'Check Closed Loop - Last Name KPI' = DIVIDE(SUM('Group Customer Data'[Check Closed Loop - Last Name]), COUNT('Group Customer Data'[Check Closed Loop - Last Name]))
+		formatString: 0%;-0%;0%
+		lineageTag: c31b1f91-8938-4dfd-9499-0828293b732e
+
+	measure 'Check Contact ID KPI' = DIVIDE(SUM('Group Customer Data'[Check Contact ID]), COUNT('Group Customer Data'[Check Contact ID]))
+		formatString: 0%;-0%;0%
+		lineageTag: b00c5b95-d121-463d-aab9-3e76ccb96f9c
+
+	measure 'Check Contact Salutation KPI' = DIVIDE(SUM('Group Customer Data'[Check Contact Salutation]), COUNT('Group Customer Data'[Check Contact Salutation]))
+		formatString: 0%;-0%;0%
+		lineageTag: d5a2bf96-6563-471a-b9be-c65771b66fd8
+
+	measure 'Check Contact Telephone KPI' = DIVIDE(SUM('Group Customer Data'[Check Contact Telephone]), COUNT('Group Customer Data'[Check Contact Telephone]))
+		formatString: 0%;-0%;0%
+		lineageTag: 9c9b915f-52de-4a3d-b8be-06eb46be910f
+
+	measure 'Check CRM ID KPI' = DIVIDE(SUM('Group Customer Data'[Check CRM ID]), COUNT('Group Customer Data'[Check CRM ID]))
+		formatString: 0%;-0%;0%
+		lineageTag: 339d6d6d-722b-4158-929c-73d2d316efbf
+
+	measure 'Check Customer Company Name KPI' = DIVIDE(SUM('Group Customer Data'[Check Customer Company Name]), COUNT('Group Customer Data'[Check Customer Company Name]))
+		formatString: 0%;-0%;0%
+		lineageTag: cbab20df-e1fe-44e6-ac0c-a660e5251b7b
+
+	measure 'Check Customer Language KPI' = DIVIDE(SUM('Group Customer Data'[Check Customer Language]), COUNT('Group Customer Data'[Check Customer Language]))
+		formatString: 0%;-0%;0%
+		lineageTag: 6a0f2b3a-b94c-45b3-886c-87ae251bbae2
+
+	measure 'Check DUNS Number KPI' = DIVIDE(SUM('Group Customer Data'[Check DUNS Number]), COUNT('Group Customer Data'[Check DUNS Number]))
+		formatString: 0%;-0%;0%
+		lineageTag: b5affa19-ef82-43c1-a0ee-dade070b1cfa
+
+	measure 'Check Customer Type KPI' = DIVIDE(SUM('Group Customer Data'[Check Customer Type]), COUNT('Group Customer Data'[Check Customer Type]))
+		formatString: 0%;-0%;0%
+		lineageTag: b0f33424-a43d-44ae-b493-df494aa2ea90
+
+	measure 'Check ERP ID KPI' = DIVIDE(SUM('Group Customer Data'[Check ERP ID]), COUNT('Group Customer Data'[Check ERP ID]))
+		formatString: 0%;-0%;0%
+		lineageTag: 26b14405-c4c2-4649-b82e-aa72e2667d18
+
+	measure 'Check First Name KPI' = DIVIDE(SUM('Group Customer Data'[Check First Name]), COUNT('Group Customer Data'[Check First Name]))
+		formatString: 0%;-0%;0%
+		lineageTag: 291faa94-0270-4966-85b9-a90b229004a0
+
+	measure 'Check Gender KPI' = DIVIDE(SUM('Group Customer Data'[Check Gender]), COUNT('Group Customer Data'[Check Gender]))
+		formatString: 0%;-0%;0%
+		lineageTag: 31ecd943-bf3b-4981-b3bd-9af6a4ddd215
+
+	measure 'Check Job Title KPI' = DIVIDE(SUM('Group Customer Data'[Check Job Title]), COUNT('Group Customer Data'[Check Job Title]))
+		formatString: 0%;-0%;0%
+		lineageTag: c4509f10-4860-420d-8cc1-71f41f02f739
+
+	measure 'Check Last Name KPI' = DIVIDE(SUM('Group Customer Data'[Check Last Name]), COUNT('Group Customer Data'[Check Last Name] ))
+		formatString: 0%;-0%;0%
+		lineageTag: 35c58667-f5de-4ae2-b520-b30c131a4593
+
+	measure 'Check Opted Out KPI' = DIVIDE(SUM('Group Customer Data'[Check Opted Out]), COUNT('Group Customer Data'[Check Opted Out]))
+		formatString: 0%;-0%;0%
+		lineageTag: 5b8dcc7c-cfcb-49bd-a79c-ef76a0dd88fb
+
+	measure 'Check Relationship Manager KPI' = DIVIDE(SUM('Group Customer Data'[Check Relationship Manager]), COUNT('Group Customer Data'[Check Relationship Manager]))
+		formatString: 0%;-0%;0%
+		lineageTag: f3aac955-bd13-4aea-a034-897267ac23b5
+
+	measure 'Check Role KPI' = DIVIDE(SUM('Group Customer Data'[Has Role]), COUNT('Group Customer Data'[has Role]))
+		formatString: 0%;-0%;0%
+		lineageTag: 731806d9-9733-4e1c-ae26-1dafd55585f7
+
+	measure 'Check Territory KPI' = DIVIDE(SUM('Group Customer Data'[Check Territory]), COUNT('Group Customer Data'[Check Territory]))
+		formatString: 0%;-0%;0%
+		lineageTag: 8d548630-68bf-4b9a-83a0-4b74a90aca70
+
+	measure 'Check Transactional KPI' = DIVIDE(SUM('Group Customer Data'[Check Transactional]), COUNT('Group Customer Data'[Check Transactional]))
+		formatString: 0%;-0%;0%
+		lineageTag: 9b78e4fb-f72c-41da-be56-a73f4b5f20ae
+
+	measure 'Duplicates KPI' = 1-DIVIDE(DISTINCTCOUNT('Group Customer Data'[Email]), COUNT('Group Customer Data'[Email]))
+		formatString: 0%;-0%;0%
+		lineageTag: 2e70ccd4-c2e7-4384-b5bd-02eca9047677
+
+	measure 'Opted Out%' = DIVIDE(SUMX('Group Customer Data', IF('Group Customer Data'[Opted Out] = "Yes",1,0)), COUNT('Group Customer Data'[Opted Out]))
+		formatString: 0%;-0%;0%
+		lineageTag: def2eb1d-e380-4286-9584-a14438798f7e
+
+	measure 'Opted Out Yes%' = DIVIDE(SUM('Group Customer Data'[Opted Out Count]), COUNT('Group Customer Data'[Opted Out Count]))
+		formatString: 0%;-0%;0%
+		lineageTag: 1a734746-3721-4e5e-a227-2382cd00ae13
+
+	measure 'Check Address String TXT' = FORMAT(COUNT('Group Customer Data'[Has Address])-SUM('Group Customer Data'[Has Address]), "#,##0")
+		lineageTag: 8c8357fe-4bc4-4dc4-a823-378a3f5d1a57
+
+	measure 'Check Completeness KPI' =
+			DIVIDE(SUM('Group Customer Data'[Check Contact Telephone])+SUM('Group Customer Data'[Check Email Address])
+			, COUNT('Group Customer Data'[Check Contact Telephone])+COUNT('Group Customer Data'[Check Email Address]))
+		formatString: 0%;-0%;0%
+		lineageTag: 05e071a4-c472-4f90-85e9-cd32019366fc
+
+	measure 'Check Personalisation KPI' =
+			DIVIDE(SUM('Group Customer Data'[Check First Name])+SUM('Group Customer Data'[Check Last Name])+SUM('Group Customer Data'[Check Contact Salutation])
+			, COUNT('Group Customer Data'[Check First Name])+COUNT('Group Customer Data'[Check Last Name])+COUNT('Group Customer Data'[Check Contact Salutation]))
+		formatString: 0%;-0%;0%
+		lineageTag: e90b46e0-6a30-4cac-bf45-856428a7cea4
+
+	measure 'Check Line of Business KPI' = DIVIDE(SUM('Group Customer Data'[Check Line of Business]), COUNT('Group Customer Data'[Check Line of Business] ))
+		formatString: 0%;-0%;0%
+		lineageTag: 46df6229-94f0-4edb-9ea6-d170146a11b1
+
+	measure 'Check Email Address TXT' = FORMAT(COUNT('Group Customer Data'[Check Email Address])-SUM('Group Customer Data'[Check Email Address]), "#,##0")
+		lineageTag: ac3b9355-0009-452a-86f1-e778cacd2dcc
+
+	measure 'Check Contact Telephone TXT' = FORMAT(COUNT(('Group Customer Data'[Check Contact Telephone]))-SUM('Group Customer Data'[Check Contact Telephone]), "#,##0")
+		lineageTag: 1067a9d1-3659-4d10-80e1-7c70b8504d7a
+
+	measure 'Record Count' = FORMAT(COUNT('Group Customer Data'[Contact ID]), "#,##0")
+		lineageTag: cba5b908-3388-49aa-84e4-5abbc98859f0
+
+	measure 'Check Line of Business TXT' = FORMAT(COUNT(('Group Customer Data'[Check Line of Business]))-SUM('Group Customer Data'[Check Line of Business]), "#,##0")
+		lineageTag: 3255490b-c1a7-4ba6-8334-ce8b40e92962
+
+	measure 'Check Role TXT' = FORMAT(COUNT('Group Customer Data'[Has Role])-SUM('Group Customer Data'[Has Role]), "#,##0")
+		lineageTag: e95de157-0826-4c60-894a-119b247b0ebb
+
+	measure 'Check Last Name TXT' = FORMAT(COUNT('Group Customer Data'[Check Last Name]) - SUM('Group Customer Data'[Check Last Name] ), "#,##0")
+		lineageTag: 72af7c40-4db5-45d8-ac9c-2e8a78dd8e0c
+
+	measure 'Check First Name TXT' = FORMAT(COUNT('Group Customer Data'[Check First Name]) - SUM('Group Customer Data'[Check First Name]), "#,##0")
+		lineageTag: 91d2a75a-3258-4138-a00f-d9989d65562d
+
+	measure 'Check Contact Salutation TXT' = FORMAT(COUNT('Group Customer Data'[Check Contact Salutation]) - SUM('Group Customer Data'[Check Contact Salutation]), "#,##0")
+		lineageTag: f8d2c90a-3a2c-4cc8-9a52-28e59460ed05
+
+	measure 'Opted Out Yes% TXT' = FORMAT(SUM('Group Customer Data'[Opted Out Count]), "#,##0")
+		lineageTag: d4c37350-a075-4163-a167-306d624ec13b
+
+	column Source
+		dataType: string
+		lineageTag: e78f3497-b9d4-46f6-ae2e-ba08b7e4b875
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account ID'
+		dataType: string
+		lineageTag: 7eb0063e-6a9e-4468-b433-faa4e670f572
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Company Name'
+		dataType: string
+		lineageTag: 69bf4a92-b4c8-4677-9cd7-9a0c337f53d7
+		summarizeBy: none
+		sourceColumn: Customer Company Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Company Country'
+		dataType: string
+		lineageTag: 8c4aee39-2da9-4757-bb8b-291a851fe364
+		summarizeBy: none
+		sourceColumn: Customer Company Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Language'
+		dataType: string
+		lineageTag: 715beb92-56a9-4f0c-8a73-0f1cbb45ca1c
+		summarizeBy: none
+		sourceColumn: Customer Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transactional or Non-Transactional'
+		dataType: string
+		lineageTag: c20800af-2b55-44d1-964c-12be69048e11
+		summarizeBy: none
+		sourceColumn: Transactional or Non-Transactional
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opted Out'
+		dataType: string
+		lineageTag: cb498e26-6586-4b01-9474-7d9e99ced01a
+		summarizeBy: none
+		sourceColumn: Opted Out
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact Gender'
+		dataType: string
+		lineageTag: b447ab92-7015-4492-8f32-4344dc0e0879
+		summarizeBy: none
+		sourceColumn: Contact Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c16a1ec9-8f14-4443-9c4e-4bf1da18a5fb
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Creation Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 90d24785-859b-4a72-b130-6e664fbc33b6
+		summarizeBy: none
+		sourceColumn: Account Creation Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revenue Rank'
+		dataType: string
+		lineageTag: 6e2deabb-d3c1-4303-87be-da1766277c3b
+		summarizeBy: none
+		sourceColumn: Revenue Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Type'
+		dataType: string
+		lineageTag: 159345fe-c33d-41a5-910c-0b7b9479b9c8
+		summarizeBy: none
+		sourceColumn: Customer Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line of Business'
+		dataType: string
+		lineageTag: 1a64f8dc-237a-4b82-bfe3-746658d0ac99
+		summarizeBy: none
+		sourceColumn: Line of Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Number'
+		dataType: string
+		lineageTag: 589b464a-a39b-4fb3-b404-b6ebae41ea6e
+		summarizeBy: none
+		sourceColumn: Primary Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact ID'
+		dataType: string
+		lineageTag: d1c49e5c-d48f-40b8-b572-e491b7096082
+		summarizeBy: none
+		sourceColumn: Contact ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Name'
+		dataType: string
+		lineageTag: 0be6e7a7-a625-4081-b33f-5d4da38155ef
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Name'
+		dataType: string
+		lineageTag: 6b962d94-85d7-4742-85f9-de282c567db5
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: f61aabc1-348b-46a7-8ffd-6a3d9be1740c
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact Tel'
+		dataType: string
+		lineageTag: 72ac50ef-e2db-4444-8486-c028d68923c4
+		summarizeBy: none
+		sourceColumn: Contact Tel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mobile Tel'
+		dataType: string
+		lineageTag: c42a2fd3-e701-44bd-bccd-51af5cf3b5c6
+		summarizeBy: none
+		sourceColumn: Mobile Tel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Home Tel'
+		dataType: string
+		lineageTag: c11ef215-f21f-4c36-9a63-11b090af4c16
+		summarizeBy: none
+		sourceColumn: Home Tel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: b480a83d-dde4-42f7-91c5-c79fc143f1c4
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relationship Manager'
+		dataType: string
+		lineageTag: 44ef7986-7440-48a6-a6b8-262db97ebf96
+		summarizeBy: none
+		sourceColumn: Relationship Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closed Loop - Full Name'
+		dataType: string
+		lineageTag: 6d783886-a9df-4aaf-b449-a76a7dbcd407
+		summarizeBy: none
+		sourceColumn: Closed Loop - Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closed Loop - Last Name'
+		dataType: string
+		lineageTag: 9fa8c30b-2d2a-45e3-93e8-529d6daf2372
+		summarizeBy: none
+		sourceColumn: Closed Loop - Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closed Loop - Email'
+		dataType: string
+		lineageTag: 97bf4ad2-f3f3-44bc-8863-7afd2bee7bc9
+		summarizeBy: none
+		sourceColumn: Closed Loop - Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SO SoldTo BP'
+		dataType: string
+		lineageTag: 59ad51a0-b1ef-45d8-a293-b78965f2ebed
+		summarizeBy: none
+		sourceColumn: SO SoldTo BP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0c242187-d1a8-4de4-962d-eb6a0dd6144c
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Office'
+		dataType: string
+		lineageTag: 74fd1cd3-a0f7-4b94-84f9-41e5fc6193f2
+		summarizeBy: none
+		sourceColumn: Sales Office
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SoldTo BP'
+		dataType: string
+		lineageTag: 0a141a3b-64df-4cd3-8c82-d0c51c0bd7d7
+		summarizeBy: none
+		sourceColumn: SoldTo BP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Name'
+		dataType: string
+		lineageTag: 86afc2e0-5ba8-410c-a09f-8c4edec1f57a
+		summarizeBy: none
+		sourceColumn: Address Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Postcode
+		dataType: string
+		lineageTag: adf1e33b-c1cb-42a2-bc56-debd4d5d4085
+		summarizeBy: none
+		sourceColumn: Postcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 1'
+		dataType: string
+		lineageTag: 6b9c5800-f46d-46da-9efd-7d8e63f10035
+		summarizeBy: none
+		sourceColumn: Address Line 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 2'
+		dataType: string
+		lineageTag: bbb7af8b-8313-4a01-bea0-f51b030cdca7
+		summarizeBy: none
+		sourceColumn: Address Line 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 3'
+		dataType: string
+		lineageTag: feae2511-cb41-4021-bc10-1208f701dab3
+		summarizeBy: none
+		sourceColumn: Address Line 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 4'
+		dataType: string
+		lineageTag: 1953e79e-1962-462a-a433-e2b7506d6081
+		summarizeBy: none
+		sourceColumn: Address Line 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address Line 5'
+		dataType: string
+		lineageTag: b238be1d-e44a-4c1a-8665-59f04fb84f2a
+		summarizeBy: none
+		sourceColumn: Address Line 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check Customer Company Name'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 518894e8-f54f-4546-b031-ea44b7634c5a
+		summarizeBy: none
+		sourceColumn: Check Customer Company Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Customer Language'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7cc5df42-e932-43e9-9984-34501831123c
+		summarizeBy: none
+		sourceColumn: Check Customer Language
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Transactional'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f8cb643-43a1-4a99-998c-f98e0a4ac519
+		summarizeBy: none
+		sourceColumn: Check Transactional
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Opted Out'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 655039f4-b402-4d4a-9dbe-ba1af01ca17c
+		summarizeBy: none
+		sourceColumn: Check Opted Out
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Gender'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e370221-f71f-4c8f-8102-f5ceabdf5259
+		summarizeBy: none
+		sourceColumn: Check Gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Attribute 1'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 477b2238-55c4-4a5f-bf24-76276bd11e7c
+		summarizeBy: none
+		sourceColumn: Check Attribute 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Attribute 2'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad6cb3f8-a2bd-4306-af4f-2087085347ce
+		summarizeBy: none
+		sourceColumn: Check Attribute 2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Account Creation Date'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d9649c5-0804-4567-ab4e-ba2d9ee55b82
+		summarizeBy: none
+		sourceColumn: Check Account Creation Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check DUNS Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fc38d4c6-e6ba-4bea-b816-c9830d8a8309
+		summarizeBy: none
+		sourceColumn: Check DUNS Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check ERP ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e39b61c4-aaef-4c6b-a664-ca87c89c5c0f
+		summarizeBy: none
+		sourceColumn: Check ERP ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check CRM ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c1b5305-927d-4535-9866-351e2cee0621
+		summarizeBy: none
+		sourceColumn: Check CRM ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Customer Type'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59ee755d-4629-4b43-9d01-fdff9fe93482
+		summarizeBy: none
+		sourceColumn: Check Customer Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Contact ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2b91f88-2b9c-4382-8a3c-5e5756756bd7
+		summarizeBy: none
+		sourceColumn: Check Contact ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Contact Salutation'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3243e83a-c76a-418f-8070-b3bb027ae7dd
+		summarizeBy: none
+		sourceColumn: Check Contact Salutation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check First Name'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d1b4273-2fae-4eca-9e1e-d36e23b6ec66
+		summarizeBy: none
+		sourceColumn: Check First Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Last Name'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f32ed648-eeec-45c4-8141-83b64f1461db
+		summarizeBy: none
+		sourceColumn: Check Last Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Job Title'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e103b52-6e79-4b11-b40f-72e9117942e1
+		summarizeBy: none
+		sourceColumn: Check Job Title
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Role'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d7e6297-d7ca-4fa9-9562-61b1d6238953
+		summarizeBy: none
+		sourceColumn: Check Role
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Email Address'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4bb23e7e-423e-4683-840d-10ac6e3e4b8d
+		summarizeBy: none
+		sourceColumn: Check Email Address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Contact Telephone'
+		dataType: int64
+		formatString: 0
+		lineageTag: 19ceca94-4b67-46e5-9af1-ab94305587a8
+		summarizeBy: none
+		sourceColumn: Check Contact Telephone
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Territory'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b64b149-29de-48c2-9b39-8aad29ce923a
+		summarizeBy: none
+		sourceColumn: Check Territory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Relationship Manager'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db0568ed-1e9f-400a-af3e-1b2c6ca439c3
+		summarizeBy: none
+		sourceColumn: Check Relationship Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Closed Loop - Full Name'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e02d1aa-f519-47f9-94eb-8755e2013ad0
+		summarizeBy: none
+		sourceColumn: Check Closed Loop - Full Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Closed Loop - Last Name'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6918ac1e-6b7c-42fc-8491-dc061845c471
+		summarizeBy: none
+		sourceColumn: Check Closed Loop - Last Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Closed Loop - Email'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e442a1b4-e1a3-4078-86c8-3812be2db83e
+		summarizeBy: none
+		sourceColumn: Check Closed Loop - Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Check Address String'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0b037af-9c0c-4fe9-bc65-c923bcfc0341
+		summarizeBy: none
+		sourceColumn: Check Address String
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Opted Out Count'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87943125-ae7f-434c-bf0e-a17a781643a5
+		summarizeBy: sum
+		sourceColumn: Opted Out Count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute 1'
+		dataType: string
+		lineageTag: 65df0047-3492-47eb-989b-68e1ee10f4c4
+		summarizeBy: none
+		sourceColumn: Attribute 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute 2'
+		dataType: string
+		lineageTag: 1efb019f-c116-4bd1-8994-679ef5522f3f
+		summarizeBy: none
+		sourceColumn: Attribute 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DUNS Number'
+		dataType: string
+		lineageTag: 4aa53b10-f51f-4644-8ae5-641bc06a9701
+		summarizeBy: none
+		sourceColumn: DUNS Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EPR ID'
+		dataType: string
+		lineageTag: e8b81466-6731-47e1-b1ec-15b7e75b8489
+		summarizeBy: none
+		sourceColumn: EPR ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CRM ID'
+		dataType: string
+		lineageTag: 7fc2eb63-253b-405e-96f8-0f076ab88a0c
+		summarizeBy: none
+		sourceColumn: CRM ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check Line of Business'
+		dataType: int64
+		formatString: 0
+		lineageTag: a787ed5f-8546-4f33-a046-d391bedff34b
+		summarizeBy: none
+		sourceColumn: Check Line of Business
+
+		annotation SummarizationSetBy = User
+
+	column 'Contact Full Name' = 'Group Customer Data'[Contact Salutation] & " " & 'Group Customer Data'[First Name] & " " & 'Group Customer Data'[Last Name]
+		lineageTag: 9b472961-5197-4f8b-8fe5-56491b32a450
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact Salutation'
+		dataType: string
+		lineageTag: fd0c2b8f-8e18-45ab-9304-7f5104cb7e02
+		summarizeBy: none
+		sourceColumn: Contact Salutation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Title'
+		dataType: string
+		lineageTag: ef590f50-55e1-4acb-beb0-03307b5c2fa4
+		summarizeBy: none
+		sourceColumn: Job Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 58128a8d-7ba6-4791-8ba9-67ef148407a4
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Role'
+		dataType: int64
+		formatString: 0
+		lineageTag: accf4df7-710a-46d2-8b95-fc80def37692
+		summarizeBy: none
+		sourceColumn: Has Role
+
+		annotation SummarizationSetBy = User
+
+	column 'Has Address'
+		dataType: int64
+		formatString: 0
+		lineageTag: dc6abcad-da77-45d3-b6cc-dec95e3f857f
+		summarizeBy: none
+		sourceColumn: Has Address
+
+		annotation SummarizationSetBy = User
+
+	column 'Full Address' = 'Group Customer Data'[Address Name] & ", " & 'Group Customer Data'[Address Line 1] & ", " & 'Group Customer Data'[Address Line 2] & ", " & 'Group Customer Data'[Address Line 3] & ", " & 'Group Customer Data'[Address Line 4] & ", " & 'Group Customer Data'[Address Line 5] & ", " & 'Group Customer Data'[Postcode]
+		lineageTag: bf58b5fb-7b7d-40c2-b217-8c77115c9a5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Email - Contact Phone' = 'Group Customer Data'[Email] & "-" & 'Group Customer Data'[Contact Tel]
+		lineageTag: 62b460c4-10b1-446e-940b-769f48a92375
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 69c0aab6-f2fb-4aea-9663-3555de0b2360
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Group Customer Data-35c58d18-00de-4120-9c11-e5b4befe3860' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"6f4a5c52-ca3d-4f29-939a-3a844dbbb228" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="6f4a5c52-ca3d-4f29-939a-3a844dbbb228"]}[Data],
+				    #"Group Customer Data AU_" = #"6f4a5c52-ca3d-4f29-939a-3a844dbbb228"{[entity="Group Customer Data AU",version=""]}[Data],
+				    #"Customer name" = Table.AddColumn(#"Group Customer Data AU_", "Check Customer Company Name", each if [Customer Company Name] = "" then 0 else 1),
+				    #"Customer Language" = Table.AddColumn(#"Customer name", "Check Customer Language", each if [Customer Language] = "" then 0 else 1),
+				    Transactional = Table.AddColumn(#"Customer Language", "Check Transactional", each if [#"Transactional or Non-Transactional"] = "" then 0 else 1),
+				    #"Opted Out" = Table.AddColumn(Transactional, "Check Opted Out", each if [Opted Out] = "Yes" or [Opted Out] = "No" then 1 else 0),
+				    #"Opted Out Count" = Table.AddColumn(#"Opted Out", "Opted Out Count", each if [Opted Out] = "Yes" then 1 else 0),
+				    Gender = Table.AddColumn(#"Opted Out Count", "Check Gender", each if [Contact Gender] = "Male" or [Contact Gender] = "Female" then 1 else 0),
+				    #"Attribute 1" = Table.AddColumn(Gender, "Check Attribute 1", each if [Attribute 1] = "" then 0 else 1),
+				    #"Attribute 2" = Table.AddColumn(#"Attribute 1", "Check Attribute 2", each if [Attribute 2] = "" then 0 else 1),
+				    #"Creation Date" = Table.AddColumn(#"Attribute 2", "Check Account Creation Date", each 1),
+				    #"DUNS Number" = Table.AddColumn(#"Creation Date", "Check DUNS Number", each if [DUNS Number] = "" then 0 else 1),
+				    #"ERP ID" = Table.AddColumn(#"DUNS Number", "Check ERP ID", each 1),
+				    #"CRM ID" = Table.AddColumn(#"ERP ID", "Check CRM ID", each 0),
+				    #"Customer Type" = Table.AddColumn(#"CRM ID", "Check Customer Type", each if [Customer Type] <> "" then 1 else 0),
+				    #"Contact ID" = Table.AddColumn(#"Customer Type", "Check Contact ID", each if [Contact ID] <> "" then 1 else 0),
+				    #"Contact Salutation" = Table.AddColumn(#"Contact ID", "Check Contact Salutation", each if [Contact Salutation] = "Mr" then 1 else if [Contact Salutation] = "Mrs" then 1 else if [Contact Salutation] = "Ms" then 1 else if [Contact Salutation] = "Prof" then 1 else if [Contact Salutation] = "Rev" then 1 else if [Contact Salutation] = "Mx" then 1 else 0),
+				    #"First name" = Table.AddColumn(#"Contact Salutation", "Check First Name", each if [First Name] <> "" then 1 else 0),
+				    #"Last Name" = Table.AddColumn(#"First name", "Check Last Name", each if Text.Length([Last Name]) > 1 then 1 else 0),
+				    #"Job Title" = Table.AddColumn(#"Last Name", "Check Job Title", each if [Job Title] <> "" then 1 else 0),
+				    #"Line of Business" = Table.AddColumn(#"Job Title", "Check Line of Business", each if [Line of Business] = "" or [Line of Business] = null then 0 else 1),
+				    Role = Table.AddColumn(#"Line of Business", "Check Role", each 0),
+				    Email = Table.AddColumn(Role, "Check Email Address", each let
+				    IsValidEmail = (input as text) =>
+				    let
+				        name = Text.BeforeDelimiter(input,"@",{0,RelativePosition.FromEnd}),
+				        ext = Text.AfterDelimiter(input,".",{0,RelativePosition.FromEnd}),
+				        domain = Text.BetweenDelimiters(input,name&"@","."&ext),
+				        return =
+				            Text.Length(name) > 0 and
+				            Text.Length(domain) > 0 and
+				            Text.Length(ext) > 1 and Text.Length(ext) < 6 and
+				            name = Text.Select(name, {"a".."z","A".."Z","0".."9","_","-","."}) and
+				            domain = Text.Select(domain, {"a".."z","A".."Z","0".."9","_","-","."}) and
+				            ext = Text.Select(ext, {"a".."z","A".."Z"})
+				    in
+				        return
+				in
+				    if IsValidEmail([Email]) then 1 else 0),
+				    #"Contact Telephone" = Table.AddColumn(Email, "Check Contact Telephone", each if Value.FromText(Text.Remove([Contact Tel]&[Mobile Tel]&[Primary Number]&[Home Tel], {" ","+","-","/","(",")"})) is number then 1 else 0),
+				    #"Filtered Rows" = Table.SelectRows(#"Contact Telephone", each true),
+				    Territory = Table.AddColumn(#"Filtered Rows", "Check Territory", each if [Territory] <> "" then 1 else 0),
+				    #"Relationship Manager" = Table.AddColumn(Territory, "Check Relationship Manager", each if [Relationship Manager] <> "" then 1 else 0),
+				    #"Closed Loop - Full Name" = Table.AddColumn(#"Relationship Manager", "Check Closed Loop - Full Name", each if [#"Closed Loop - Full Name"] <> "" then 1 else 0),
+				    #"Closed Loop - Last Name" = Table.AddColumn(#"Closed Loop - Full Name", "Check Closed Loop - Last Name", each if [#"Closed Loop - Last Name"] <> "" then 1 else 0),
+				    #"Closed Loop - Email" = Table.AddColumn(#"Closed Loop - Last Name", "Check Closed Loop - Email", each let
+				    IsValidEmail = (input as text) =>
+				    let
+				        name = Text.BeforeDelimiter(input,"@",{0,RelativePosition.FromEnd}),
+				        ext = Text.AfterDelimiter(input,".",{0,RelativePosition.FromEnd}),
+				        domain = Text.BetweenDelimiters(input,name&"@","."&ext),
+				        return =
+				            Text.Length(name) > 0 and
+				            Text.Length(domain) > 0 and
+				            Text.Length(ext) > 1 and Text.Length(ext) < 6 and
+				            name = Text.Select(name, {"a".."z","A".."Z","0".."9","_","-","."}) and
+				            domain = Text.Select(domain, {"a".."z","A".."Z","0".."9","_","-","."}) and
+				            ext = Text.Select(ext, {"a".."z","A".."Z"})
+				    in
+				        return
+				in
+				    if IsValidEmail([#"Closed Loop - Email"]) then 1 else 0    ),
+				    #"Address String" = Table.AddColumn(#"Closed Loop - Email", "Check Address String", each if [Address Name]&[Postcode]&[Address Line 1]&[Address Line 2]&[Address Line 3]&[Address Line 4]&[Address Line 5] <> "" then 1 else 0),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Address String",{{"Check Customer Company Name", Int64.Type}, {"Check Customer Language", Int64.Type}, {"Check Transactional", Int64.Type}, {"Check Opted Out", Int64.Type}, {"Check Gender", Int64.Type}, {"Check Attribute 1", Int64.Type}, {"Check Attribute 2", Int64.Type}, {"Check Account Creation Date", Int64.Type}, {"Check DUNS Number", Int64.Type}, {"Check ERP ID", Int64.Type}, {"Check CRM ID", Int64.Type}, {"Check Customer Type", Int64.Type}, {"Check Contact ID", Int64.Type}, {"Check Contact Salutation", Int64.Type}, {"Check First Name", Int64.Type}, {"Check Last Name", Int64.Type}, {"Check Job Title", Int64.Type}, {"Check Role", Int64.Type}, {"Check Email Address", Int64.Type}, {"Check Contact Telephone", Int64.Type}, {"Check Territory", Int64.Type}, {"Check Relationship Manager", Int64.Type}, {"Check Closed Loop - Full Name", Int64.Type}, {"Check Closed Loop - Last Name", Int64.Type}, {"Check Closed Loop - Email", Int64.Type}, {"Check Address String", Int64.Type}, {"Opted Out Count", Int64.Type}, {"Check Line of Business", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

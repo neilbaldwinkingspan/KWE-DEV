@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Water + Safe Storage Australia CX Data Health Check"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bebc3e0f-2e10-4d99-87f3-1acb88173727"
+  }
+}

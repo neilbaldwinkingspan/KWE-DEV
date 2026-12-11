@@ -1,0 +1,557 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "group_customer_data.check_account_id_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Account ID KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Account ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_address_string_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Address String TXT"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Address String": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_attribute_1_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Attribute 1 KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Attribute 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_attribute_2_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Attribute 2 KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Attribute 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_closed_loop__email_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Closed Loop - Email KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Closed Loop - Email": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_closed_loop__first_name_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Closed Loop - First Name KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Closed Loop - First Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_crm_id_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check CRM ID KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CRM ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_email_address_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Email Address KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Email Address": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_relationship_manager_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Relationship Manager KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Relationship Manager": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_closed_loop__last_name_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Closed Loop - Last Name KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Closed Loop - Last Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_contact_id_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Contact ID KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Contact ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_contact_salutation_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Contact Salutation KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Contact Salutation": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_contact_telephone_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Contact Telephone KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Contact Telephone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_customer_company_name_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Customer Company Name KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customer Company Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_customer_language_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Customer Language KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customer Language": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_customer_type_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Customer Type KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Customer Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_duns_number_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check DUNS Number KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DUNS Number": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_erp_id_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check ERP ID KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ERP ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_first_name_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check First Name KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "First Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_last_name_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Last Name KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Last Name": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_opted_out_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Opted Out KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Opted Out": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_role_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Role KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Role": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_territory_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Territory KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Territory": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.check_transactional_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Check Transactional KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Transactional": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.opted_out_yes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Opted Out Yes%"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Opted Out Yes%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "group_customer_data.duplicates_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Group Customer Data",
+			          "ConceptualProperty": "Duplicates KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Duplicate Emails": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

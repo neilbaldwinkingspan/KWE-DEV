@@ -1,0 +1,166 @@
+table KPIs
+	lineageTag: e0a5ca7a-bd9e-41bb-8f34-b336f7026cb4
+
+	measure 'KPI Value' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( KPIs[KPI Name]),
+			    "Account ID", [Check Account ID KPI],
+			    "Address String", [Check Address String KPI],
+			    "Attribute 1", [Check Attribute 1 KPI],
+			    "Attribute 2", [Check Attribute 2 KPI],
+			    "Closed Loop - Email", [Check Closed Loop - Email KPI],
+			    "Closed Loop - First Name", [Check Closed Loop - First Name KPI],
+			    "Closed Loop - Last Name", [Check Closed Loop - Last Name KPI],
+			    "Contact ID", [Check Contact ID KPI],
+			    "Contact Salutation", [Check Contact Salutation KPI],
+			    "Contact Telephone", [Check Contact Telephone KPI],
+			    "CRM ID", [Check CRM ID KPI],
+			    "Customer Company Name", [Check Customer Company Name KPI],
+			    "Customer Language", [Check Customer Language KPI],
+			    "Customer Type", [Check Customer Type KPI],
+			    "DUNS Number", [Check DUNS Number KPI],
+			    "Email Address", [Check Email Address KPI],
+			    "ERP ID", [Check ERP ID KPI],
+			    "First Name", [Check First Name KPI],
+			    "Gender", [Check Gender KPI],
+			    "Job Title", [Check Job Title KPI],
+			    "Last Name", [Check Last Name KPI],
+			    "Opted Out", [Check Opted Out KPI],
+			    "Relationship Manager", [Check Relationship Manager KPI],
+			    "Role", [Check Role KPI],
+			    "Territory", [Check Territory KPI],
+			    "Transactional", [Check Transactional KPI],
+			    "Duplicate Emails", [Duplicates KPI],
+			    "Opted Out Yes%", [Opted Out Yes%],
+			    "Personalisation", [Check Personalisation KPI],
+			    "Completeness", [Check Completeness KPI],
+			    "Line of Business", [Check Line of Business KPI]
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 978cce25-0001-4d01-aa96-3765c56df64b
+
+	measure 'KPI Colour' = IF(KPIs[KPI Value]>=0.95, "#77B577", IF(KPIs[KPI Value]>=0.90, "#FFD761", "#E3767D"))
+		lineageTag: 444fc957-dce4-4f53-a6cf-b470cf55f530
+
+	measure 'KPI Text' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( KPIs[KPI Name]),
+			    "Account ID", [Check Account ID KPI],
+			    "Address String", [Check Address String TXT],
+			    "Attribute 1", [Check Attribute 1 KPI],
+			    "Attribute 2", [Check Attribute 2 KPI],
+			    "Closed Loop - Email", [Check Closed Loop - Email KPI],
+			    "Closed Loop - First Name", [Check Closed Loop - First Name KPI],
+			    "Closed Loop - Last Name", [Check Closed Loop - Last Name KPI],
+			    "Contact ID", [Check Contact ID KPI],
+			    "Contact Salutation", [Check Contact Salutation KPI],
+			    "Contact Telephone", [Check Contact Telephone TXT],
+			    "CRM ID", [Check CRM ID KPI],
+			    "Customer Company Name", [Check Customer Company Name KPI],
+			    "Customer Language", [Check Customer Language KPI],
+			    "Customer Type", [Check Customer Type KPI],
+			    "DUNS Number", [Check DUNS Number KPI],
+			    "Email Address", [Check Email Address TXT],
+			    "ERP ID", [Check ERP ID KPI],
+			    "First Name", [Check First Name KPI],
+			    "Gender", [Check Gender KPI],
+			    "Job Title", [Check Job Title KPI],
+			    "Last Name", [Check Last Name KPI],
+			    "Opted Out", [Check Opted Out KPI],
+			    "Relationship Manager", [Check Relationship Manager KPI],
+			    "Role", [Check Role KPI],
+			    "Territory", [Check Territory KPI],
+			    "Transactional", [Check Transactional KPI],
+			    "Duplicate Emails", [Duplicates KPI],
+			    "Opted Out Yes%", [Opted Out Yes%],
+			    "Personalisation", [Check Personalisation KPI],
+			    "Completeness", [Check Completeness KPI],
+			    "Line of Business", [Check Line of Business KPI]
+			)
+		lineageTag: 169b8092-f4d7-45f8-96ed-856383b213c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column KPIs
+		lineageTag: 400e4719-fb1c-46e3-a281-7ea7b4903b34
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'KPI Order'
+
+		relatedColumnDetails
+			groupByColumn: 'KPI Field'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Field'
+		isHidden
+		lineageTag: 10db26b8-58ee-4835-a4f5-b9b78e46d0a8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'KPI Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Order'
+		isHidden
+		formatString: 0
+		lineageTag: d3a86301-f395-42f5-8b3e-411affcba19e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Name' = 'KPIs'[KPIs]
+		lineageTag: ac1ec9a5-7f62-4e82-b2e8-1f560300ad64
+		summarizeBy: none
+		sortByColumn: 'KPI Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KPIs-3a1560f4-ad97-4cb5-b013-9b89a6feff4c = calculated
+		mode: import
+		source =
+				{
+				    ("Account ID", NAMEOF('Group Customer Data'[Check Account ID KPI]), 0),
+				    ("Address String", NAMEOF('Group Customer Data'[Check Address String KPI]), 1),
+				    ("Attribute 1", NAMEOF('Group Customer Data'[Check Attribute 1 KPI]), 2),
+				    ("Attribute 2", NAMEOF('Group Customer Data'[Check Attribute 2 KPI]), 3),
+				    ("Closed Loop - Email", NAMEOF('Group Customer Data'[Check Closed Loop - Email KPI]), 4),
+				    ("Closed Loop - First Name", NAMEOF('Group Customer Data'[Check Closed Loop - First Name KPI]), 5),
+				    ("Closed Loop - Last Name", NAMEOF('Group Customer Data'[Check Closed Loop - Last Name KPI]), 6),
+				    ("Contact ID", NAMEOF('Group Customer Data'[Check Contact ID KPI]), 7),
+				    ("Contact Salutation", NAMEOF('Group Customer Data'[Check Contact Salutation KPI]), 8),
+				    ("Contact Telephone", NAMEOF('Group Customer Data'[Check Contact Telephone KPI]), 9),
+				    ("CRM ID", NAMEOF('Group Customer Data'[Check CRM ID KPI]), 10),
+				    ("Customer Company Name", NAMEOF('Group Customer Data'[Check Customer Company Name KPI]), 11),
+				    ("Customer Language", NAMEOF('Group Customer Data'[Check Customer Language KPI]), 12),
+				    ("Customer Type", NAMEOF('Group Customer Data'[Check Customer Type KPI]), 13),
+				    ("DUNS Number", NAMEOF('Group Customer Data'[Check DUNS Number KPI]), 14),
+				    ("Email Address", NAMEOF('Group Customer Data'[Check Email Address KPI]), 15),
+				    ("ERP ID", NAMEOF('Group Customer Data'[Check ERP ID KPI]), 16),
+				    ("First Name", NAMEOF('Group Customer Data'[Check First Name KPI]), 17),
+				    ("Gender", NAMEOF('Group Customer Data'[Check Gender KPI]), 18),
+				    ("Job Title", NAMEOF('Group Customer Data'[Check Job Title KPI]), 19),
+				    ("Last Name", NAMEOF('Group Customer Data'[Check Last Name KPI]), 20),
+				    ("Opted Out", NAMEOF('Group Customer Data'[Check Opted Out KPI]), 21),
+				    ("Relationship Manager", NAMEOF('Group Customer Data'[Check Relationship Manager KPI]), 22),
+				    ("Role", NAMEOF('Group Customer Data'[Check Role KPI]), 23),
+				    ("Territory", NAMEOF('Group Customer Data'[Check Territory KPI]), 24),
+				    ("Transactional", NAMEOF('Group Customer Data'[Check Transactional KPI]), 25),
+				    ("Duplicate Emails", NAMEOF('Group Customer Data'[Duplicates KPI]), 26),
+				    ("Opted Out Yes%", NAMEOF('Group Customer Data'[Opted Out Yes%]), 27),
+				    ("Personalisation", NAMEOF('Group Customer Data'[Check Personalisation KPI]), 28),
+				    ("Completeness", NAMEOF('Group Customer Data'[Check Completeness KPI]), 29),
+				    ("Line of Business", NAMEOF('Group Customer Data'[Check Line of Business KPI]), 30)
+				}
+
+	annotation PBI_Id = 87c169ceb1b94176a10fb156eb6066b5
+

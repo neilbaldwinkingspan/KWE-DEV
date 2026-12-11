@@ -1,0 +1,93 @@
+table Departments
+	lineageTag: dcb45736-f063-45e8-b4b3-f95a215de9c4
+
+	column 'Department Code'
+		dataType: string
+		lineageTag: 1a537718-3487-47ab-94ea-6afeecfef857
+		summarizeBy: none
+		sourceColumn: Department Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Type'
+		dataType: string
+		lineageTag: 08510411-4159-41b0-981d-919c5a88a8b5
+		summarizeBy: none
+		sourceColumn: Department Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f4a9bc-02cd-46d4-9023-e42f9345cfb5
+		summarizeBy: none
+		sourceColumn: Financial Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: e5f1cdb0-9d96-4588-bc1a-b94119ba4448
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: fee21cda-6643-4a90-b48b-50020130db3d
+		summarizeBy: none
+		sourceColumn: Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 107e99c9-0536-4631-9bc2-35defb7d4954
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 0bdb6d7f-2a7f-44a6-b95f-7f7de46fbad3
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 9b6f3be3-2c11-449d-a0e5-5c990c3057a2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: b7834c8b-c672-44ba-9ff7-84bec73f0abc
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Departments-85a59174-80c0-4ff9-a5eb-ae76cf6b8f68 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"7cc5e613-5083-4ead-90d7-e7f434192db1" = Workspaces{[workspaceId="7cc5e613-5083-4ead-90d7-e7f434192db1"]}[Data],
+				    #"1a909f79-be82-4a19-bda6-fe177efff4d7" = #"7cc5e613-5083-4ead-90d7-e7f434192db1"{[dataflowId="1a909f79-be82-4a19-bda6-fe177efff4d7"]}[Data],
+				    #"Departments AU_" = #"1a909f79-be82-4a19-bda6-fe177efff4d7"{[entity="Departments AU",version=""]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(#"Departments AU_", each [Department Type] = "Sales Office" or [Department Type] = "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

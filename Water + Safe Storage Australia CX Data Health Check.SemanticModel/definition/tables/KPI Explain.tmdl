@@ -1,0 +1,32 @@
+table 'KPI Explain'
+	lineageTag: 06133a79-9f78-4284-9ef4-34c2eb197d0f
+
+	column KPI
+		dataType: string
+		lineageTag: 077e79a6-4050-4bea-a76b-590bb8769d88
+		summarizeBy: none
+		sourceColumn: KPI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Explanantion
+		dataType: string
+		lineageTag: ebf3cc71-9d1f-4ba0-8a8e-e5e5b8a4f2ba
+		summarizeBy: none
+		sourceColumn: Explanantion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Explain-29f9436f-9db2-4668-9fdc-0bfb03669faf' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [KPI = _t, Explanantion = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"KPI", type text}, {"Explanantion", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,16 @@
+relationship 5f66dc41-968d-4f82-94bb-51c99a657b45
+	fromColumn: 'Group Customer Data'.'Sales Office'
+	toColumn: Departments.'Department Code'
+
+relationship 369c2f80-c0a5-4780-856f-dd5b18ca45ae
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Static Depts'.Department
+	toColumn: Departments.'Department Code'
+
+relationship 3ef64290-2fa2-4730-b8d9-f8848f574c7d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'KPI Explain'.KPI
+	toColumn: KPIs.KPIs
+
